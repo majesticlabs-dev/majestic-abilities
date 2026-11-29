@@ -13,6 +13,8 @@ Request missing information only when it blocks correct execution. Otherwise sta
 
 ## Commit To One Direction
 
+When the brief leaves the visual direction open, describe three ways to present the same content. Give each a distinct layout, type hierarchy, and signature element that serves a function. Choose one and explain in a sentence how it supports the audience’s primary task.
+
 Pick one direction and execute it precisely. Bold maximalism and severe restraint are both valid. Averaging several directions is not.
 
 Vary direction across builds. Two interfaces produced from similar prompts should not converge on the same fonts, palette, layout skeleton, and energy level. Treat repetition of a previous build's choices as a defect.

@@ -84,7 +84,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "frontend",
       "keywords": [
         "frontend",
