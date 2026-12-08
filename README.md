@@ -304,8 +304,14 @@ scripts/check-skills-cli.sh
 
 The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values` and `manual-service-pilot`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package; pass a public repository source as its first argument to test the published source after release.
 
+## License
+
+[MIT](LICENSE)
+
 ## About Majestic Marketplace
 
 Majestic Marketplace is the GitHub home of Majestic Abilities. All 15 category plugins start at `5.0.0` in this repository and can version independently from there. The [legacy Marketplace branch](https://github.com/majesticlabs-dev/majestic-marketplace/tree/legacy-marketplace) preserves the original Claude Code plugins and installer.
 
-If you use the legacy `@majestic-marketplace` catalog or registered `@majestic-abilities` from the former `majestic-abilities` repository, record your enabled plugins before removing the old marketplace registration. Then follow the [Claude Code installation instructions](#claude-code) to add this repository and install the categories you want under `@majestic-abilities`.
+
+Supported by [Majestic Labs](https://majesticlabs.dev/).
+
