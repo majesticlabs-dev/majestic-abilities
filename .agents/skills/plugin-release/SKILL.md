@@ -34,7 +34,7 @@ For a `1.x` or later plugin:
 - minor: backward-compatible capability addition
 - major: incompatible public capability change
 
-Every changed category plugin must receive a version bump before release. State the selected versions before editing. Do not change the private root `package.json` version or marketplace-level metadata versions for a category-only release.
+Every changed category plugin must receive a version bump before release. State the selected versions before editing. Do not change the root `package.json` version or marketplace-level metadata versions for a category-only release.
 
 ## Update Plugin Metadata
 

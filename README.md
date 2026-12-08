@@ -213,7 +213,7 @@ Repository-operating skills live under `.agents/skills/`. They maintain this rep
 - `plugin-release` updates category plugin versions, validates distribution, and publishes an authorized release.
 - `sort-hat` decides whether proposed capability guidance belongs in the catalog.
 
-These skills are discoverable through the Skills CLI but are not shipped by category plugins or the private Pi package.
+The Skills CLI can discover these skills, but category plugins do not ship them and the Pi package does not load them.
 
 ## Cookbooks
 
