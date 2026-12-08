@@ -1,6 +1,6 @@
 {
   "name": "majestic-devops",
-  "version": "0.1.0",
+  "version": "5.0.0",
   "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
   "author": {
     "name": "Majestic Labs"

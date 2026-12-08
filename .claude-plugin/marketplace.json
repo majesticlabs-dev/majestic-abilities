@@ -12,7 +12,7 @@
       "name": "majestic-cloudflare",
       "source": "./plugins/cloudflare",
       "description": "Build, secure, provision, and deploy across the Cloudflare platform: Workers, Agents SDK, Durable Objects, Sandbox SDK, Cloudflare One, Email, Turnstile, OpenTofu infrastructure, and Wrangler.",
-      "version": "0.1.2",
+      "version": "5.0.0",
       "category": "cloudflare",
       "keywords": [
         "cloudflare",
@@ -24,7 +24,7 @@
       "name": "majestic-core",
       "source": "./plugins/core",
       "description": "Foundational agent capabilities for repository readiness, scoped guidance, working-context recovery, and durable session handoffs.",
-      "version": "0.4.0",
+      "version": "5.0.0",
       "category": "core",
       "keywords": [
         "repository",
@@ -36,7 +36,7 @@
       "name": "majestic-data",
       "source": "./plugins/data",
       "description": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
-      "version": "0.1.0",
+      "version": "5.0.0",
       "category": "data",
       "keywords": [
         "data",
@@ -48,7 +48,7 @@
       "name": "majestic-devops",
       "source": "./plugins/devops",
       "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
-      "version": "0.1.0",
+      "version": "5.0.0",
       "category": "devops",
       "keywords": [
         "devops",
@@ -60,7 +60,7 @@
       "name": "majestic-engineer",
       "source": "./plugins/engineer",
       "description": "Coordinate engineering workflows, create and maintain project verification skills, and investigate, plan, review, simplify, and harden software changes.",
-      "version": "0.4.3",
+      "version": "5.0.0",
       "category": "engineer",
       "keywords": [
         "engineering",
@@ -72,7 +72,7 @@
       "name": "majestic-founder",
       "source": "./plugins/founder",
       "description": "Founder decisions: company strategy, plan review, priorities, technology impact, bootstrapped finance, go-to-market, fundraising asks, and launch readiness.",
-      "version": "0.3.1",
+      "version": "5.0.0",
       "category": "founder",
       "keywords": [
         "founder",
@@ -84,7 +84,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
-      "version": "0.1.2",
+      "version": "5.0.0",
       "category": "frontend",
       "keywords": [
         "frontend",
@@ -96,7 +96,7 @@
       "name": "majestic-marketing",
       "source": "./plugins/marketing",
       "description": "Positioning, naming, content, campaigns, and growth experiments grounded in verified evidence.",
-      "version": "0.2.1",
+      "version": "5.0.0",
       "category": "marketing",
       "keywords": [
         "marketing",
@@ -108,7 +108,7 @@
       "name": "majestic-misc",
       "source": "./plugins/misc",
       "description": "Portable capabilities for actionable communication, lessons learned, visual explanations, execution grading, and skill design.",
-      "version": "0.1.2",
+      "version": "5.0.0",
       "category": "misc",
       "keywords": [
         "skills",
@@ -120,7 +120,7 @@
       "name": "majestic-product",
       "source": "./plugins/product",
       "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
-      "version": "0.2.2",
+      "version": "5.0.0",
       "category": "product",
       "keywords": [
         "product",
@@ -132,7 +132,7 @@
       "name": "majestic-rails",
       "source": "./plugins/rails",
       "description": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
-      "version": "0.3.3",
+      "version": "5.0.0",
       "category": "rails",
       "keywords": [
         "rails",
@@ -144,7 +144,7 @@
       "name": "majestic-reasoning",
       "source": "./plugins/reasoning",
       "description": "Review decisions and pressure-test plans and conclusions through retrospectives, devil's advocate, premortem, and reasoning verification.",
-      "version": "0.1.2",
+      "version": "5.0.0",
       "category": "reasoning",
       "keywords": [
         "reasoning",
@@ -155,7 +155,7 @@
       "name": "majestic-sales",
       "source": "./plugins/sales",
       "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, enablement, proposals, and account expansion.",
-      "version": "0.2.1",
+      "version": "5.0.0",
       "category": "sales",
       "keywords": [
         "sales",
@@ -167,7 +167,7 @@
       "name": "majestic-seo",
       "source": "./plugins/seo",
       "description": "Technical SEO, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
-      "version": "0.2.2",
+      "version": "5.0.0",
       "category": "seo",
       "keywords": [
         "seo",
@@ -179,7 +179,7 @@
       "name": "majestic-writing",
       "source": "./plugins/writing",
       "description": "Draft, revise, and audit prose and technical documentation: voice capture, brand voice, copy editing, direct response, and Minto structure.",
-      "version": "0.2.1",
+      "version": "5.0.0",
       "category": "writing",
       "keywords": [
         "writing",

@@ -2,6 +2,8 @@
 
 Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 176 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
+Majestic Marketplace is the GitHub home of Majestic Abilities. All 15 category plugins start at `5.0.0` in this repository and can version independently from there. The [legacy Marketplace branch](https://github.com/majesticlabs-dev/majestic-marketplace/tree/legacy-marketplace) preserves the original Claude Code plugins and installer.
+
 You can install:
 
 - a capability category as a native plugin for Claude Code or Codex;
@@ -48,6 +50,8 @@ Add this repository as a marketplace, then install the categories you need:
 ```
 
 Use an absolute repository path instead of the GitHub source while developing locally.
+
+If you use the legacy `@majestic-marketplace` catalog or registered `@majestic-abilities` from the former `majestic-abilities` repository, record your enabled plugins before removing the old marketplace registration. Then add this repository using the command above and install the categories you want under `@majestic-abilities`.
 
 Plugin skills are namespaced. For example, invoke `dhh-rails-style` from `majestic-rails` as:
 
