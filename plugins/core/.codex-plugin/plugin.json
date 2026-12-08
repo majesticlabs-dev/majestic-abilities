@@ -1,0 +1,28 @@
+{
+  "name": "majestic-core",
+  "version": "0.3.0",
+  "description": "Foundational agent capabilities for repository readiness, scoped guidance, working-context recovery, and durable session handoffs.",
+  "author": {
+    "name": "Majestic Labs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "repository",
+    "agents",
+    "handoff"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Majestic Core",
+    "shortDescription": "Repository readiness and session continuity skills.",
+    "longDescription": "Foundational agent capabilities for repository readiness, scoped guidance, working-context recovery, and durable session handoffs.",
+    "developerName": "Majestic Labs",
+    "category": "Developer Tools",
+    "capabilities": ["Skills"],
+    "defaultPrompt": [
+      "Make this repository more agent-ready.",
+      "Audit the repository's AGENTS.md guidance.",
+      "Hand this coding task to a clean session."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "majestic-rails",
+  "displayName": "Majestic Rails",
+  "version": "0.3.3",
+  "description": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
+  "author": {
+    "name": "Majestic Labs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rails",
+    "ruby",
+    "hotwire"
+  ]
+}

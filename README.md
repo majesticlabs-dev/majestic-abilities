@@ -1,278 +1,304 @@
-# Majestic Marketplace
+# Majestic Abilities
 
-The Majestic marketplace is archived. We recommend using [Majestic Abilities](https://github.com/majesticlabs-dev/majestic-abilities) instead.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 175 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
-## The Shift: Engineers Orchestrate Agents
+You can install:
 
-Coding is no longer the bottleneck. Planning, review, and learning loops matter more than syntax. Each feature makes the next one easier to build.
+- a capability category as a native plugin for Claude Code or Codex;
+- the complete catalog as a Pi package;
+- individual skills, categories, or cookbooks for supported agents, including Cursor, with the [Vercel Skills CLI](https://github.com/vercel-labs/skills).
 
-### Plan → Work → Assess → Reflect
+## Contents
 
-| Step | What Happens | Key Tools |
-|------|--------------|-----------|
-| **Plan** | Agents research codebase + best practices, produce detailed implementation plans | `Skill("blueprint")`, `architect` agent |
-| **Work** | Agents write code, tests, and iterate using real app feedback | `Skill("build-task")`, coder skills |
-| **Assess** | Multi-angle review: security, performance, simplicity, conventions | `Skill("code-review")`, `quality-gate` |
-| **Reflect** | Analyze session patterns, capture lessons so future agents improve | `/reflect` |
+- [Choose an installation route](#choose-an-installation-route)
+- [Install native category plugins](#install-native-category-plugins)
+- [Install the Pi package](#install-the-pi-package)
+- [Install with the Skills CLI](#install-with-the-skills-cli)
+- [Browse the catalog](#browse-the-catalog)
+- [Cookbooks](#cookbooks)
+- [Engineering workflow guide](#engineering-workflow-guide)
+- [Explicit Invocation](#explicit-invocation)
+- [Repository model](#repository-model)
+- [Development](#development)
 
-See the [Workflow Guide](https://github.com/majesticlabs-dev/majestic-marketplace/wiki/Workflow-Guide) for detailed documentation.
+## Choose an Installation Route
 
-## Quick Start
+| Need | Route | Installed scope |
+| --- | --- | --- |
+| One capability category in Claude Code or Codex | Native plugin | All abilities in that category |
+| The complete catalog in Pi | Pi package | All category plugins, including their cookbooks |
+| One or more selected abilities | Skills CLI | Only the named skills or cookbooks |
+| The same selected abilities across several agents | Skills CLI | The named abilities for each selected agent |
+| One local category in Cursor during development | Local symlink | All abilities in the linked category |
 
-Run the installer:
+Native plugins keep skill descriptions namespaced by category. Installing only the categories you use reduces the descriptions loaded into each session.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/install.sh | bash
+## Install Native Category Plugins
+
+Each `plugins/<category>/` directory is an Agent Plugins 1.0.0 package. Replace the example category names below with any plugin listed in the [catalog](#browse-the-catalog).
+
+### Claude Code
+
+Add this repository as a marketplace, then install the categories you need:
+
+```sh
+/plugin marketplace add majesticlabs-dev/majestic-marketplace
+/plugin install majestic-rails@majestic-abilities
+/plugin install majestic-engineer@majestic-abilities
 ```
 
-This gives you options to:
-1. Add marketplace (enables plugin installation)
-2. Add output styles (formatting guides)
-3. Add MCP servers (Sequential Thinking)
-4. Configure shell settings (env vars + alias)
-5. Install Beads (AI agent memory)
-6. Install all
+Use an absolute repository path instead of the GitHub source while developing locally.
 
-### Manual Installation
+Plugin skills are namespaced. For example, invoke `dhh-rails-style` from `majestic-rails` as:
 
-#### Claude Code
-
-Run `claude` and add the marketplace:
-
-```bash
-/plugin marketplace add https://github.com/majesticlabs-dev/majestic-marketplace.git
+```text
+/majestic-rails:dhh-rails-style
 ```
 
-Then install a plugin:
+Use `/plugin`, `claude plugin list`, and `claude plugin uninstall <name>` to manage installed plugins. `claude plugin details <name>` reports the projected description token cost.
 
-```bash
-/plugin install {plugin-name}
+### Codex
+
+The repository contains a Codex marketplace at `.agents/plugins/marketplace.json`.
+
+From the repository root:
+
+```sh
+codex plugin marketplace add .
+codex plugin list --marketplace majestic-abilities-codex --available
+codex plugin add majestic-rails@majestic-abilities-codex
+codex plugin add majestic-engineer@majestic-abilities-codex
 ```
 
-#### OpenCode and Codex
+### Cursor
 
-Export Majestic plugins to OpenCode or Codex with schema-aware conversion:
+The supported public Cursor route is the Skills CLI below. There is no documented remote Cursor marketplace import for this repository. For local development from a checkout, symlink the categories you need:
 
-```bash
-./scripts/install-codex.sh
-
-# Install all plugins
-./scripts/install-codex.sh --all
-
-# Install all plugins to OpenCode
-./scripts/install-opencode.sh --all
-
-# Install specific plugins
-./scripts/install-codex.sh engineer rails tools
-
-# Example (explicit): convert engineer, rails, and tools to OpenCode
-# Output target: ~/.config/opencode
-./scripts/install-opencode.sh engineer rails tools
-
-# Install one plugin (short or prefixed)
-./scripts/install-codex.sh engineer
-./scripts/install-codex.sh majestic-tools
+```sh
+mkdir -p ~/.cursor/plugins/local
+ln -s "$(pwd)/plugins/rails" ~/.cursor/plugins/local/majestic-rails
+ln -s "$(pwd)/plugins/engineer" ~/.cursor/plugins/local/majestic-engineer
 ```
 
-Both commands are now local to this repository and only require Ruby (`scripts/convert-plugin.rb`).
+Restart Cursor or run **Developer: Reload Window** after changing the links. The root `.cursor-plugin/marketplace.json` is retained for local manifest validation; it is not presented as a public remote-install route.
 
-This runs a converter pipeline (not a plain file copy), so incompatible Claude metadata is translated for target formats.
+## Install the Pi Package
 
-`disable-model-invocation` frontmatter is preserved as part of source metadata parsing, but it does not exclude a command from conversion for OpenCode/Codex output.
+The root `package.json` exposes every category plugin, including its cookbooks, as one Pi package.
 
-Output locations:
+```sh
+# Install for the current user
+pi install git:github.com/majesticlabs-dev/majestic-marketplace
 
-- Codex: `~/.codex/skills/` and `~/.codex/prompts/`
-- OpenCode: `~/.config/opencode` (`opencode.json`, `agents/`, `skills/`, `plugins/`)
-
-**Limitations:** Codex still does not support some Claude Code features (Task, hooks, some MCP integrations), so behavior is reduced there.
-
-## Majestic Plugins
-
-| Plugin | Description |
-|--------|-------------|
-| [majestic-engineer](plugins/majestic-engineer/README.md) | Language-agnostic engineering workflows (17 agents, 8 commands, 12 skills) |
-| [majestic-rails](plugins/majestic-rails/README.md) | Ruby on Rails development tools (23 agents, 5 commands, 9 skills) |
-| [majestic-react](plugins/majestic-react/README.md) | Modern React development with TypeScript (3 agents, 1 command, 4 skills) |
-| [majestic-python](plugins/majestic-python/README.md) | Python development tools (2 agents) |
-| [majestic-devops](plugins/majestic-devops/README.md) | Infrastructure-as-Code and DevOps workflows (1 agent, 8 skills) |
-| [majestic-llm](plugins/majestic-llm/README.md) | External LLM integration - Codex, Gemini (5 agents, 1 command) |
-| [majestic-marketing](plugins/majestic-marketing/README.md) | Marketing and SEO tools (14 agents, 2 commands, 24 skills) |
-| [majestic-sales](plugins/majestic-sales/README.md) | Sales acceleration tools (1 command, 6 skills) |
-| [majestic-company](plugins/majestic-company/README.md) | Business operations and CEO tools (2 agents, 21 skills) |
-| [majestic-experts](plugins/majestic-experts/README.md) | Expert panel discussion system (2 agents, 1 command) |
-| [majestic-tools](plugins/majestic-tools/README.md) | Claude Code customization tools (10 commands, 3 skills) |
-
-## Recommended Tools
-
-### Anthropic Official
-
-| Plugin | Description | Install |
-|--------|-------------|---------|
-| [skills](https://github.com/anthropics/skills) | Skill creation tools - scaffold, lint, and manage Claude Code skills | `/plugin marketplace add anthropics/skills` |
-
-### Community Tools
-
-| Plugin | Description | Install |
-|--------|-------------|---------|
-| [beads](https://github.com/steveyegge/beads) | Dependency-aware issue tracker - issues chained like beads with blocking relationships | `curl -fsSL https://raw.githubusercontent.com/steveyegge/beads/main/install.sh \| bash` |
-| [beads_viewer](https://github.com/Dicklesworthstone/beads_viewer) | Terminal UI for Beads with DAG visualization, graph metrics, and AI agent "robot mode" | `curl -fsSL https://raw.githubusercontent.com/Dicklesworthstone/beads_viewer/main/install.sh \| bash` |
-| [claude-hud](https://github.com/jarrodwatts/claude-hud) | Real-time session insights - context window usage, active tools, todo progress, git status in statusline | `/plugin marketplace add jarrodwatts/claude-hud` |
-| [browser-cdp](https://github.com/dpaluy/browser-cdp) | Browser automation via Chrome DevTools Protocol - control Chrome, Brave, Edge with real profiles | `npm install -g browser-cdp` or `bunx browser-cdp` |
-| [agent-browser](https://github.com/vercel-labs/agent-browser) | Fast Rust CLI for AI agents - semantic locators, accessibility snapshots, session isolation | `npm install -g agent-browser && agent-browser install` |
-| [minimalist-entrepreneur](https://github.com/slavingia/skills) | Business frameworks from *The Minimalist Entrepreneur* by Sahil Lavingia — community discovery, idea validation, MVP, pricing, sustainable growth | `git clone https://github.com/slavingia/skills.git ~/.claude/plugins/skills` |
-
-## Recommended Settings
-
-Add Claude Code environment variables to your shell profile:
-
-```bash
-# Option 1: Use the installer (menu option 4)
-curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/install.sh | bash
-
-# Option 2: Manual - append to ~/.zshrc or ~/.bashrc
-curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/instructions/shell-settings.sh >> ~/.zshrc
-source ~/.zshrc
+# Install for the current project
+pi install git:github.com/majesticlabs-dev/majestic-marketplace -l
 ```
 
-| Setting | Description |
-|---------|-------------|
-| `ENABLE_BACKGROUND_TASKS` | Enables background task execution |
-| `FORCE_AUTO_BACKGROUND_TASKS` | Automatically runs eligible tasks in background |
-| `CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR` | Keeps bash commands in project directory |
-| `cly` alias | `alias cly="claude --dangerously-skip-permissions"` - auto-approve for trusted projects |
+Use `pi config` to enable or disable package skills.
 
-### MCP Servers
+## Find and Install Relevant Skills
 
-Add the Sequential Thinking MCP server for enhanced reasoning:
+From the project root, temporarily install `majestic-skill-finder`:
 
-```bash
-claude mcp add sequential-thinking -s local -- npx -y @modelcontextprotocol/server-sequential-thinking
+```sh
+npx skills add \
+  https://github.com/majesticlabs-dev/majestic-marketplace/tree/master/tools/majestic-skill-finder \
+  --skill majestic-skill-finder \
+  --agent codex \
+  --yes
 ```
 
-## Updating Marketplace & Plugins
+This installs the temporary finder in `.agents/skills`. The Skills CLI can also create `skills-lock.json` in the project root. Use a low-cost model with a 1M-token context window, such as `deepseek-v4-flash`. Then:
 
-### Update Everything
+1. Ask your harness (Claude, Codex, Pi, Cursor, etc.) to run `majestic-skill-finder`.
+2. Review the recommendations and select the skills to install.
+3. Select `.agents/skills` (default) or `.claude/skills` as the project destination.
+4. Confirm whether the finder should remove its temporary project files.
 
-```bash
-/plugin marketplace update majestic-marketplace
+## Install with the Skills CLI
+
+The CLI supports Claude Code, Codex, Pi, and Cursor.
+
+List the available abilities:
+
+```sh
+# Published repository
+npx skills add majesticlabs-dev/majestic-marketplace --list
+
+# Local checkout
+npx skills add . --list
 ```
 
-This pulls the latest changes from the marketplace repository and updates all installed plugins.
+### Install Skills Manually
 
-### Update Individual Plugin
+Install one skill into a project:
 
-```bash
-/plugin update majestic-engineer
+```sh
+npx skills add majesticlabs-dev/majestic-marketplace \
+  --skill code-review \
+  --agent claude-code \
+  --yes
 ```
 
-### Check Installed Versions
+Select several agents to install the same skill for each one:
 
-```bash
-/plugin list
+```sh
+npx skills add majesticlabs-dev/majestic-marketplace \
+  --skill code-review \
+  --agent claude-code codex pi cursor \
+  --yes
 ```
 
-## Output Styles
+Install a complete category:
 
-Configure how Claude Code communicates with you using the `/output-style` command:
-
-```bash
-/output-style
+```sh
+npx skills add https://github.com/majesticlabs-dev/majestic-marketplace/tree/master/plugins/engineer/skills \
+  --skill '*' \
+  --agent claude-code codex pi cursor \
+  --yes
 ```
 
-![Output Style Selection](instructions/select-style.png)
+Install the complete catalog:
 
-| Style | Description |
-|-------|-------------|
-| Bullet Points | Hierarchical bullet points for quick scanning |
-| Explanatory | Claude explains its implementation choices and codebase patterns |
-| GenUI | Generative UI with embedded modern styling |
-| HTML Structured | Clean semantic HTML with proper structure |
-| Learning | Claude pauses and asks you to write small pieces of code for hands-on practice |
-| Markdown Focused | Full markdown features for maximum readability |
-| Table Based | Markdown tables for better organization and scanning |
-| TTS Summary | Audio task completion announcements with TTS |
-| Ultra Concise | Minimal words maximum speed direct actions |
-| YAML Structured | Machine-readable YAML format for structured data and easy parsing |
-
-See [Output Styles](output-styles/README.md) for full documentation and customization.
-
-## Project Setup
-
-### Initialize Project Configuration
-
-After installing plugins, run this command in your project to set up AI agent configuration:
-
-```bash
-Skill("init")
+```sh
+npx skills add majesticlabs-dev/majestic-marketplace \
+  --skill '*' \
+  --agent claude-code codex pi cursor \
+  --yes
 ```
 
-This creates:
-- **AGENTS.md** - Human-readable guidance for Claude (WHAT/WHY/HOW framework)
-- **.agents.yml** - Machine-readable config for commands
-- **CLAUDE.md** - Symlink to AGENTS.md
+Project installation is the default. Add `--global` or `-g` to any install command for a user-level installation. Omit `--agent` to choose from detected agents interactively.
 
-### .agents.yml Config
+Common management commands:
 
-The `.agents.yml` file stores project-specific settings that commands read automatically:
-
-```yaml
-# .agents.yml - Project configuration for Claude Code commands
-default_branch: main
-tech_stack: rails              # rails | python | generic
-app_status: development        # development | production
-task_management: github        # github | linear | beads | file | none
-workflow: worktrees            # worktrees | branches
-branch_naming: type/issue-desc # feature/desc | issue-desc | type/issue-desc | user/desc
-lessons_path: .agents/lessons/
+```sh
+npx skills list --agent claude-code
+npx skills list --global
+npx skills update --project --yes
+npx skills update --global --yes
+npx skills remove code-review --agent claude-code --yes
 ```
 
-Commands like `Skill("code-review")`, `/git:create-pr`, and `Skill("build-task")` read this config automatically.
+The CLI normally recommends symlinks so several agents can share one canonical installation. Add `--copy` when the project requires materialized files.
 
-**Custom Config Path:** Override the config filename with `AGENTS_CONFIG` environment variable:
+## Browse the Catalog
 
-```bash
-export AGENTS_CONFIG=".my-project-config.yml"
+The catalog contains 175 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 186 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+
+| Category | Plugin | Skills | Focus |
+| --- | --- | ---: | --- |
+| [Cloudflare](plugins/cloudflare/skills/) | `majestic-cloudflare` | 11 | Cloudflare platform, Workers, Agents SDK, Durable Objects, security, infrastructure, and deployment |
+| [Core](plugins/core/skills/) | `majestic-core` | 4 | Root AGENTS.md creation, agent-ready repositories, nested guidance audits, context recovery, and durable session handoffs |
+| [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
+| [DevOps](plugins/devops/skills/) | `majestic-devops` | 10 | OpenTofu, Ansible, cloud-init, Kamal, secrets, storage, and infrastructure review |
+| [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 15 | Verification skill creation and upkeep, checked statecharts, codebase investigation, planning, review, testing, complexity, logging, and code simplification |
+| [Founder](plugins/founder/skills/) | `majestic-founder` | 14 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
+| [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
+| [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
+| [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
+| [Product](plugins/product/skills/) | `majestic-product` | 15 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
+| [Rails](plugins/rails/skills/) | `majestic-rails` | 36 | Rails and Ruby implementation, Hotwire, architecture, testing, and review |
+| [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
+| [Sales](plugins/sales/skills/) | `majestic-sales` | 6 | ICP, outbound, pipeline, enablement, proposals, and account expansion |
+| [SEO](plugins/seo/skills/) | `majestic-seo` | 22 | Technical SEO, content strategy, schema, AEO, and AI search visibility |
+| [Writing](plugins/writing/skills/) | `majestic-writing` | 11 | Technical documentation, voice capture, brand voice, drafting, editing, copy, and structure |
+
+Core contains foundational repository and agent-session capabilities. Other categories do not depend on it. Misc is a temporary home for useful portable skills whose long-term category is not settled.
+
+## Repository Skills
+
+Repository-operating skills live under `.agents/skills/`. They maintain this repository and are available when an agent works from this checkout:
+
+- `plugin-release` updates category plugin versions, validates distribution, and publishes an authorized release.
+- `sort-hat` decides whether proposed capability guidance belongs in the catalog.
+
+These skills are discoverable through the Skills CLI but are not shipped by category plugins or the private Pi package.
+
+## Cookbooks
+
+Cookbooks are user-invoked workflows that sequence catalog skills by name. Catalog skills remain self-contained and do not reference sibling skills.
+
+| Cookbook | Location | Required categories | Purpose |
+| --- | --- | --- | --- |
+| [`ai-search-visibility-foundation`](plugins/seo/skills/ai-search-visibility-foundation/) | SEO plugin | `majestic-seo` | Establish SEO, entity, crawler, structured-data, and AEO measurement foundations |
+| [`seo-operator`](plugins/seo/skills/seo-operator/) | SEO plugin | `majestic-seo` | Select and verify one bounded, evidence-led SEO action |
+| [`launch-decision`](plugins/founder/skills/launch-decision/) | Founder plugin | `majestic-founder`, `majestic-sales` | Assess launch audience, route to market, legal unknowns, and readiness |
+| [`growth-stage-decision`](plugins/founder/skills/growth-stage-decision/) | Founder plugin | `majestic-founder`, `majestic-product` | Decide the next growth stage through an evidence sprint |
+| [`product-engineering-handoff`](plugins/product/skills/product-engineering-handoff/) | Product plugin | `majestic-engineer`, `majestic-product` | Prepare an approved product direction for engineering |
+| [`first-customers`](plugins/sales/skills/first-customers/) | Sales plugin | `majestic-sales`, `majestic-founder`, `majestic-product` | Plan initial customer acquisition, offers, and evidence tracking |
+| [`marketing-plan`](plugins/marketing/skills/marketing-plan/) | Marketing plugin | `majestic-marketing` | Coordinate content channels, growth experiments, and spending decisions |
+| [`rails-feature`](plugins/rails/skills/rails-feature/) | Rails plugin | `majestic-engineer`, `majestic-rails` | Build and review a Rails feature end to end |
+| [`engineering-workflow`](plugins/engineer/skills/engineering-workflow/) | Engineer plugin | `majestic-engineer`, `majestic-writing` | Coordinate scoped engineering work from investigation through implementation, review, verification, and handoff |
+
+Each cookbook lives in the plugin that owns its primary user trigger and output. Supporting skills can come from other plugins. Cookbook frontmatter declares dependencies in the repository-defined string-valued `metadata.requires` key. Each cookbook's installation command includes the same dependency set because installers do not resolve dependencies.
+
+## Engineering workflow guide
+
+Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, create a project verifier, and run engineering tasks.
+
+## Explicit Invocation
+
+These 12 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex.
+
+- [actionable-communication](plugins/misc/skills/actionable-communication/SKILL.md)
+- [ai-search-visibility-foundation](plugins/seo/skills/ai-search-visibility-foundation/SKILL.md)
+- [engineering-workflow](plugins/engineer/skills/engineering-workflow/SKILL.md)
+- [first-customers](plugins/sales/skills/first-customers/SKILL.md)
+- [growth-stage-decision](plugins/founder/skills/growth-stage-decision/SKILL.md)
+- [launch-decision](plugins/founder/skills/launch-decision/SKILL.md)
+- [marketing-plan](plugins/marketing/skills/marketing-plan/SKILL.md)
+- [plugin-release](.agents/skills/plugin-release/SKILL.md), repository only
+- [product-engineering-handoff](plugins/product/skills/product-engineering-handoff/SKILL.md)
+- [rails-feature](plugins/rails/skills/rails-feature/SKILL.md)
+- [seo-operator](plugins/seo/skills/seo-operator/SKILL.md)
+- [to-tasks](plugins/engineer/skills/to-tasks/SKILL.md)
+
+## Repository Model
+
+Each category has one shared skill tree and three manifest routes:
+
+```text
+.claude-plugin/marketplace.json       # Claude Code marketplace
+.agents/plugins/marketplace.json      # Codex marketplace
+.cursor-plugin/marketplace.json       # Cursor metadata for local validation
+package.json                          # Pi package for the complete catalog
+plugins/
+  <category>/
+    plugin.json                       # Portable Agent Plugins manifest
+    .claude-plugin/plugin.json        # Claude Code compatibility manifest
+    .codex-plugin/plugin.json         # Codex compatibility manifest
+    skills/
+      <skill-name>/
+        SKILL.md
+        references/                   # optional
+        scripts/                      # optional
+        assets/                       # optional
+scripts/
+  check-agent-plugins.sh
+  check-codex-plugins.sh
+  check-cookbooks.sh
+  check-skills-cli.sh
 ```
 
-### CLAUDE.md Instruction Modules
+The category root `plugin.json` is authoritative for metadata shared by the portable, Claude Code, and Codex manifests. Category versions are independent. When a category version changes, update its root and native manifests together, plus each marketplace entry that carries the version.
 
-Add pre-built coding guidelines to your CLAUDE.md using the installer:
+## Development
 
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/install.sh)"
+Create an isolated Python environment and install the source-controlled validation dependencies:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
 ```
 
-Available modules:
-- **critical-thinking** - Challenge assumptions, prioritize accuracy over validation
-- **anti-overengineering** - YAGNI, KISS, DRY - avoid unnecessary complexity
-- **analyze-vs-implement** - Distinguish suggestion from action
-- **investigation-first** - Understand before proposing solutions
+Run the repository checks before committing packaging or cookbook changes. The Codex check uses the Apache-2.0 validator vendored under `scripts/vendor/`; it does not require `~/.codex`.
 
-## Resources
+```sh
+scripts/check-agent-plugins.sh
+scripts/check-codex-plugins.sh
+scripts/check-cookbooks.sh
+scripts/check-skills-cli.sh
+```
 
-| Resource | Description |
-|----------|-------------|
-| [Marketplace Tutorial](https://tutorial.majesticmarketplace.com) | Interactive slide deck for getting started |
-| [Output Styles](output-styles/README.md) | Pre-built formatting guides for consistent responses |
-| [Instructions](instructions/) | CLAUDE.md instruction modules |
-
-## License
-
-This project is licensed under the [Polyform NonCommercial License 1.0.0](LICENSE).
-
-- ✅ Personal, non-commercial use allowed
-- ❌ Commercial use prohibited without written permission
-
-For commercial licensing: [Contact Us](https://majesticlabs.dev/contact/)
-
-## References
-
-- [AgentSkills.io Specification](https://agentskills.io/specification) - Standard for portable AI agent skills
-- [Unofficial 37signals Coding Style Guide](https://github.com/marckohlbrugge/unofficial-37signals-coding-style-guide) - LLM-assisted analysis of 265 Fizzy PRs
-- [Continuous-Claude-v2](https://github.com/parcadei/Continuous-Claude-v2) - Context management via ledgers and handoffs
-- [Anthropic Marketplace](https://github.com/anthropics/claude-code/tree/main/plugins)
-- [Every Marketplace](https://github.com/EveryInc/every-marketplace)
-- [gmickel Claude Marketplace](https://github.com/gmickel/gmickel-claude-marketplace) - Flow plugin with disciplined plan-first workflows
-- [Superpowers](https://github.com/obra/superpowers)
-- [Rails Development Skills](https://github.com/alec-c4/claude-skills-rails-dev)
+The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values` and `manual-service-pilot`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package; pass a public repository source as its first argument to test the published source after release.

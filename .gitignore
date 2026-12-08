@@ -1,13 +1,5 @@
 .DS_Store
-.claude/settings.local.json
-.agents/handoffs
-.beads/
-docs/graveyard/
-docs/plans/
-context.txt
-docs/audits/
-.claude/*.local.*
+.venv/
+.pi-subagents/
+.sisyphus/
 
-# Relay epic state (ephemeral)
-.majestic/
-docs/granularity-audit.md
