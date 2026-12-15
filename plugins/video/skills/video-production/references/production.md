@@ -58,7 +58,17 @@ For a true wrap, reserve a short lead-in from the opening take. Start playback i
 - Specify each take as `--take FILE IN OUT` in playback order. The first take includes the frames reserved for the wrap.
 - For `N` takes and a uniform `F`-frame overlap, the output length is `sum(OUT - IN) - N × F`. The wrap moves frames within this budget.
 - The script uses a smoothstep blend with zero endpoint slopes. It requires two or more takes and leaves a fully visible interval in each. For one shot, first look for a naturally periodic point, or overlap two successive cycles with matched velocity.
-- Try the [practice loop](ground-to-glass.md#assemble-a-practice-loop) with the bundled clips, or adapt the [six-shot edit](ground-to-glass.md#edit-decision-list) to your own footage. Finish with a [delivery check](web.md) or the project's requested export.
+
+For a ten-second loop, set `OPENING` and `SECOND` to two 24 fps takes with at least 144 frames each. Set `MASTER` to a new writable `.mkv` path. Two 24-frame overlaps leave 240 frames. Change the trims, dimensions and timing to match your project.
+
+```sh
+python3 -B scripts/assemble_loop.py "$MASTER" \
+  --size 1280x720 --fps 24 --frames 240 --fade 24 --wrap 28 \
+  --take "$OPENING" 0 144 --take "$SECOND" 0 144
+python3 -B scripts/verify_video.py probe "$MASTER" --size 1280x720 --fps 24 --frames 240
+```
+
+The last frame of this loop comes from frame 27 of the opening take. Playback resumes at frame 28. Check the wrap again after the [delivery encode](web.md).
 
 ## Keep the edit recoverable
 

@@ -55,7 +55,7 @@ curl -fsS -D - -o /dev/null -H 'Range: bytes=-64' "$URL"
 
 Expect a 200 full response. For an endpoint designed to support ranges, require 206 and the exact `Content-Range` and byte count. Repeat warm and cold, including the two-byte Safari probe. Check 304 with a matching `If-None-Match` and 416 for an unsatisfiable range on a range-aware endpoint. Compare the served asset hash with the approved export.
 
-In the [worked example](ground-to-glass.md), the original static route returned the whole file for a range. The Worker used the [Cloudflare Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/) to store a complete 200 response with `Content-Length` and match the request with its range. Test real responses before adding a workaround. Never cache a partial response under the full-file key.
+If a static route returns the entire file for a range request, check the origin and CDN separately. On Cloudflare, the [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/) can match range requests against a cached 200 response with `Content-Length`. Never cache a partial response under the full-file key.
 
 ## Verify playback and performance
 

@@ -32,6 +32,6 @@ A request to preview stops at preview. Honor the latest approval and project rul
 
 ## Tools and worked example
 
-Run the examples from this skill directory unless a guide specifies a separate output directory. Use local files. `scripts/assemble_loop.py` and `scripts/verify_video.py` use Python 3.10+ with FFmpeg and ffprobe on PATH. `scripts/check_motion.py` also uses NumPy and headless OpenCV. Use an existing environment or its inline dependency declaration with `uv run`. New AI footage requires separate access to a video generator. Check the installed tool's help before adapting a version-specific recipe.
+Use your own local footage. Run the tool examples from this skill directory with absolute paths to project files unless a guide specifies another working directory. `scripts/assemble_loop.py` and `scripts/verify_video.py` use Python 3.10+ with FFmpeg and ffprobe on PATH. `scripts/check_motion.py` also uses NumPy and headless OpenCV. Use an existing environment or its inline dependency declaration with `uv run`. New AI footage requires separate access to a video generator. Check the installed tool's help before adapting a version-specific recipe.
 
-[Ground to glass](references/ground-to-glass.md) contains three playable failure/repair pairs, real equipment references, a six-shot edit and a runnable loop example. Its camera, color, timing and platform choices belong to that brief.
+[Ground to glass](references/ground-to-glass.md) explains how to diagnose and repair vehicle drift, a broken grip and a stationary texture in a homepage loop.

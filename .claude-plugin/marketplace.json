@@ -179,7 +179,7 @@
       "name": "majestic-video",
       "source": "./plugins/video",
       "description": "Plan, edit, and verify short films, product shots, and seamless web loops. Review motion, repair continuity, and prepare web exports.",
-      "version": "5.0.0",
+      "version": "5.0.1",
       "category": "video",
       "keywords": [
         "video",
