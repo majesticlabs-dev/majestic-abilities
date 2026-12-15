@@ -65,6 +65,10 @@
       "source": "./plugins/seo"
     },
     {
+      "name": "majestic-video",
+      "source": "./plugins/video"
+    },
+    {
       "name": "majestic-writing",
       "source": "./plugins/writing"
     }

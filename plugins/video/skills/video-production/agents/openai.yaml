@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Production"
+  short_description: "Make, repair and verify realistic video and seamless loops"
+  default_prompt: "Use $video-production to turn my brief or footage into a reviewable video, check motion and continuity, and export the requested versions."

@@ -1,0 +1,27 @@
+{
+  "name": "majestic-video",
+  "version": "5.0.1",
+  "description": "Plan, edit, and verify short films, product shots, and seamless web loops. Review motion, repair continuity, and prepare web exports.",
+  "author": {
+    "name": "Majestic Labs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion",
+    "editing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Majestic Video",
+    "shortDescription": "Video production, motion review, and web loops.",
+    "longDescription": "Plan, edit, and verify short films, product shots, and seamless web loops. Review motion, repair continuity, and prepare web exports.",
+    "developerName": "Majestic Labs",
+    "category": "Video",
+    "capabilities": ["Skills"],
+    "defaultPrompt": [
+      "Plan a seamless homepage loop with space for a headline.",
+      "Review this shot for motion defects and verify the repaired cut."
+    ]
+  }
+}
