@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 187 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 187 abilities" >&2
+if ! grep -Fq 'Found 188 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 188 abilities" >&2
   exit 1
 fi
 
@@ -33,6 +33,7 @@ for skill in \
   technical-writing \
   session-recall \
   daily-project-review \
+  video-production \
   ai-search-visibility-foundation \
   seo-operator \
   company-values \
@@ -58,7 +59,7 @@ done
     --skill plugin-release session-handoff sort-hat \
       engineering-workflow code-review implementation-planning test-reviewer writing-pr \
       create-verification-skill maintain-verification-skill statechart \
-      codebase-investigation technical-writing session-recall daily-project-review \
+      codebase-investigation technical-writing session-recall daily-project-review video-production \
     --agent codex \
     --copy \
     --yes >/dev/null
@@ -67,7 +68,7 @@ done
 for skill in plugin-release session-handoff sort-hat \
   engineering-workflow code-review implementation-planning test-reviewer writing-pr \
   create-verification-skill maintain-verification-skill statechart \
-  codebase-investigation technical-writing session-recall daily-project-review; do
+  codebase-investigation technical-writing session-recall daily-project-review video-production; do
   if [ ! -f "$tmp_project/.agents/skills/$skill/SKILL.md" ]; then
     echo "FAIL: Skills CLI did not install $skill for Codex" >&2
     exit 1
@@ -173,4 +174,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 187 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 188 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"

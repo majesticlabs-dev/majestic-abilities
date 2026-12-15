@@ -1,6 +1,6 @@
 # Majestic Abilities
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 176 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 177 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -184,7 +184,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 176 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 187 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 177 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 188 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -202,6 +202,7 @@ The catalog contains 176 skills plus nine cookbooks. Two repository-operating sk
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 6 | ICP, outbound, pipeline, enablement, proposals, and account expansion |
 | [SEO](plugins/seo/skills/) | `majestic-seo` | 22 | Technical SEO, content strategy, schema, AEO, and AI search visibility |
+| [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |
 | [Writing](plugins/writing/skills/) | `majestic-writing` | 11 | Technical documentation, voice capture, brand voice, drafting, editing, copy, and structure |
 
 Core contains foundational repository and agent-session capabilities. Other categories do not depend on it. Misc is a temporary home for useful portable skills whose long-term category is not settled.
@@ -302,7 +303,7 @@ scripts/check-cookbooks.sh
 scripts/check-skills-cli.sh
 ```
 
-The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values` and `manual-service-pilot`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package; pass a public repository source as its first argument to test the published source after release.
+The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package; pass a public repository source as its first argument to test the published source after release.
 
 ## License
 
@@ -310,7 +311,7 @@ The checks validate plugin manifests, the exact public inventory, cookbook place
 
 ## About Majestic Marketplace
 
-Majestic Marketplace is the GitHub home of Majestic Abilities. All 15 category plugins start at `5.0.0` in this repository and can version independently from there. The [legacy Marketplace branch](https://github.com/majesticlabs-dev/majestic-marketplace/tree/legacy-marketplace) preserves the original Claude Code plugins and installer.
+Majestic Marketplace is the GitHub home of Majestic Abilities. All 16 category plugins start at `5.0.0` in this repository and can version independently from there. The [legacy Marketplace branch](https://github.com/majesticlabs-dev/majestic-marketplace/tree/legacy-marketplace) preserves the original Claude Code plugins and installer.
 
 
 Supported by [Majestic Labs](https://majesticlabs.dev/).
