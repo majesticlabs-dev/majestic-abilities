@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-seo",
-  "version": "5.0.0",
-  "description": "Technical SEO, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
+  "version": "5.1.0",
+  "description": "Technical SEO, OG images and social link previews, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
   "author": {
     "name": "Majestic Labs"
   },

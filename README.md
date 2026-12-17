@@ -1,6 +1,6 @@
 # Majestic Abilities
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 177 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 178 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -184,7 +184,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 177 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 188 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 178 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 189 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -193,15 +193,15 @@ The catalog contains 177 skills plus nine cookbooks. Two repository-operating sk
 | [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
 | [DevOps](plugins/devops/skills/) | `majestic-devops` | 10 | OpenTofu, Ansible, cloud-init, Kamal, secrets, storage, and infrastructure review |
 | [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 15 | Verification skill creation and upkeep, checked statecharts, codebase investigation, planning, review, testing, complexity, logging, and code simplification |
-| [Founder](plugins/founder/skills/) | `majestic-founder` | 14 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
+| [Founder](plugins/founder/skills/) | `majestic-founder` | 12 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
-| [Product](plugins/product/skills/) | `majestic-product` | 15 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
-| [Rails](plugins/rails/skills/) | `majestic-rails` | 36 | Rails and Ruby implementation, Hotwire, architecture, testing, and review |
+| [Product](plugins/product/skills/) | `majestic-product` | 14 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
+| [Rails](plugins/rails/skills/) | `majestic-rails` | 35 | Rails and Ruby implementation, Hotwire, architecture, testing, and review |
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 6 | ICP, outbound, pipeline, enablement, proposals, and account expansion |
-| [SEO](plugins/seo/skills/) | `majestic-seo` | 22 | Technical SEO, content strategy, schema, AEO, and AI search visibility |
+| [SEO](plugins/seo/skills/) | `majestic-seo` | 23 | Technical SEO, [OG images and social link previews](plugins/seo/skills/og-images/), content strategy, schema, AEO, and AI search visibility |
 | [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |
 | [Writing](plugins/writing/skills/) | `majestic-writing` | 11 | Technical documentation, voice capture, brand voice, drafting, editing, copy, and structure |
 
@@ -303,7 +303,7 @@ scripts/check-cookbooks.sh
 scripts/check-skills-cli.sh
 ```
 
-The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package; pass a public repository source as its first argument to test the published source after release.
+The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, `og-images`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
 
 ## License
 

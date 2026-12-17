@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 188 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 188 abilities" >&2
+if ! grep -Fq 'Found 189 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 189 abilities" >&2
   exit 1
 fi
 
@@ -36,6 +36,7 @@ for skill in \
   video-production \
   ai-search-visibility-foundation \
   seo-operator \
+  og-images \
   company-values \
   manual-service-pilot \
   first-customers \
@@ -60,6 +61,7 @@ done
       engineering-workflow code-review implementation-planning test-reviewer writing-pr \
       create-verification-skill maintain-verification-skill statechart \
       codebase-investigation technical-writing session-recall daily-project-review video-production \
+      og-images \
     --agent codex \
     --copy \
     --yes >/dev/null
@@ -68,12 +70,16 @@ done
 for skill in plugin-release session-handoff sort-hat \
   engineering-workflow code-review implementation-planning test-reviewer writing-pr \
   create-verification-skill maintain-verification-skill statechart \
-  codebase-investigation technical-writing session-recall daily-project-review video-production; do
+  codebase-investigation technical-writing session-recall daily-project-review video-production \
+  og-images; do
   if [ ! -f "$tmp_project/.agents/skills/$skill/SKILL.md" ]; then
     echo "FAIL: Skills CLI did not install $skill for Codex" >&2
     exit 1
   fi
 done
+
+# Check that the optional crop helper ships without requiring ImageMagick here.
+sh -n "$tmp_project/.agents/skills/og-images/scripts/preview.sh"
 
 # Exercise the installed example, including its expected violation signal.
 python3 - "$tmp_project" <<'PY'
@@ -174,4 +180,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 188 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 189 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
