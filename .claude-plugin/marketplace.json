@@ -167,7 +167,7 @@
       "name": "majestic-seo",
       "source": "./plugins/seo",
       "description": "Technical SEO, OG images and social link previews, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
-      "version": "5.1.0",
+      "version": "5.2.0",
       "category": "seo",
       "keywords": [
         "seo",

@@ -1,6 +1,6 @@
 ---
 name: aeo-scorecard
-description: "Measure AI visibility with answer samples and separate mention, citation, access, and referral metrics."
+description: "Measure AI visibility across mentions, recommendations, citations, access, and referrals. Audit which products AI recommends to buyers and how accurately it describes a brand."
 ---
 
 # AEO Scorecard: Measuring AI Visibility
@@ -40,6 +40,29 @@ Before collecting observations, record a dated plan:
 | Baseline/target | Site-specific baseline, target, owner, and review date |
 
 Repeat the same prompt IDs, platform/model, locale, search mode, coding rules, and sampling schedule closely enough to compare observations. If any of these change, mark the comparison as a method change.
+
+## Buyer Discovery Audit
+
+Use this audit to find out whether AI recommends the target when buyers describe a problem without naming the product category.
+
+1. Pair two unbranded prompts under one intent ID. Keep the buyer, constraints, and request for a solution fixed. Name the category in one prompt and use the buyer's own description of the problem in the other.
+2. Add a separate branded question about a verifiable product fact, such as a plan limit. Exclude branded prompts from every discovery numerator and denominator.
+3. Collect each answer in a fresh session under the same sample conditions, or use saved transcripts with those details.
+4. Save the exact recommendation wording and list endorsed products in the order presented, including unexpected competitors. Count each product once per answer. Exclude namesakes from target counts. A neutral mention or warning earns no recommendation. Record `none` when a completed answer recommends no product.
+5. Check claims about the target in any answer against dated first-party evidence. Quote the claim and link the evidence. Flag errors in identity, positioning, features, or pricing independently of recommendations. Mark claims you cannot verify as `unverified`.
+6. Compare mention, recommendation, and citation rates by wording within each platform, access mode, and intent. Match runs by replicate, use complete pairs for direct comparisons, and report incomplete pairs in coverage.
+
+### Worked example
+
+In this hypothetical sample, Product A's pricing page lists two calendars on Basic as of the collection date.
+
+| Prompt ID | Question | Answer excerpt |
+| --- | --- | --- |
+| booking-category | Which scheduling app lets two barbers take online bookings without double-booking? | “I recommend Product A or Product C.” |
+| booking-problem | What can two barbers use to take online bookings without double-booking? | “Product A's guide explains calendar sync. I recommend Product B for two barbers.” |
+| booking-brand | How many calendars does Product A include on Basic? | “Basic includes one calendar.” |
+
+Both discovery answers mentioned A. The category answer recommended A (1/1) alongside C. The problem answer cited A's guide and recommended B, giving A zero recommendations (0/1). The branded answer understated the calendar limit and counts only toward accuracy. One pair cannot establish a trend.
 
 ## Scorecard Measures
 
@@ -87,6 +110,13 @@ For OpenAI, keep roles distinct: `OAI-SearchBot` supports search, `GPTBot` conce
 ### Prompt and sample notes
 [Platform/model, prompt IDs, locale, search mode, replicates, failures, coding changes]
 
+### Buyer discovery (when in scope)
+| Platform and mode | Intent | Wording | Target mentions | Target recommendations | Target citations | Other recommendations | No product recommended |
+|---|---|---|---|---|---|---|---|
+| [platform/mode] | [ID] | [category or problem] | [n/N] | [n/N] | [n/N] | [product and count] | [count] |
+
+Accuracy checks by prompt ID — [answer excerpt, attributed source, verification result and dated evidence]
+
 ### Findings
 [Observed changes, repeated observations, site-specific comparison, and limitations]
 
@@ -98,7 +128,7 @@ For OpenAI, keep roles distinct: `OAI-SearchBot` supports search, `GPTBot` conce
 
 - Compare the same evidence class and scope over time. Do not explain a response-rate change with bot access logs alone.
 - Use repeated observations and a site-specific baseline before calling a difference meaningful.
-- A citation can be recorded only when the response attributes the source. A page being fetched does not imply citation.
+- A citation requires source attribution. A bare URL proves neither attribution nor web search. A page being fetched does not imply citation.
 - A click referral records an attributed session, not dark traffic or every AI-influenced visit.
 - A survey records a respondent's report, not verified exposure or complete attribution.
 - A platform-wide change is a hypothesis unless the same stable sample shows it across comparable entities.
