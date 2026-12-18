@@ -21,6 +21,7 @@ An interface is correct when all of these hold:
 |------|-----------|---------|
 | Missing product or visual direction | [references/ux-brief.md](references/ux-brief.md) | Implementation-ready UX brief |
 | Choosing a direction | [references/art-direction.md](references/art-direction.md) | Direction catalog, signature element, texture, anti-patterns |
+| Selecting an external resource | [references/design-resources.md](references/design-resources.md) | Components, fonts, color, illustration, effects, and scroll verification |
 | Token system | [references/design-tokens.md](references/design-tokens.md) | Token contract, role notes, extension rules |
 | CSS implementation | [references/css-patterns.md](references/css-patterns.md) | Typography, color, motion, spatial composition |
 | Measurable UI constraints | [references/ui-implementation-guide.md](references/ui-implementation-guide.md) | Type scale, forms, buttons, tables, dark mode |
@@ -41,6 +42,8 @@ Determine purpose, audience, constraints (framework, performance budget, accessi
 
 Load `art-direction.md`. Pick one direction and execute it precisely. Do not blend directions, and do not repeat the previous build's choices. Name the signature element before writing code.
 
+When the project lacks a suitable pattern or asset, use `design-resources.md` to choose an example that fits the direction and the existing stack.
+
 ### 3. Define tokens
 
 Load `design-tokens.md` and fill every role before any layout work. Unfilled roles mean skipped decisions.
@@ -56,6 +59,8 @@ Use `web-interface-standards.md`. Cover offline, partial or delayed data, user e
 ### 6. Validate
 
 Run `css-polish-tips.md` and `motion-patterns.md`, then the quality gate below. For a substantial build or refinement, render representative desktop and mobile views and apply `visual-critique.md`. Preserve comparable baseline screenshots for refinement work when practical. Fix the highest-impact gaps and re-render before completion.
+
+For pinned sections, scroll-triggered sequences, or scroll-controlled media, [verify intermediate scroll states](references/design-resources.md#verify-a-scroll-driven-section) even when the design uses no external assets.
 
 ## Output Shape
 
