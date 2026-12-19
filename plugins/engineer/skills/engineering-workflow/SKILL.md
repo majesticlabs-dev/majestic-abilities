@@ -64,6 +64,13 @@ Reproduce the failure before editing when the environment permits. Trace the rea
 
 After the fix, rerun the original trigger with equivalent starting state. Include persisted state produced by the failure when it remains within the requested contract. Compare the observed result with the original expectation.
 
+### Refactors and migrations
+
+1. Identify the observable behavior, public interfaces, persisted data, and side effects that must survive the change. Separate any requested behavior change from the preservation work.
+2. Run the smallest relevant check on the original implementation. If coverage is missing, capture the behavior at its public boundary first. Resolve a failing or unavailable baseline before relying on it as evidence of equivalence.
+3. Make one focused change per pass. Rerun the same check with the same inputs and expectations before building on that pass. Investigate new failures at the pass that introduced them.
+4. For a staged migration, record which consumers still use the old path, what proves the transition is complete, and how to recover. Retire the old path only when the compatibility requirements and evidence allow it.
+
 ### Feature work
 
 Use the accepted behavior and the repository's current design as the contract. Plan first when the feature has material design, integration, migration, permission, or rollout choices. Implement in small end-to-end increments. Add meaningful checks for observable behavior, important failure paths, and affected consumers. Stop when the requested scope is proven.

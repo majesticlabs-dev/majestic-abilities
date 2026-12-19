@@ -230,6 +230,15 @@ document.querySelectorAll('.magnetic').forEach((btn) => {
 
 ---
 
+## Verify Rendered Motion
+
+1. Record the viewport, initial state, triggering action, and expected sequence. For a replayable scene, use the same test clock and random seed across comparisons when available.
+2. Inspect rendered frames at the start, an important intermediate moment, and the settled state. Capture the same timestamp or scroll position on each pass. For canvas and WebGL, examine the rendered pixels directly. DOM state alone cannot show clipping or a blank frame.
+3. Play the interaction at normal speed to check pacing, interruptions, and jumps. Repeat with reduced motion enabled and confirm the final state and controls remain reachable.
+4. After a correction, replay the same input and compare the same frames. Report any state that could not be reproduced. Frame captures alone cannot establish real-time smoothness.
+
+---
+
 ## Performance Checklist
 
 - [ ] Only animate `transform` and `opacity`

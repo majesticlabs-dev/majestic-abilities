@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Wiki"
+  short_description: "Maintain and check source-backed project knowledge"
+  default_prompt: "Use $project-wiki to audit the project wiki for stale guidance and broken links, then report the evidence without editing files."

@@ -24,7 +24,7 @@
       "name": "majestic-core",
       "source": "./plugins/core",
       "description": "Foundational agent capabilities for repository readiness, scoped guidance, working-context recovery, and durable session handoffs.",
-      "version": "5.0.1",
+      "version": "5.1.0",
       "category": "core",
       "keywords": [
         "repository",
@@ -60,7 +60,7 @@
       "name": "majestic-engineer",
       "source": "./plugins/engineer",
       "description": "Coordinate engineering workflows, create and maintain project verification skills, and investigate, plan, review, simplify, and harden software changes.",
-      "version": "5.0.0",
+      "version": "5.1.0",
       "category": "engineer",
       "keywords": [
         "engineering",
@@ -84,7 +84,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "frontend",
       "keywords": [
         "frontend",
@@ -108,7 +108,7 @@
       "name": "majestic-misc",
       "source": "./plugins/misc",
       "description": "Portable capabilities for actionable communication, lessons learned, visual explanations, execution grading, and skill design.",
-      "version": "5.0.0",
+      "version": "5.0.1",
       "category": "misc",
       "keywords": [
         "skills",

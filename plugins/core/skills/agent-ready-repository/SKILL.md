@@ -1,13 +1,13 @@
 ---
 name: agent-ready-repository
-description: "Create root AGENTS.md guidance for a project, or fix guidance, commands, and boundaries when coding agents repeatedly misuse them."
+description: "Create or trim root AGENTS.md guidance, turn recurring review feedback into tested repository rules, or fix commands and boundaries that coding agents repeatedly misuse."
 ---
 
 # Agent-Ready Repository
 
 Treat repeated agent failures as repository feedback. Fix missing context and deterministic enforcement before adding more generic instructions.
 
-Use the **Create Root Guidance** route when the repository has no root `AGENTS.md`. Use the **Repair Workflow** when agents repeatedly misuse existing guidance, commands, or boundaries.
+Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
 
 ## Principles
 
@@ -70,6 +70,7 @@ Use `agents-md-hierarchy` when the repository specifically needs nested guidance
 | --- | --- |
 | wrong command | documented wrapper command plus clear error |
 | missing local rule | nearest scoped `AGENTS.md` entry |
+| recurring review feedback that requires judgment | scoped rule with a supported alternative and a [three-case review check](references/patterns.md#test-a-review-rule) |
 | import boundary violation | structural test or linter rule |
 | stale generated output | generator check or source-clean validator |
 | dangerous deployment | explicit approval gate |
@@ -116,7 +117,9 @@ Periodically check for:
 
 Keep completion criteria: implement the requested behavior, exercise it where practical, fix failures caused by the change, and continue to the agreed endpoint or a concrete blocker. Allow safe local verification with disposable data within the task's authorization. Retain approval boundaries for destructive actions, shared resources, external writes, and deployment.
 
-Automated cleanup may propose changes, but destructive cleanup still requires normal review and validation.
+When trimming instructions, change one related group at a time. Compare representative tasks with and without that group using the same starting snapshot, prompts, tools, and settings in isolated runs. Compare actual edits, checks, and boundary adherence. Restore guidance whose removal causes a regression and narrow the comparison to individual rules. Preserve required constraints even when the sample tasks never exercise them.
+
+If replay is unavailable or outside the task's authority, report the proposed change and the cases still needing verification. Automated cleanup may propose changes, but destructive cleanup still requires normal review and validation.
 
 Load [patterns.md](references/patterns.md) when creating root guidance, a guidance template, or a structural check.
 

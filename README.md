@@ -1,6 +1,6 @@
 # Majestic Abilities
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 179 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 181 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -184,15 +184,15 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 179 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 190 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 181 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 192 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
 | [Cloudflare](plugins/cloudflare/skills/) | `majestic-cloudflare` | 11 | Cloudflare platform, Workers, Agents SDK, Durable Objects, security, infrastructure, and deployment |
-| [Core](plugins/core/skills/) | `majestic-core` | 5 | Root AGENTS.md creation, agent-ready repositories, nested guidance audits, context recovery, durable session handoffs, and daily project reviews |
+| [Core](plugins/core/skills/) | `majestic-core` | 6 | Root AGENTS.md creation, agent-ready repositories, nested guidance audits, [project wiki maintenance](plugins/core/skills/project-wiki/), context recovery, durable session handoffs, and daily project reviews |
 | [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
 | [DevOps](plugins/devops/skills/) | `majestic-devops` | 10 | OpenTofu, Ansible, cloud-init, Kamal, secrets, storage, and infrastructure review |
-| [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 15 | Verification skill creation and upkeep, checked statecharts, codebase investigation, planning, review, testing, complexity, logging, and code simplification |
+| [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 16 | Verification skill creation and upkeep, checked statecharts, codebase investigation, planning, review, testing, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), complexity, logging, and code simplification |
 | [Founder](plugins/founder/skills/) | `majestic-founder` | 12 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
@@ -303,7 +303,7 @@ scripts/check-cookbooks.sh
 scripts/check-skills-cli.sh
 ```
 
-The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, `og-images`, `scannable`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
+The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `benchmark-optimization`, `company-values`, `manual-service-pilot`, `og-images`, `project-wiki`, `scannable`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
 
 ## License
 

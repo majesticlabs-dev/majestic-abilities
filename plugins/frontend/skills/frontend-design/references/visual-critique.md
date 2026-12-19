@@ -6,9 +6,15 @@ Use this review after a substantial interface build or refinement has a rendered
 
 Review representative desktop and mobile screenshots. Include important interaction states when they affect the design. For refinement work, keep comparable baseline screenshots when practical.
 
-Record the product goal, audience, intended tone, and any supplied quality references. Treat references as a quality bar, not a layout to reproduce.
+Record the product goal, audience, intended tone, and the role of each supplied reference. Use inspiration to judge quality and direction. Use an approved implementation mockup to check the views and states it specifies.
 
 When an independent reviewer is available, provide only the screenshots and review context. Withhold code, implementation history, prior feedback, and target scores so those details do not bias the review.
+
+## Compare an Approved Mockup
+
+1. Render the same viewport, content, and interaction state where possible. Identify any differences in the setup that limit comparison.
+2. Compare hierarchy, geometry, type, color, imagery, and controls side by side. For each material gap, record what the mockup shows, what the render shows, and the correction. For example, a primary action visible beside the title in the mockup wraps below it in the render at the same width.
+3. Reproduce that view after the fix and mark the gap resolved only when the new render confirms it. Recheck affected responsive states. For unspecified sizes, judge usability and hierarchy and identify the adaptation as a design decision.
 
 ## Review
 

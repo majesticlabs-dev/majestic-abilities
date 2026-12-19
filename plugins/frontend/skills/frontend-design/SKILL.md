@@ -25,12 +25,12 @@ An interface is correct when all of these hold:
 | Token system | [references/design-tokens.md](references/design-tokens.md) | Token contract, role notes, extension rules |
 | CSS implementation | [references/css-patterns.md](references/css-patterns.md) | Typography, color, motion, spatial composition |
 | Measurable UI constraints | [references/ui-implementation-guide.md](references/ui-implementation-guide.md) | Type scale, forms, buttons, tables, dark mode |
-| Motion | [references/motion-patterns.md](references/motion-patterns.md) | Page load, scroll triggers, hover, performance |
+| Motion | [references/motion-patterns.md](references/motion-patterns.md) | Page load, scroll triggers, hover, performance, repeatable frame checks |
 | States, a11y, failure paths | [references/web-interface-standards.md](references/web-interface-standards.md) | Keyboard, touch targets, failure states, budgets |
 | Polish | [references/css-polish-tips.md](references/css-polish-tips.md) | Accessibility debugging, focus, defensive CSS |
 | React/Vue | [references/react-vue.md](references/react-vue.md) | Framer Motion, Vue Transitions, token-driven components |
 | Landing pages | [references/landing-page-design.md](references/landing-page-design.md) | Section design, palettes, typography pairings |
-| Rendered critique | [references/visual-critique.md](references/visual-critique.md) | Screenshot-first review and bounded correction loop |
+| Rendered critique | [references/visual-critique.md](references/visual-critique.md) | Screenshot review, approved mockup comparison, and bounded correction loop |
 
 ## Workflow
 
@@ -40,7 +40,7 @@ Determine purpose, audience, constraints (framework, performance budget, accessi
 
 ### 2. Commit to an art direction
 
-Load `art-direction.md`. Pick one direction and execute it precisely. Do not blend directions, and do not repeat the previous build's choices. Name the signature element before writing code.
+When the user has approved a design for implementation, preserve its direction and identify which views and states it specifies. Otherwise load `art-direction.md`, pick one direction, and avoid repeating the previous build's choices. Do not blend directions. Name the signature element before writing code.
 
 When the project lacks a suitable pattern or asset, use `design-resources.md` to choose an example that fits the direction and the existing stack.
 
@@ -78,7 +78,7 @@ The output is invalid if any check fails:
 - [ ] Tokens drive styling decisions
 - [ ] Typography is deliberate, not a system default
 - [ ] Palette is limited, intentional, and contrast-safe
-- [ ] Layout uses consistent grid logic with at least one intentional break
+- [ ] Layout follows the approved mockup where supplied. Original layouts use consistent grid logic with at least one intentional break.
 - [ ] Motion communicates structure or feedback and honors `prefers-reduced-motion`
 - [ ] All interaction states implemented
 - [ ] Failure and recovery states designed on brand

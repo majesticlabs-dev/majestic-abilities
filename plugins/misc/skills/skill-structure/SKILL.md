@@ -134,6 +134,13 @@ Remove or isolate:
 
 Document real environment requirements through instructions or the standard `compatibility` field when appropriate.
 
+## Test Skill Selection and Behavior
+
+1. **Define cases before testing.** Include a direct invocation, a natural request that describes the task without naming the skill, and a similar request that belongs elsewhere. For explicit-only skills, both unnamed cases must stay inactive. Specify the observable outcome and any forbidden actions for each case.
+2. **Use the target catalog.** Check the installed name, description, and invocation policy alongside competing skills. Run each authorized case in a fresh session on an isolated copy of the same starting state. Keep the prompt, model, tools, and settings fixed between comparisons.
+3. **Score selection and execution separately.** Check which skill loaded, then inspect actual actions, files, and results against the expected outcome. A good answer alone cannot establish activation. Mark unavailable evidence as unverified.
+4. **Change one thing and repeat.** For a routing mistake, adjust the name or description. For a behavior mistake, isolate the instruction in question. Replay the same cases, including the near miss, and investigate inconsistent results before claiming improvement.
+
 ## Validation Checklist
 
 - [ ] The capability test justifies a skill.
@@ -141,6 +148,7 @@ Document real environment requirements through instructions or the standard `com
 - [ ] Directory and `name` match.
 - [ ] Frontmatter parses as strict YAML.
 - [ ] Description has concrete activation language.
+- [ ] Direct, implicit, and near-miss cases match the intended invocation policy and behavior, or unrun cases are identified.
 - [ ] Main instructions are focused and actionable.
 - [ ] Supporting links resolve inside the skill directory.
 - [ ] A catalog skill does not depend on or route to sibling skills. A cookbook keeps `metadata.requires` and its installation command synchronized.

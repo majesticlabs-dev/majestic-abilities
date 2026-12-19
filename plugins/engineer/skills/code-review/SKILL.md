@@ -27,6 +27,8 @@ Establish:
 
 If the scope is empty or ambiguous, say so instead of reviewing an assumed change set.
 
+For security-focused reviews or changes to access, sensitive data flows, or trust boundaries, use the [threat model checklist](references/threat-model.md) to identify relevant policy, assumptions, and gaps in coverage.
+
 ## Workflow
 
 1. Read the entire change set before forming conclusions.

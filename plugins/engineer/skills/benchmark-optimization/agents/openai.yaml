@@ -1,0 +1,4 @@
+interface:
+  display_name: "Benchmark Optimization"
+  short_description: "Improve one measured result through controlled trials"
+  default_prompt: "Use $benchmark-optimization to reduce bundle size in up to five trials, preserving the public API and reporting every result."

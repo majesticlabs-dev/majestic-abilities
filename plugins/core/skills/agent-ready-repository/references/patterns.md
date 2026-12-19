@@ -92,6 +92,20 @@ Guide: docs/architecture/data-access.md
 - Can contributors run the exact check locally?
 - Is there a fixture proving the validator catches the prohibited case?
 
+## Test a Review Rule
+
+Start from recurring review comments. Move mechanically detectable mistakes into an existing check where possible. For a judgment call, state what must stay true, where it applies, and the supported way to make the change.
+
+For example, existing clients must be able to read the order total from the current API version. Keep `total` available when introducing a replacement.
+
+| Isolated diff | Expected response to this rule |
+| --- | --- |
+| Replace `total` with `amount` in the current order response | Flag the compatibility break and explain how to preserve `total` |
+| Add `amount` alongside the unchanged `total` | Stay silent |
+| Change the styling of an internal dashboard | Stay silent |
+
+Review each diff independently from the same base under the proposed guidance. Keep the expected answers out of the review prompt. Compare the actual findings with all three expectations. If the violation is missed or either control is flagged, refine the rule's scope or wording and repeat the same cases.
+
 ## Guidance Placement
 
 - Root guidance: repository-wide commands and invariants
