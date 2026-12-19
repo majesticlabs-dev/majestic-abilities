@@ -1,6 +1,6 @@
 # Majestic Abilities
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 178 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 179 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -184,7 +184,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 178 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 189 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 179 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 190 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -203,7 +203,7 @@ The catalog contains 178 skills plus nine cookbooks. Two repository-operating sk
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 6 | ICP, outbound, pipeline, enablement, proposals, and account expansion |
 | [SEO](plugins/seo/skills/) | `majestic-seo` | 23 | Technical SEO, [OG images and social link previews](plugins/seo/skills/og-images/), content strategy, schema, AEO, and AI search visibility |
 | [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |
-| [Writing](plugins/writing/skills/) | `majestic-writing` | 11 | Technical documentation, voice capture, brand voice, drafting, editing, copy, and structure |
+| [Writing](plugins/writing/skills/) | `majestic-writing` | 12 | Technical documentation, voice capture, brand voice, drafting, editing, [scannable formatting that preserves wording](plugins/writing/skills/scannable/), copy, and structure |
 
 Core contains foundational repository and agent-session capabilities. Other categories do not depend on it. Misc is a temporary home for useful portable skills whose long-term category is not settled.
 
@@ -303,7 +303,7 @@ scripts/check-cookbooks.sh
 scripts/check-skills-cli.sh
 ```
 
-The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, `og-images`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
+The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `company-values`, `manual-service-pilot`, `og-images`, `scannable`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
 
 ## License
 

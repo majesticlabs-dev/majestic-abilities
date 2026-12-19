@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 189 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 189 abilities" >&2
+if ! grep -Fq 'Found 190 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 190 abilities" >&2
   exit 1
 fi
 
@@ -31,6 +31,7 @@ for skill in \
   statechart \
   codebase-investigation \
   technical-writing \
+  scannable \
   session-recall \
   daily-project-review \
   video-production \
@@ -60,7 +61,7 @@ done
     --skill plugin-release session-handoff sort-hat \
       engineering-workflow code-review implementation-planning test-reviewer writing-pr \
       create-verification-skill maintain-verification-skill statechart \
-      codebase-investigation technical-writing session-recall daily-project-review video-production \
+      codebase-investigation technical-writing scannable session-recall daily-project-review video-production \
       og-images \
     --agent codex \
     --copy \
@@ -70,7 +71,7 @@ done
 for skill in plugin-release session-handoff sort-hat \
   engineering-workflow code-review implementation-planning test-reviewer writing-pr \
   create-verification-skill maintain-verification-skill statechart \
-  codebase-investigation technical-writing session-recall daily-project-review video-production \
+  codebase-investigation technical-writing scannable session-recall daily-project-review video-production \
   og-images; do
   if [ ! -f "$tmp_project/.agents/skills/$skill/SKILL.md" ]; then
     echo "FAIL: Skills CLI did not install $skill for Codex" >&2
@@ -80,6 +81,11 @@ done
 
 # Check that the optional crop helper ships without requiring ImageMagick here.
 sh -n "$tmp_project/.agents/skills/og-images/scripts/preview.sh"
+
+if [ ! -f "$tmp_project/.agents/skills/scannable/agents/openai.yaml" ]; then
+  echo "FAIL: Skills CLI did not copy the scannable picker metadata" >&2
+  exit 1
+fi
 
 # Exercise the installed example, including its expected violation signal.
 python3 - "$tmp_project" <<'PY'
@@ -180,4 +186,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 189 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 190 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scannable"
+  short_description: "Make text easier to scan without changing a word"
+  default_prompt: "Use $scannable to make this text easier to scan while preserving every word and punctuation mark in order."
