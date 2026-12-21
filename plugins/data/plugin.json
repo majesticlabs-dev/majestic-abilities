@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-data",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "data",
     "pipelines",
