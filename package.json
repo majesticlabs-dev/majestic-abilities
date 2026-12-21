@@ -1,6 +1,7 @@
 {
   "name": "majestic-abilities",
-  "version": "0.1.4",
+  "version": "0.1.5",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Portable agent skills organized by capability category.",
   "keywords": [
     "pi-package",

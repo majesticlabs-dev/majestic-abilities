@@ -1,11 +1,11 @@
 {
   "name": "majestic-marketing",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Positioning, naming, content, campaigns, and growth experiments grounded in verified evidence.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "marketing",
     "content",

@@ -1,12 +1,12 @@
 {
   "name": "majestic-video",
   "displayName": "Majestic Video",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "description": "Plan, edit, and verify short films, product shots, and seamless web loops. Review motion, repair continuity, and prepare web exports.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "video",
     "motion",

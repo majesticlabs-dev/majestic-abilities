@@ -1,12 +1,12 @@
 {
   "name": "majestic-core",
   "displayName": "Majestic Core",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "Foundational agent capabilities for repository readiness, scoped guidance, working-context recovery, and durable session handoffs.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "repository",
     "agents",

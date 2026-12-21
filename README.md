@@ -1,5 +1,7 @@
 # Majestic Abilities
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 181 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
@@ -307,7 +309,7 @@ The checks validate plugin manifests, the exact public inventory, cookbook place
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0 (MIT + NO CLAUDE)](LICENSE)
 
 ## About Majestic Marketplace
 

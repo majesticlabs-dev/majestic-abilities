@@ -1,11 +1,11 @@
 {
   "name": "majestic-product",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "product",
     "prd",

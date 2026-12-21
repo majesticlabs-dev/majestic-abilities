@@ -1,12 +1,12 @@
 {
   "name": "majestic-seo",
   "displayName": "Majestic SEO",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "description": "Technical SEO, OG images and social link previews, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
   "author": {
     "name": "Majestic Labs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "seo",
     "aeo",
