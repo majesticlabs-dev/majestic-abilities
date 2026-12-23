@@ -92,7 +92,7 @@ accessories:
   registry:
     image: registry:2
     host: 203.0.113.10
-    port: "5555:5000"
+    port: "127.0.0.1:5555:5000"
     volumes:
       - registry_data:/var/lib/registry
 ```
@@ -104,7 +104,7 @@ accessories:
   db:
     image: postgres:16
     host: 203.0.113.10
-    port: 5432
+    port: "127.0.0.1:5432:5432"
     env:
       clear:
         POSTGRES_DB: myapp_production
@@ -118,11 +118,13 @@ accessories:
   redis:
     image: redis:7-alpine
     host: 203.0.113.10
-    port: 6379
+    port: "127.0.0.1:6379:6379"
     directories:
       - data:/data
     cmd: redis-server --appendonly yes
 ```
+
+Without a bind address, Docker publishes an accessory port on every interface and bypasses UFW. The app reaches accessories by container name on the `kamal` network, such as `myapp-db:5432`, and does not need a published port.
 
 ### Docker Volumes for Persistence
 

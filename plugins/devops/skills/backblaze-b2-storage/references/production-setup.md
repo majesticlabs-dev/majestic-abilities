@@ -70,10 +70,10 @@ resource "b2_bucket" "backups" {
     algorithm = "AES256"
   }
 
+  # Do not set days_from_uploading_to_hiding here: it expires current backups by age.
   lifecycle_rules {
-    file_name_prefix              = ""
-    days_from_hiding_to_deleting  = 90
-    days_from_uploading_to_hiding = 30
+    file_name_prefix             = ""
+    days_from_hiding_to_deleting = 90
   }
 }
 

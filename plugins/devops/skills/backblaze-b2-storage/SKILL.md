@@ -41,8 +41,10 @@ b2 rm --dry-run --recursive --versions b2://my-bucket/path/to/folder/
 b2 sync /local/path b2://my-bucket/prefix/
 b2 sync b2://my-bucket/prefix/ /local/path
 
+# --keep-days and --delete are mutually exclusive.
+# Use --delete instead to remove files missing from the source immediately.
 b2 sync /local/path b2://my-bucket/ \
-  --threads 20 --delete --keep-days 30 --exclude-regex ".*\.tmp$"
+  --threads 20 --keep-days 30 --exclude-regex ".*\.tmp$"
 ```
 
 ## Terraform Provider
