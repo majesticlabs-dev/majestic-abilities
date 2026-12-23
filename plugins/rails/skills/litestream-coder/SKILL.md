@@ -34,7 +34,7 @@ dbs:
 
 ### Migrate a 0.3 configuration
 
-Litestream 0.5 ignores the 0.3 per-replica keys `retention`, `snapshot-interval`, `retention-check-interval` and `validation-interval`. It logs a warning and falls back to 24 hours of retention.
+Litestream 0.5 ignores the 0.3 per-replica keys `retention`, `snapshot-interval` and `retention-check-interval`. It logs a warning and falls back to 24 hours of retention.
 
 1. Replace the `replicas:` list with one `replica:` map per database.
 2. Move retention to the top-level `snapshot:` block.
