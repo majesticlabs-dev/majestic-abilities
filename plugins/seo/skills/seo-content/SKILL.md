@@ -9,7 +9,7 @@ Create **one** publishable SEO/AEO content asset that answers real search intent
 
 Use this when the user asks to write SEO content, choose the next search-led article, turn keyword research into a finished asset, or create a guide, how-to, listicle, or comparison around explicit search intent.
 
-Do not use this for a general article without a keyword, search opportunity, or SEO/AEO workflow. Use `keyword-research` when the user only wants a keyword set or opportunity analysis.
+Do not use this for a general article without a keyword, search opportunity, or SEO/AEO workflow, or when the user only wants a keyword set or opportunity analysis.
 
 ---
 

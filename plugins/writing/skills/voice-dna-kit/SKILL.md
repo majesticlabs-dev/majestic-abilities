@@ -206,7 +206,12 @@ One edit creates a candidate preference, not a universal rule. Promote it into t
 
 ## Apply a profile
 
-Require a voice guide or `voice-dna.md`. Draft for meaning first. Run [analyze-style.sh](scripts/analyze-style.sh) on the draft. Return the draft, the register used, and remaining deviations.
+Require a voice guide or `voice-dna.md`. Run [analyze-style.sh](scripts/analyze-style.sh) on the draft or supplied text.
+
+- **Draft:** write for meaning first. Return the draft, the register used, and remaining deviations.
+- **Check:** do not rewrite. Return the register used and the deviations.
+
+Do not invent facts, quotations, experiences, endorsements, or authorship to match the voice, and do not copy distinctive source wording.
 
 Report only applicable constraints:
 

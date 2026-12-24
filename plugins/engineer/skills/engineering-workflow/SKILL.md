@@ -89,13 +89,13 @@ Correct failures within the implementation task's authority, then rerun the fail
 
 Invoke `create-verification-skill` to correct an existing verifier only when its instructions or owned drivers are stale. Verifier setup is a separate task: when no verifier is present, use sufficient existing project checks and report missing proof. Create one when the user requests that scope. Optional skills, skill packs, and formal methods are not prerequisites for executing available checks, and missing optional tools must not block them.
 
-Confirm that the process, binary, or served asset used for proof includes the change. Preserve evidence before cleaning up resources created by the run. Do not use shared or production state for local proof. The workflow and generated verifier must run without the creator remaining installed.
+Confirm that the process, binary, or served asset used for proof includes the change. Preserve evidence before cleaning up resources created by the run. Do not use shared or production state for local proof. The generated verifier must run without `create-verification-skill` installed; that skill is needed only to create or update a verifier.
 
 ## 4. Review and verify
 
 Run the narrowest existing project checks that prove the requested behavior, plus checks required by repository policy. Use disposable data and an isolated or proven read-only environment.
 
-Run the host's code reviewer (for example `/code-review` in Claude Code or `/review` in Codex), or review the diff inline, when the user asks for a code review or the change has concrete risk that warrants a separate review. Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
+Use a code reviewer you can invoke yourself (for example `/code-review` in Claude Code), delegate to a reviewer subagent, or review the diff inline, when the user asks for a code review or the change has concrete risk that warrants a separate review. Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
 
 Use a reviewer who did not write the change when independent review is requested or needed. Require each delegate's actual result before treating its work as complete. The main agent inspects the resulting change set, resolves material defects, and verifies any corrections.
 

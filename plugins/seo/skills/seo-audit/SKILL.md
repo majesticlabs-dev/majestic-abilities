@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: "Evaluate search performance and diagnose ranking issues."
+description: "Audit technical SEO, indexability, on-page content, internal links, and Google AI search readiness, or diagnose traffic and ranking drops."
 ---
 
 # SEO Audit Skill
@@ -63,7 +63,8 @@ Evaluate only the URLs and evidence in scope:
 - [ ] H1 tag and meaningful page structure
 - [ ] Heading hierarchy
 - [ ] Image alt text where it conveys information
-- [ ] Internal links (contextual, relevant)
+- [ ] Internal links point to the canonical 200 URL, use anchor text that describes the target, and sit where they answer the reader's next question
+- [ ] Priority pages in the known inventory are not orphaned or under-linked
 - [ ] External links and cited claims where evidence is needed
 - [ ] Structured data matches visible content and is valid for its intended consumer
 

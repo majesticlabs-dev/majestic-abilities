@@ -33,5 +33,5 @@ Minitest 6 moved `stub` and `Minitest::Mock` into the `minitest-mock` gem: add `
 
 | Method | Purpose |
 |--------|---------|
-| `Object.stub :method, value` | Stub return value |
+| `obj.stub :method, value do ... end` | Stub a return value for the length of the block |
 | `Minitest::Mock.new` | Verify a call to an external boundary, or a call that is the unit's contract |
