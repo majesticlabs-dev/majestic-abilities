@@ -110,13 +110,6 @@ img {
   overflow-wrap: break-word;
   word-break: break-word;
 }
-
-/* Flexbox gap fallback detection */
-@supports not (gap: 1rem) {
-  .flex-container > * + * {
-    margin-left: 1rem;
-  }
-}
 ```
 
 ## Dark Mode Helpers

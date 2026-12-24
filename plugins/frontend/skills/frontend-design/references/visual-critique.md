@@ -8,6 +8,8 @@ Review representative desktop and mobile screenshots. Include important interact
 
 Record the product goal, audience, intended tone, and the role of each supplied reference. Use inspiration to judge quality and direction. Use an approved implementation mockup to check the views and states it specifies.
 
+Start from the assumption that the requested change is not achieved, and look for evidence that it failed. A visible difference is not proof of the intended one. Take sizes, colors, and contrast ratios from computed styles or a measuring tool, never by eye; mark a value unmeasured when no tool is available. Keep data, theme, viewport, and interaction state the same between comparisons.
+
 When an independent reviewer is available, provide only the screenshots and review context. Withhold code, implementation history, prior feedback, and target scores so those details do not bias the review.
 
 ## Compare an Approved Mockup
@@ -39,6 +41,7 @@ Return:
 - no more than five gaps, ordered by user impact
 - one concrete correction for each gap
 - any critical functional, responsive, or accessibility problem
+- when a specific change was requested: `ACHIEVED`, `PARTIALLY ACHIEVED`, or `NOT ACHIEVED`, with the evidence for each goal
 
 ## Correction Loop
 

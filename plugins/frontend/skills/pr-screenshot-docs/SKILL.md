@@ -45,11 +45,19 @@ Use screenshots for static changes. Use video when timing, animation, drag behav
 
 ### 3. Store Media Safely
 
-Do not commit review media. Use the repository's established PR attachment flow and prefer durable access-controlled storage over anonymous temporary hosting. For GitHub repositories that provide `GITHUB_ATTACHMENTS_TOKEN`, follow [GitHub User Attachments](references/github-user-attachments.md).
+Do not commit review media. On GitHub, attach media with GitHub CLI 2.99 or later and push access. Reference the local files in the body file; `gh` rewrites each path to the uploaded URL:
+
+```sh
+gh pr edit 123 --body-file body.md --attach before.png --attach after.png
+```
+
+Paths in the body file are relative to its directory. An attached file the body does not reference is appended to the end. For a video player, put `![](demo.mp4)` alone in its paragraph. If `gh pr edit --help` has no `--attach`, ask the user to update `gh`. Elsewhere, use the repository's established attachment flow.
+
+When editing an existing body, start from its current text, preserve unrelated `user-attachments` embeds, and replace only evidence the change made stale. If some uploads fail, `gh` still saves the rest and exits non-zero, so re-read the saved body.
 
 Before uploading, confirm that media contains no credentials, personal data, private customer content, internal URLs, browser extensions, or unrelated applications. Use stable seeded data when possible.
 
-If the required upload credential or attachment mechanism is unavailable, do not claim that media was attached. Keep the media outside git and report the PR evidence as blocked.
+If the upload fails or push access is missing, do not claim that media was attached. Keep the media outside git and report the PR evidence as blocked.
 
 ### 4. Completion Rule
 
@@ -64,93 +72,23 @@ Include a visual comparison section in your PR description. For screenshots:
 
 | Before | After |
 |--------|-------|
-| ![Before: target state](user-attachments URL) | ![After: target state](user-attachments URL) |
+| ![Before: target state](before.png) | ![After: target state](after.png) |
 
 ### What Changed
 - [Specific visual change 1]
 - [Specific visual change 2]
 ```
 
-For videos, put each attachment URL on its own line:
+For videos, put each reference alone in its paragraph:
 
 ```markdown
 ## Visual Changes
 
 ### Before
-https://github.com/user-attachments/assets/...
+
+![](before.mp4)
 
 ### After
-https://github.com/user-attachments/assets/...
+
+![](after.mp4)
 ```
-
-## Viewport Recommendations
-
-Choose viewport size based on what you're documenting:
-
-| Target | Width | Height | Use Case |
-|--------|-------|--------|----------|
-| Mobile | 320 | 568 | Mobile-first responsive |
-| Tablet | 768 | 1024 | Tablet layouts |
-| Desktop | 1280 | 800 | Standard desktop |
-| Wide | 1440 | 900 | Wide desktop layouts |
-
-Start with the smallest affected viewport. Capture every viewport class needed to prove the changed responsive behavior. A mobile capture does not prove desktop behavior.
-
-## Best Practices
-
-### Capture Strategy
-
-- **Focus on the changed component** - don't capture full pages unless layout changed
-- **Use consistent viewports** - same size for before and after
-- **Capture interactive states** - hover, focus, active when relevant
-- **Include error states** - if you changed error handling UI
-
-### Documentation Quality
-
-- **Describe what changed** - don't make reviewers guess
-- **Explain why** - connect visual changes to user benefit
-- **Note accessibility** - mention contrast, focus indicators if relevant
-
-### When NOT to Capture
-
-- Pure backend changes with no UI impact
-- Code refactoring without visual changes
-- Test-only changes
-- Configuration updates with no rendered or interactive effect
-
-## Integration with PR Workflow
-
-Before submitting a UI change for review:
-
-1. Capture the baseline during reproduction, before implementation when practical.
-2. Implement and verify the change.
-3. Capture the same states and viewports afterward.
-4. Inspect the media for correctness and sensitive content.
-5. Upload and embed the comparison in the PR body.
-6. Preserve unrelated existing `user-attachments` embeds when editing a PR or issue body.
-7. Re-read the saved body and confirm that each new embed resolves.
-8. If a later change makes the evidence stale, recapture it and replace only the stale embeds.
-
-## Example PR Section
-
-```markdown
-## Visual Changes
-
-| Before | After |
-|--------|-------|
-| ![Before: button](user-attachments URL) | ![After: button](user-attachments URL) |
-
-### Changes Made
-- Increased button padding from 8px to 12px for better touch targets
-- Added subtle shadow for depth
-- Improved contrast ratio from 3.5:1 to 4.8:1 (now WCAG AA compliant)
-
-### Tested Viewports
-- [x] Mobile (320px)
-- [x] Tablet (768px)
-- [x] Desktop (1280px)
-```
-
-## Related Capability
-
-Apply `visual-validator` when the screenshots also need rigorous goal, accessibility, responsive, and design-system assessment.

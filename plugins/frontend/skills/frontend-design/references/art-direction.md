@@ -95,6 +95,9 @@ Reject the output if any of these are true:
 
 - default system fonts carry the entire identity
 - purple or blue-purple gradient on white is the main visual idea
+- warm cream background with a high-contrast serif and terracotta accent, or near-black with one bright accent, unless the brief asks for it
+- an all-caps eyebrow label above every heading, or 01/02/03 markers on content that is not a sequence
+- fade-and-slide-up entrances on every section and hover lifts on every card
 - centered hero, three feature cards, icon row
 - rounded corners and subtle shadows applied uniformly everywhere
 - emoji used as interface icons

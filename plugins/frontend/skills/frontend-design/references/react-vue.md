@@ -20,12 +20,12 @@ function Button({ variant = 'primary', size = 'md', children }) {
 }
 ```
 
-## Framer Motion Animations
+## Motion Animations
 
 **Staggered list reveal:**
 
 ```jsx
-import { motion } from 'framer-motion';
+import { motion } from "motion/react";
 
 function StaggeredList({ items }) {
   return (
@@ -55,7 +55,7 @@ function StaggeredList({ items }) {
 **Page transitions:**
 
 ```jsx
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from "motion/react";
 
 function PageWrapper({ children }) {
   return (
@@ -129,32 +129,23 @@ onMounted(() => {
 
 ## Tailwind Configuration
 
-```javascript
-// tailwind.config.js
-module.exports = {
-  theme: {
-    extend: {
-      fontFamily: {
-        display: ['Clash Display', 'sans-serif'],
-        body: ['Satoshi', 'sans-serif'],
-      },
-      colors: {
-        brand: {
-          DEFAULT: '#ff3366',
-          muted: 'rgba(255, 51, 102, 0.2)',
-        },
-        surface: {
-          DEFAULT: '#0a0a0a',
-          elevated: '#1a1a1a',
-        },
-      },
-      animation: {
-        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
-        'slide-in': 'slideIn 0.4s ease-out',
-      },
-    },
-  },
+```css
+@import "tailwindcss";
+@theme {
+  --font-display: "Clash Display", sans-serif;
+  --font-body: "Satoshi", sans-serif;
+  --color-brand: #ff3366;
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #1a1a1a;
+  --animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 ```
+
+For a v3 project, keep its existing `tailwind.config.js`.
 
 **Avoid Tailwind's default color palette.** Create custom colors matching your aesthetic.

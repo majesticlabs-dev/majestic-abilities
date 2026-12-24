@@ -1,6 +1,6 @@
 # Landing Page Visual Design
 
-Visual design principles for high-converting, award-worthy landing pages. Complements `landing-page-builder` skill (copy) with implementation guidance.
+Visual design principles for high-converting, award-worthy landing pages.
 
 ## Pre-Code Checklist
 
@@ -226,10 +226,10 @@ Alternative: Split layout
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-input:focus {
-  outline: none;
+.form-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
 
 .form-input::placeholder {
@@ -277,40 +277,6 @@ Alternative: Split layout
 
 ---
 
-## Color Palettes by Aesthetic
-
-### Dark Theme (Recommended for Tech)
-
-```css
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-elevated: #12121a;
-  --bg-surface: #1a1a24;
-  --text-primary: #ffffff;
-  --text-muted: #a0a0a0;
-  --text-subtle: #666666;
-  --accent: #00d4ff;        /* Electric cyan */
-  --accent-muted: rgba(0, 212, 255, 0.15);
-}
-```
-
-### Light Theme (Sophisticated)
-
-```css
-:root {
-  --bg-primary: #faf9f7;    /* Warm off-white */
-  --bg-elevated: #ffffff;
-  --bg-surface: #f0eeeb;
-  --text-primary: #1a1a1a;
-  --text-muted: #666666;
-  --text-subtle: #999999;
-  --accent: #d35400;        /* Terracotta */
-  --accent-muted: rgba(211, 84, 0, 0.1);
-}
-```
-
----
-
 ## Typography Pairings
 
 | Aesthetic | Headlines | Body |
@@ -320,13 +286,7 @@ Alternative: Split layout
 | **Brutalist** | JetBrains Mono, IBM Plex Mono | IBM Plex Mono |
 | **Playful** | Fredoka, Quicksand | DM Sans |
 
-**Google Fonts load example:**
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Satoshi:wght@400;500&display=swap" rel="stylesheet">
-```
+Check that the chosen host serves each family. Google Fonts does not serve Clash Display or Satoshi, and a combined request can succeed while omitting the missing family.
 
 ---
 
@@ -362,7 +322,6 @@ For self-contained landing pages:
 
   <script>
     // Intersection Observer for scroll reveals
-    // Magnetic button effects
     // Form handling
   </script>
 </body>
@@ -375,4 +334,3 @@ For self-contained landing pages:
 
 - `motion-patterns.md` - Animation timing and implementation
 - `ui-implementation-guide.md` - Form fields, buttons, typography constraints
-- `landing-page-builder` skill (majestic-marketing) - Copy structure and messaging
