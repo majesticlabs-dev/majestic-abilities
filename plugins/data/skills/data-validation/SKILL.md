@@ -144,12 +144,12 @@ Prefer a small actionable alert set over a noisy comprehensive dashboard.
 Do not let a composite score average away a failed critical invariant. Report:
 
 - critical checks individually
-- dimension-level status
+- status by dimension, such as completeness, uniqueness, validity, and timeliness
 - trends and exceptions
 - unknown or unevaluable checks
 - overall status based on explicit gating logic
 
-Do not count an unknown check as a pass, and do not let a composite score hide a blocker.
+Do not count an unknown check as a pass.
 
 ## Output
 
@@ -187,3 +187,4 @@ Do not count an unknown check as a pass, and do not let a composite score hide a
 - Coercions are deliberate and non-lossy.
 - Schema evolution covers semantic changes.
 - Error evidence is actionable and privacy-safe.
+- Thresholds have a stated reason, and alerts name an owner and affected consumers.

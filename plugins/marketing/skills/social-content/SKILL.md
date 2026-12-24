@@ -7,7 +7,7 @@ description: Plan and draft LinkedIn posts and X threads, including from an exis
 
 ## Boundary
 
-Own professional social distribution. Do not present ranking folklore, fixed posting times, or reach multipliers as facts, and do not fabricate personal stories or results. Deliver drafts. Do not post, comment, like, connect or message on LinkedIn through browser automation or an AI agent, which LinkedIn prohibits. On X, automate only through the official API and its automation rules.
+Own professional social distribution. Do not present ranking folklore, fixed posting times, or reach multipliers as facts, and do not fabricate personal stories or results. Deliver drafts. Do not post, comment, like, connect or message on LinkedIn through browser automation or an unauthorized tool or AI agent, which LinkedIn prohibits. On X, automate only through the official API and its automation rules.
 
 ## Required Inputs
 

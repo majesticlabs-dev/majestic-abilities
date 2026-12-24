@@ -1,6 +1,6 @@
 ---
 name: data-pipeline-design
-description: "Design, assess sources for, and test batch or incremental ETL, ELT, or CDC pipelines, including dbt incremental models: grain, idempotency, recovery, and reconciliation."
+description: "Design, assess sources for, and test batch or incremental ETL, ELT, or CDC pipelines, including dbt incremental models and snapshots: grain, idempotency, recovery, and reconciliation."
 ---
 
 # Data Pipeline Design
@@ -49,6 +49,8 @@ Measure relevant baselines without turning observations into permanent threshold
 - distribution shifts across sampled periods
 
 Explain known exceptions such as negative refunds or historically nullable fields.
+
+Label each source fact as observed, declared, or inferred. Keep the grain separate from the extraction cursor and its tie-breaker, and record unknowns instead of guessing.
 
 Record the findings with [source-assessment-template.md](references/source-assessment-template.md).
 
@@ -200,14 +202,14 @@ Reconcile with an oracle independent of the implementation where possible.
 
 ## Deliverable
 
-Return:
+Return the parts the request needs: the source assessment alone, the test matrix alone, or the full design.
 
-1. Pipeline contract
-2. Load-strategy decision
-3. Stage and grain diagram
-4. Checkpoint and idempotency design
-5. Late-data, delete, and backfill behavior
-6. Storage and schema-evolution plan
+1. Source assessment, when the source is unfamiliar
+2. Pipeline contract
+3. Load-strategy decision
+4. Stage and grain diagram
+5. Checkpoint and idempotency design
+6. Late-data, delete, and backfill behavior
 7. Validation and reconciliation controls
 8. Failure, rollback, and replay plan
 9. Observability fields
@@ -215,6 +217,8 @@ Return:
 11. Implementation slices
 
 ## Quality Gate
+
+Check the items that apply to the parts returned:
 
 - Grain and keys are explicit at every stage.
 - Reruns cannot silently duplicate or corrupt data.

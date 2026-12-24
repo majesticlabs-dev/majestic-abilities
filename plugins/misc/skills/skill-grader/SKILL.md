@@ -1,6 +1,6 @@
 ---
 name: skill-grader
-description: "Evaluate skill executions from transcripts and outputs; identify unsupported claims and evidence-backed skill changes."
+description: "Grade a skill run against its criteria, or audit whether a skill helped across sessions, from transcripts and outputs. Use when checking a skill run, reviewing eval transcripts, or deciding what to change in a skill."
 ---
 
 # Skill Grader

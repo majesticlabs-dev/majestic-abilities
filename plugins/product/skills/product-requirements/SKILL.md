@@ -5,7 +5,7 @@ description: "Write a feature brief for an undecided direction, or a product req
 
 # Product Requirements
 
-Create the smallest PRD that makes the product decision, expected behavior, and success criteria unambiguous.
+Write a one-page decision brief when the direction is undecided, or the smallest PRD that makes an approved product decision, expected behavior, and success criteria unambiguous.
 
 ## Boundary
 

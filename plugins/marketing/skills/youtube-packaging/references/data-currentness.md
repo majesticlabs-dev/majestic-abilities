@@ -15,5 +15,5 @@ Public data is incomplete. Impressions, click-through rate, average view duratio
 - Shorts: from 2025-03-31 a view is any start or replay.
 - Long-form and Live: public views count at play start (API revision history entry 2026-08-27); Analytics keeps engaged views.
 - From 2026-11-16 public counts include TV co-views.
-- Source: https://developers.google.com/youtube/v3/revision_history
+- Source: https://developers.google.com/youtube/data/revision_history
 - API policy: https://developers.google.com/youtube/terms/developer-policies
