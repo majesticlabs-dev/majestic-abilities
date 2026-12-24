@@ -12,37 +12,6 @@ runcmd:
   - systemctl enable --now fail2ban
 ```
 
-### Systemd Service Creation
-
-```yaml
-#cloud-config
-write_files:
-  - path: /etc/systemd/system/myapp.service
-    owner: root:root
-    permissions: "0644"
-    content: |
-      [Unit]
-      Description=My Application
-      After=network.target docker.service
-      Requires=docker.service
-
-      [Service]
-      Type=simple
-      User=deploy
-      WorkingDirectory=/opt/app
-      ExecStart=/usr/bin/docker compose up
-      ExecStop=/usr/bin/docker compose down
-      Restart=always
-      RestartSec=10
-
-      [Install]
-      WantedBy=multi-user.target
-
-runcmd:
-  - systemctl daemon-reload
-  - systemctl enable --now myapp
-```
-
 ## Firewall Configuration
 
 ### UFW Setup
@@ -60,6 +29,8 @@ runcmd:
   - ufw allow https
   - ufw --force enable
 ```
+
+Docker-published ports bypass UFW; bind private services to `127.0.0.1` or use the provider firewall.
 
 ### SSH Fail2Ban Jail
 
@@ -109,7 +80,7 @@ resource "digitalocean_droplet" "app" {
     package_update: true
     packages:
       - docker.io
-      - docker-compose-plugin
+      - docker-compose-v2
     users:
       - name: deploy
         groups: docker
@@ -156,7 +127,7 @@ package_upgrade: true
 
 packages:
   - docker.io
-  - docker-compose-plugin
+  - docker-compose-v2
   - fail2ban
   - ufw
   - unattended-upgrades
@@ -173,6 +144,14 @@ users:
       - ssh-ed25519 AAAA... deploy-key
 
 write_files:
+  - path: /etc/ssh/sshd_config.d/00-hardening.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      ClientAliveInterval 60
+      ClientAliveCountMax 10
+
   - path: /etc/docker/daemon.json
     owner: root:root
     permissions: "0644"
@@ -199,11 +178,8 @@ write_files:
 
 runcmd:
   - systemctl enable --now docker
-  - sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
-  - sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
-  - sed -i 's/^#\?ClientAliveInterval.*/ClientAliveInterval 60/' /etc/ssh/sshd_config
-  - sed -i 's/^#\?ClientAliveCountMax.*/ClientAliveCountMax 10/' /etc/ssh/sshd_config
-  - systemctl restart sshd
+  # /run/sshd is absent until ssh.service first starts on socket-activated images
+  - mkdir -p /run/sshd && sshd -t && systemctl restart ssh
   - ufw default deny incoming
   - ufw default allow outgoing
   - ufw allow ssh
@@ -234,15 +210,6 @@ runcmd:
   - apt-get clean
 ```
 
-### Swappiness Values
-
-| Value | Behavior |
-|-------|----------|
-| `0` | Only swap to avoid out-of-memory failures |
-| `10` | Minimal swapping, recommended for many app hosts |
-| `60` | Default Ubuntu behavior |
-| `100` | Aggressive swapping |
-
 ## Debugging
 
 ### Check Cloud-Init Status
@@ -256,8 +223,7 @@ cat /var/log/cloud-init-output.log
 ### Re-Run Cloud-Init for Testing
 
 ```bash
-sudo cloud-init clean
-sudo cloud-init init
+sudo cloud-init clean --logs --reboot
 ```
 
 ### Verify Host Hardening

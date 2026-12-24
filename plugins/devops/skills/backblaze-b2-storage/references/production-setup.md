@@ -20,7 +20,7 @@ terraform {
   required_providers {
     b2 = {
       source  = "Backblaze/b2"
-      version = "~> 0.13"
+      version = "~> 0.15"
     }
   }
 }
@@ -88,8 +88,8 @@ resource "b2_bucket" "assets" {
   }
 
   cors_rules {
-    cors_rule_name     = "allowAll"
-    allowed_origins    = ["*"]
+    cors_rule_name     = "allowWebApp"
+    allowed_origins    = ["https://example.com"]
     allowed_headers    = ["*"]
     allowed_operations = ["s3_get", "s3_head"]
     max_age_seconds    = 86400
@@ -100,14 +100,14 @@ resource "b2_bucket" "assets" {
 resource "b2_application_key" "app" {
   key_name     = "${local.bucket_prefix}-app"
   capabilities = ["listBuckets", "listFiles", "readFiles", "writeFiles", "deleteFiles"]
-  bucket_id    = b2_bucket.storage.bucket_id
+  bucket_ids   = [b2_bucket.storage.bucket_id]
 }
 
 # Read-only key for backups
 resource "b2_application_key" "backup_reader" {
   key_name     = "${local.bucket_prefix}-backup-reader"
   capabilities = ["listBuckets", "listFiles", "readFiles"]
-  bucket_id    = b2_bucket.backups.bucket_id
+  bucket_ids   = [b2_bucket.backups.bucket_id]
 }
 
 # outputs.tf

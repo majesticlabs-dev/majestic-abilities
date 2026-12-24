@@ -91,10 +91,10 @@ infra/ansible/
 ansible_python_interpreter=/usr/bin/python3
 ```
 
-### Dynamic from Terraform
+### Dynamic from OpenTofu
 
 ```bash
-# Generate inventory from Terraform output
+# Generate inventory from OpenTofu output
 SERVER_IP=$(cd infra && tofu output -raw server_ip)
 cat > infra/ansible/hosts.ini << EOF
 [web]
@@ -114,7 +114,7 @@ EOF
 
   vars:
     timezone: "UTC"
-    swap_size_mb: "2048"
+    swap_file_size_mb: "2048"
 
   tasks:
     - name: Update apt cache
@@ -140,14 +140,16 @@ EOF
   become: true
 
   vars:
+    # The role defaults to "no", which locks out an ansible_user=root inventory.
+    security_ssh_permit_root_login: "prohibit-password"
     security_autoupdate_reboot: true
     security_autoupdate_reboot_time: "03:00"
 
   roles:
     - role: geerlingguy.swap
-      when: ansible_swaptotal_mb < 1
+      when: ansible_facts['swaptotal_mb'] < 1
     - role: geerlingguy.docker
-    - role: security
+    - role: geerlingguy.security
 ```
 
 ## Detailed Reference

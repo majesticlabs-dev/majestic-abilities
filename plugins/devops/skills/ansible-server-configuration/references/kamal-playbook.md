@@ -15,7 +15,7 @@ Complete playbook for Kamal deployment servers (based on [kamal-ansible-manager]
 
   roles:
     - role: geerlingguy.swap
-      when: ansible_swaptotal_mb < 1
+      when: ansible_facts['swaptotal_mb'] < 1
 
   tasks:
     # System updates
@@ -77,16 +77,17 @@ Complete playbook for Kamal deployment servers (based on [kamal-ansible-manager]
         state: enabled
         policy: deny
         direction: incoming
+    # Docker-published ports bypass UFW. Publish private services as 127.0.0.1:host:container.
 
-    # SSH hardening
+    # SSH hardening. sshd keeps the first value it reads, so 00- overrides 50-cloud-init.conf.
     - name: Harden SSH
-      ansible.builtin.lineinfile:
-        path: /etc/ssh/sshd_config
-        regexp: "{{ item.regexp }}"
-        line: "{{ item.line }}"
-      loop:
-        - { regexp: "^#?PasswordAuthentication", line: "PasswordAuthentication no" }
-        - { regexp: "^#?PermitRootLogin", line: "PermitRootLogin prohibit-password" }
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin prohibit-password
+        mode: "0644"
+        validate: /usr/sbin/sshd -t -f %s
       notify: Restart ssh
 
     # Performance

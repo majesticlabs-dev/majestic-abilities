@@ -1,4 +1,4 @@
-# Or with 1Password Detailed Reference
+# Hetzner Detailed Reference
 
 ## Floating IPs (High Availability)
 
@@ -98,6 +98,7 @@ resource "hcloud_load_balancer_service" "https" {
     port     = 8080
     interval = 10
     timeout  = 5
+    retries  = 3
   }
 }
 ```
@@ -136,7 +137,7 @@ resource "hcloud_ssh_key" "deploy" {
 ## References
 
 - [references/hetzner-server-types.md](hetzner-server-types.md) - All server types with specs
-- [references/ansible-integration.md](ansible-integration.md) - Hetzner+Ansible patterns, Kamal-ready playbooks
+- [references/ansible-integration.md](ansible-integration.md) - Inventory outputs from OpenTofu for Ansible
 - [references/best-practices.md](best-practices.md) - Labels, cost optimization, placement groups, snapshots
 - [references/object-storage.md](object-storage.md) - S3-compatible Object Storage with AWS provider
 - [references/production-stack.md](production-stack.md) - Complete production setup

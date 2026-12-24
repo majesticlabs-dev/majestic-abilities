@@ -47,8 +47,8 @@
     {
       "name": "majestic-devops",
       "source": "./plugins/devops",
-      "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
-      "version": "5.0.2",
+      "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Hetzner, Kamal deploys, secrets, object storage, and infrastructure review.",
+      "version": "6.0.0",
       "category": "devops",
       "keywords": [
         "devops",

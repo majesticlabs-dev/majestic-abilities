@@ -13,7 +13,7 @@ Servers need Docker, SSH access, and ports 22/80/443 open. Provision with Ansibl
 
 ```yaml
 service: myapp
-image: myapp
+image: your-user/myapp
 
 servers:
   web:
@@ -40,7 +40,7 @@ env:
 
 ```yaml
 service: myapp
-image: myapp
+image: your-user/myapp
 
 servers:
   web:
@@ -62,14 +62,13 @@ registry:
 env:
   clear:
     RAILS_ENV: production
-    SOLID_QUEUE_IN_PUMA: false
   secret:
     - RAILS_MASTER_KEY
 ```
 
 **Job worker notes:**
 - `cmd: bin/jobs start` runs Solid Queue in a separate container
-- Set `SOLID_QUEUE_IN_PUMA: false` to disable in-process queue
+- Remove `SOLID_QUEUE_IN_PUMA` from env entirely; Rails 8.x enables the plugin for any value, including `false`
 - Job role has no proxy, only web role serves HTTP traffic
 - Fiber workers (`fibers:` in `config/queue.yml`) make the separate container the safer default: in-Puma mode forces `isolation_level = :fiber` on the web process too
 
@@ -197,6 +196,12 @@ proxy:
   host: myapp.com
   response_timeout: 30
 ```
+
+## Traps
+
+- Accessory ports are public without a bind address.
+- `proxy.app_port` defaults to 80.
+- Check the resolved configuration with `kamal config` before deploying.
 
 ## Detailed Reference
 

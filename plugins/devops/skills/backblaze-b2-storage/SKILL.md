@@ -22,6 +22,8 @@ b2 bucket create my-bucket allPrivate \
 b2 bucket delete my-bucket
 ```
 
+`b2 bucket delete` requires an empty bucket.
+
 ### File Operations
 
 ```bash
@@ -56,7 +58,7 @@ terraform {
   required_providers {
     b2 = {
       source  = "Backblaze/b2"
-      version = "~> 0.13"
+      version = "~> 0.15"
     }
   }
 }
@@ -155,7 +157,7 @@ resource "b2_bucket" "compliance" {
 resource "b2_application_key" "app" {
   key_name     = "my-app-key"
   capabilities = ["listBuckets", "listFiles", "readFiles", "writeFiles"]
-  bucket_id    = b2_bucket.storage.bucket_id
+  bucket_ids   = [b2_bucket.storage.bucket_id]
   name_prefix  = "uploads/"
 }
 
@@ -203,7 +205,6 @@ resource "b2_bucket_file_version" "data" {
   source    = "${path.module}/files/export.csv"
 
   file_info = {
-    exported_at = timestamp()
     version     = "1.0"
   }
 }
@@ -231,42 +232,6 @@ aws_secret_access_key = your-application-key
 aws --profile backblaze --endpoint-url https://s3.us-west-004.backblazeb2.com s3 ls
 aws --profile backblaze --endpoint-url https://s3.us-west-004.backblazeb2.com \
   s3 sync /local/path s3://my-bucket/prefix/
-```
-
-### Rclone
-
-```ini
-# ~/.config/rclone/rclone.conf
-[backblaze]
-type = b2
-account = your-key-id
-key = your-application-key
-# Leave endpoint unset unless Backblaze support provides a native B2 API override.
-```
-
-```bash
-rclone sync /local/path backblaze:my-bucket/prefix/
-rclone copy -P /local/path backblaze:my-bucket/
-```
-
-## Makefile Automation
-
-```makefile
-.PHONY: b2-sync-up b2-sync-down b2-backup
-
-B2_BUCKET ?= my-bucket
-B2_PREFIX ?= data/
-LOCAL_PATH ?= ./data
-
-b2-sync-up:
-	b2 sync --threads 20 $(LOCAL_PATH) b2://$(B2_BUCKET)/$(B2_PREFIX)
-
-b2-sync-down:
-	b2 sync --threads 20 b2://$(B2_BUCKET)/$(B2_PREFIX) $(LOCAL_PATH)
-
-b2-backup:
-	b2 sync --threads 20 --keep-days 30 \
-		$(LOCAL_PATH) b2://$(B2_BUCKET)/backups/$(shell date +%Y-%m-%d)/
 ```
 
 ## References

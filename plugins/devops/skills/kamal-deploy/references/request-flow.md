@@ -41,6 +41,7 @@ Client → Cloudflare (CDN/WAF) → kamal-proxy (SSL/routing) → Puma → Rails
 | SSL/TLS mode | **Full (strict)** | Cloudflare validates the public Let's Encrypt certificate presented by kamal-proxy. Use plain "Full" only as a temporary fallback when the origin certificate cannot be validated. Never use "Flexible" because it removes encryption to the origin. |
 | DNS record | Proxied (orange cloud) | Routes through Cloudflare CDN |
 | Always Use HTTPS | On | Redirects HTTP → HTTPS at edge |
+| `proxy.forward_headers` (deploy.yml) | `true` | Required with `ssl: true` to pass X-Forwarded-For |
 
 ### ActiveStorage with Cloudflare
 
@@ -58,8 +59,9 @@ This serves assets through Rails (cacheable by Cloudflare) instead of redirect U
 | Component | Default Port | Configure Via |
 |-----------|-------------|---------------|
 | kamal-proxy | 80/443 (host) | Automatic |
-| Puma | 3000 (container) | `proxy: app_port:` in deploy.yml |
-| Thruster | 3000 → upstream | `THRUSTER_PORT` env var |
+| Application container | 80 | `proxy: app_port:` in deploy.yml |
+| Thruster | 80 (listens) | `HTTP_PORT` env var |
+| Puma (behind Thruster) | 3000 | `TARGET_PORT` env var (port Thruster proxies to) |
 
 ## Multi-App on Single Server
 

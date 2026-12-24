@@ -93,12 +93,6 @@ migrate:
 	$(CMD) rails db:migrate
 ```
 
-### Docker Compose
-
-```bash
-op run --env-file=.op.env -- docker compose up
-```
-
 ### Kamal Deployment
 
 ```yaml
@@ -115,6 +109,15 @@ env:
 RAILS_MASTER_KEY=$(op read "op://Production/Rails/master_key")
 DATABASE_URL=$(op read "op://Production/PostgreSQL/url")
 REDIS_URL=$(op read "op://Production/Redis/url")
+```
+
+To read several fields with one call, use Kamal's adapter:
+
+```bash
+# .kamal/secrets
+SECRETS=$(kamal secrets fetch --adapter 1password --account acme.1password.com --from Production/Rails RAILS_MASTER_KEY DATABASE_URL)
+RAILS_MASTER_KEY=$(kamal secrets extract RAILS_MASTER_KEY $SECRETS)
+DATABASE_URL=$(kamal secrets extract DATABASE_URL $SECRETS)
 ```
 
 ### CI/CD (GitHub Actions)
@@ -136,9 +139,9 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: opentofu/setup-opentofu@v1
-      - uses: 1password/load-secrets-action@v2
+      - uses: actions/checkout@v7
+      - uses: opentofu/setup-opentofu@v2
+      - uses: 1password/load-secrets-action@v5
         with:
           export-env: true
         env:
@@ -147,7 +150,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: op://CI-Plan/AWS/secret_access_key
       - run: tofu init -input=false
       - run: tofu plan -input=false -out=tfplan
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reviewed-tfplan
           path: tfplan
@@ -158,13 +161,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: opentofu/setup-opentofu@v1
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: opentofu/setup-opentofu@v2
+      - uses: actions/download-artifact@v8
         with:
           name: reviewed-tfplan
           path: .
-      - uses: 1password/load-secrets-action@v2
+      - uses: 1password/load-secrets-action@v5
         with:
           export-env: true
         env:
@@ -209,27 +212,6 @@ op item create --category login --vault Infrastructure \
 
 ## Project Setup
 
-### Initial Configuration
-
-```bash
-op signin
-op vault list
-
-cat > .op.env << 'EOF'
-AWS_ACCESS_KEY_ID=op://Infrastructure/AWS/access_key_id
-AWS_SECRET_ACCESS_KEY=op://Infrastructure/AWS/secret_access_key
-DATABASE_URL=op://Production/Database/url
-REDIS_URL=op://Production/Redis/url
-EOF
-
-op run --env-file=.op.env -- sh -c '
-  for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY DATABASE_URL REDIS_URL; do
-    test -n "$(printenv "$name")" || exit 1
-  done
-  echo "Secret references resolved"
-'
-```
-
 ### Generated Secret Workflow
 
 Use 1Password's built-in generator so secret values never appear in command arguments or shell history:
@@ -239,7 +221,8 @@ op item create --vault myproject --category password \
   --title "production-rails-master-key" \
   --generate-password='64,letters,digits'
 
-cat > .kamal/secrets << 'EOF'
+# append; do not clobber other secrets
+cat >> .kamal/secrets << 'EOF'
 RAILS_MASTER_KEY=$(op read "op://myproject/production-rails-master-key/password")
 EOF
 
@@ -302,19 +285,4 @@ export OP_ACCOUNT=acme.1password.com
 op run --account acme.1password.com --env-file=.op.env -- ./deploy.sh
 ```
 
-## Multi-Environment Pattern
-
-Use per-environment env files: `.op.env.production`, `.op.env.staging`, `.op.env.development`
-
-```makefile
-ENV ?= development
-OP_ENV_FILE = .op.env.$(ENV)
-
-deploy:
-	op run --env-file=$(OP_ENV_FILE) -- kamal deploy
-# Usage: make deploy ENV=production
-```
-
-## References
-
-- [references/multiple-accounts.md](references/multiple-accounts.md) - Cross-account workflows and Makefile integration
+`--account` overrides `OP_ACCOUNT`.

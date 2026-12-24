@@ -1,7 +1,7 @@
 {
   "name": "majestic-devops",
-  "version": "5.0.2",
-  "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
+  "version": "6.0.0",
+  "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Hetzner, Kamal deploys, secrets, object storage, and infrastructure review.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Majestic DevOps",
     "shortDescription": "Infrastructure provisioning, deployment, and operations skills.",
-    "longDescription": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
+    "longDescription": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Hetzner, Kamal deploys, secrets, object storage, and infrastructure review.",
     "developerName": "Majestic Labs",
     "category": "Developer Tools",
     "capabilities": ["Skills"],

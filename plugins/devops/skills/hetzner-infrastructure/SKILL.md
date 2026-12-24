@@ -7,6 +7,8 @@ description: "Provision and review Hetzner Cloud infrastructure with OpenTofu."
 
 Verify current locations, server types, prices, quotas, and provider schemas before planning or applying changes.
 
+Retired: `cx22`-`cx52` and (EU/SIN) `cpx11`-`cpx51`. Never use them.
+
 ## Provider Setup
 
 ```hcl
@@ -14,7 +16,7 @@ terraform {
   required_providers {
     hcloud = {
       source  = "hetznercloud/hcloud"
-      version = "~> 1.50"
+      version = "~> 1.57"
     }
   }
 }
@@ -41,6 +43,7 @@ export HCLOUD_TOKEN="$(op read 'op://Infrastructure/Hetzner/api_token')"
 | `hel1` | Finland | `eu-central` |
 | `ash` | US East | `us-east` |
 | `hil` | US West | `us-west` |
+| `sin` | Singapore | `ap-southeast` |
 
 See [references/hetzner-server-types.md](references/hetzner-server-types.md) for all server types (CX, CPX, CAX, CCX).
 
@@ -51,7 +54,7 @@ See [references/hetzner-server-types.md](references/hetzner-server-types.md) for
 ```hcl
 resource "hcloud_server" "app" {
   name        = "${var.project}-${var.environment}-app"
-  server_type = "cx22"
+  server_type = "cx23"
   image       = "ubuntu-24.04"
   location    = "fsn1"
 
@@ -75,7 +78,7 @@ resource "hcloud_server" "app" {
 ```hcl
 resource "hcloud_server" "app" {
   name        = "${var.project}-app"
-  server_type = "cx22"
+  server_type = "cx23"
   image       = "ubuntu-24.04"
   location    = "fsn1"
 
@@ -86,7 +89,7 @@ resource "hcloud_server" "app" {
     package_update: true
     packages:
       - docker.io
-      - docker-compose-plugin
+      - docker-compose-v2
 
     users:
       - name: deploy
@@ -96,11 +99,16 @@ resource "hcloud_server" "app" {
         ssh_authorized_keys:
           - ${var.deploy_ssh_key}
 
+    write_files:
+      - path: /etc/ssh/sshd_config.d/00-hardening.conf
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin no
+
     runcmd:
       - systemctl enable --now docker
-      - sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-      - sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
-      - systemctl restart sshd
+      # /run/sshd is absent until ssh.service first starts on socket-activated images
+      - mkdir -p /run/sshd && sshd -t && systemctl restart ssh
   EOT
 
   labels = {
@@ -137,7 +145,7 @@ resource "hcloud_network_subnet" "private" {
 ```hcl
 resource "hcloud_server" "db" {
   name        = "${var.project}-db"
-  server_type = "cpx31"
+  server_type = "cpx32"
   image       = "ubuntu-24.04"
   location    = "fsn1"
 
@@ -237,4 +245,4 @@ Instead:
 
 ## Detailed Reference
 
-Load [detailed-reference.md](references/detailed-reference.md) for extended resource examples. Load [patterns.md](references/patterns.md) when planning or reviewing Hetzner changes.
+Load [detailed-reference.md](references/detailed-reference.md) for extended resource examples.
