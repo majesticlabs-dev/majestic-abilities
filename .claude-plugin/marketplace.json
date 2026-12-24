@@ -59,12 +59,12 @@
     {
       "name": "majestic-engineer",
       "source": "./plugins/engineer",
-      "description": "Coordinate engineering workflows, create and maintain project verification skills, and investigate, plan, review, simplify, and harden software changes.",
-      "version": "5.1.1",
+      "description": "Coordinate engineering workflows, create and update project verification skills, and plan, review tests, simplify, model, and benchmark software changes.",
+      "version": "6.0.0",
       "category": "engineer",
       "keywords": [
         "engineering",
-        "code-review",
+        "verification",
         "planning"
       ]
     },
@@ -120,7 +120,7 @@
       "name": "majestic-product",
       "source": "./plugins/product",
       "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "product",
       "keywords": [
         "product",

@@ -80,6 +80,8 @@ Use these categories:
 
 Each finding must preserve observable behavior and identify the evidence that makes the removal safe. Do not estimate net lines saved or treat fewer lines as proof of a better result. If there are no verified opportunities, say `No unnecessary complexity found.`
 
+For a broader review-only pass, report a table: Priority | Location | Issue and evidence | Fix | Behavior check. Then list boundaries kept and why.
+
 For an applied simplification, report:
 
 1. What was already sound.
