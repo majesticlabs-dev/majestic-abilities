@@ -1,6 +1,6 @@
 ---
 name: skill-grader
-description: "Evaluate skill executions from transcripts and outputs; identify unsupported claims and evidence-backed skill changes."
+description: "Grade a skill run against its criteria, or audit whether a skill helped across sessions, from transcripts and outputs. Use when checking a skill run, reviewing eval transcripts, or deciding what to change in a skill."
 ---
 
 # Skill Grader
@@ -137,4 +137,6 @@ Exact top-level schemas:
 {"mode":"effectiveness_audit","terminal_status":"COMPLETE|INCONCLUSIVE|NOT_GRADED","sample":{"conversations_analyzed":0,"time_range":"","selection_method":"","included":[],"excluded":[],"limitations":[]},"conversations":[],"results":{"passed":0,"failed":0,"unverifiable":0,"not_graded":0,"total":0},"effectiveness":[],"findings":[],"proposals":[]}
 ```
 
-Effectiveness=`verified_improvement|verified_harm|verified_no_effect|inconclusive|not_observed`, with evidence+rationale. Preserve legacy `evidence` arrays.
+`expectations` holds the `C` records, `claims` the `Q` records, and `boundary` is `B`. In an audit, each `conversations` item is `{id, expectations, summary, verdict, claims, skill_sets, assessments}`; `sample` is `B`.
+
+Effectiveness=`verified_improvement|verified_harm|verified_no_effect|inconclusive|not_observed`, with evidence+rationale. This schema differs from the `grading.json` used by Anthropic's skill-creator (`passed` boolean, `evidence` string). When that tool will read the result, write its format and list unverifiable criteria separately.
