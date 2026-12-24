@@ -53,7 +53,7 @@ OpenTofu is a community-driven, open-source fork of Terraform under MPL-2.0 lice
 ## OpenTofu-specific
 
 - **State and plan encryption:** built into OpenTofu. Existing unencrypted state needs an `unencrypted` method as `fallback` for the first apply; see [state-management.md](references/state-management.md).
-- **S3 locking:** use `use_lockfile = true` (OpenTofu 1.10+) instead of a DynamoDB table. To migrate, set both, run `tofu init -reconfigure`, apply once, then remove `dynamodb_table`.
+- **S3 locking:** use `use_lockfile = true` (OpenTofu 1.10+) instead of a DynamoDB table. To migrate, set both, run `tofu init -reconfigure`, apply once, then remove `dynamodb_table` and run `tofu init -reconfigure` again.
 - **Lockfile:** commit `.terraform.lock.hcl` so provider versions and checksums are reviewed.
 
 ## Detailed Reference

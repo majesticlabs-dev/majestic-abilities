@@ -152,6 +152,8 @@ EOF
     - role: geerlingguy.security
 ```
 
+`geerlingguy.security` edits `/etc/ssh/sshd_config`. On cloud-init hosts `/etc/ssh/sshd_config.d/50-cloud-init.conf` can override it, so also write `/etc/ssh/sshd_config.d/00-hardening.conf`.
+
 ## Detailed Reference
 
 Load [restored-examples.md](references/restored-examples.md) for additional playbook templates and advanced patterns.

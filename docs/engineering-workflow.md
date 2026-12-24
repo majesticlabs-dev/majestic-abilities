@@ -11,7 +11,7 @@ npx skills add majesticlabs-dev/majestic-marketplace \
   --copy --yes
 ```
 
-This installs the workflow, its declared dependencies, and the verifier creation tool. The generated `verifier` uses the project's existing commands and interaction tools. It does not require an additional skill pack or the creator at runtime. Removing the creator after setup is optional and requires an explicit request.
+This installs the workflow and its declared dependencies, including `create-verification-skill`, which creates and updates the project verifier. The generated `verifier` uses the project's existing commands and interaction tools and needs no other skill at runtime. Keep `create-verification-skill` installed so the workflow can correct a stale verifier.
 
 ## Create the verifier
 
