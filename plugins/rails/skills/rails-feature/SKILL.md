@@ -3,7 +3,7 @@ name: rails-feature
 disable-model-invocation: true
 description: "Plan, implement, and verify Rails features."
 metadata:
-  requires: "implementation-planning,dhh-rails-style,ruby-coder,minitest-coder,rails-lint,rails-code-review,test-reviewer"
+  requires: "implementation-planning,minitest-coder,test-reviewer"
 ---
 
 # Rails Feature Workflow
@@ -16,7 +16,7 @@ Use `implementation-planning` when the feature needs a technical plan. For a sma
 
 ## Implementation
 
-Use `dhh-rails-style` for Rails design decisions and `ruby-coder` for Ruby design questions when project guidance does not already resolve them. Load only the guidance needed for the affected behavior.
+Follow the application's existing architecture and conventions. Load only the guidance needed for the affected behavior.
 
 Add regression tests for bugs and tests of observable behavior for feature changes. Use `minitest-coder` when the project uses Minitest and test design needs guidance. Follow a test-first process when the project or user requires it.
 
@@ -26,7 +26,7 @@ Run the checks required by the project and those needed to verify the change. Sa
 
 ### Lint
 
-Use `rails-lint` for configured code-quality checks that apply to the change. Keep corrections within scope.
+Run the project's lint and security checks (`bin/ci` or its individual steps) on the affected files. Do not run `rubocop -A` or grow `.rubocop_todo.yml` without approval. Keep corrections within scope.
 
 ### Tests
 
@@ -34,7 +34,7 @@ Run tests for the changed behavior and affected consumers. Run the full suite wh
 
 ### Review
 
-Use `rails-code-review` when a Rails review is requested or the change risk warrants it. Use `test-reviewer` when test quality needs a separate review. Use an independent reviewer when required or when it adds useful evidence. Resolve material defects and verify the corrections; repeat review only for changed or unresolved concerns.
+Run the host's code reviewer when a review is requested or the change risk warrants it, and name Rails and the installed version in the request. Use `test-reviewer` when test quality needs a separate review. Use an independent reviewer when required or when it adds useful evidence. Resolve material defects and verify the corrections; repeat review only for changed or unresolved concerns.
 
 ## Completion
 
@@ -47,7 +47,5 @@ Report the result, verification evidence, and any remaining blocker. Distinguish
 Install the cookbook and its dependencies:
 
 ```sh
-npx skills add majesticlabs-dev/majestic-marketplace --skill rails-feature dhh-rails-style ruby-coder \
-  minitest-coder rails-lint rails-code-review test-reviewer \
-  implementation-planning
+npx skills add majesticlabs-dev/majestic-marketplace --skill rails-feature minitest-coder test-reviewer implementation-planning
 ```

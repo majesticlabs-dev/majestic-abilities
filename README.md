@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 160 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 131 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -52,10 +52,10 @@ Add this repository as a marketplace, then install the categories you need:
 
 Use an absolute repository path instead of the GitHub source while developing locally.
 
-Plugin skills are namespaced. For example, invoke `dhh-rails-style` from `majestic-rails` as:
+Plugin skills are namespaced. For example, invoke `minitest-coder` from `majestic-rails` as:
 
 ```text
-/majestic-rails:dhh-rails-style
+/majestic-rails:minitest-coder
 ```
 
 Use `/plugin`, `claude plugin list`, and `claude plugin uninstall <name>` to manage installed plugins. `claude plugin details <name>` reports the projected description token cost.
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 160 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 171 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 131 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 142 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -201,7 +201,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
 | [Product](plugins/product/skills/) | `majestic-product` | 14 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
-| [Rails](plugins/rails/skills/) | `majestic-rails` | 35 | Rails and Ruby implementation, Hotwire, architecture, testing, and review |
+| [Rails](plugins/rails/skills/) | `majestic-rails` | 6 | Hotwire and Stimulus, dialogs, ViewComponent, Minitest, Solid Queue, and Litestream backups |
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 5 | ICP definition, outbound prospecting, pipeline analysis, and standard procedures for sales playbooks and proposals |
 | [SEO](plugins/seo/skills/) | `majestic-seo` | 23 | Technical SEO, [OG images and social link previews](plugins/seo/skills/og-images/), content strategy, schema, AEO, and AI search visibility |

@@ -23,7 +23,7 @@ Build accessible, modern dialog UIs using the native HTML `<dialog>` element wit
 | Backdrop | Built-in (`::backdrop`) | Manual overlay |
 | Accessibility | Native `role="dialog"` | Manual ARIA |
 | Top layer | Automatic (above all content) | z-index battles |
-| Scroll lock | Automatic | Manual `overflow: hidden` |
+| Scroll lock | Not built in: add `body:has(dialog[open]) { overflow: hidden }` | Manual `overflow: hidden` |
 
 ## Zero-JavaScript Confirmation Dialogs (Recommended)
 
@@ -107,7 +107,7 @@ Wrap modal content in matching turbo-frame with nested inner frame:
 <%= turbo_frame_tag :modal do %>
   <%# Inner frame prevents flash during form validation %>
   <%= turbo_frame_tag :modal_content do %>
-    <dialog data-controller="dialog" data-action="click->dialog#clickOutside" open>
+    <dialog data-controller="dialog" data-action="click->dialog#clickOutside">
       <article>
         <header>
           <h2>New Post</h2>
@@ -149,7 +149,7 @@ The inner frame handles form re-renders independently, keeping the modal structu
 
 ### Successful Submission
 
-Redirect with Turbo to close modal and update page:
+Clear the modal and update the page with a stream:
 
 ```ruby
 # app/controllers/posts_controller.rb
@@ -157,14 +157,17 @@ def create
   @post = Post.new(post_params)
 
   if @post.save
-    redirect_to posts_path, notice: "Post created!"
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: [turbo_stream.prepend("posts", @post), turbo_stream.update("modal", "")] }
+      format.html { redirect_to posts_path, status: :see_other }
+    end
   else
     render :new, status: :unprocessable_entity
   end
 end
 ```
 
-The redirect navigates `_top` (full page), effectively closing the modal.
+A redirect inside a turbo frame stays in the frame and fails when the target page lacks it; clear the modal with a stream, or put `data-turbo-frame="_top"` on forms whose response is always a full page.
 
 ### Validation Errors
 
@@ -173,10 +176,6 @@ Re-render the form with `422` status to keep modal open:
 ```ruby
 render :new, status: :unprocessable_entity
 ```
-
-### Turbo Stream Response (Stay in Modal)
-
-Use `turbo_stream.update("modal", "")` to clear modal without full redirect. See [references/dialog-examples.md](references/dialog-examples.md) for full example.
 
 ## Confirmation Dialog Pattern
 
@@ -228,17 +227,6 @@ See [references/dialog-examples.md](references/dialog-examples.md) for enhanced 
 | Toast/Alert | Fixed position | `toast` | `show()` |
 | Slideover | `turbo_frame_tag :modal` | `dialog` | `showModal()` |
 
-## Anti-Patterns to Avoid
-
-| Anti-Pattern | Problem | Solution |
-|--------------|---------|----------|
-| Custom modal without `<dialog>` | No native accessibility | Use native `<dialog>` |
-| Missing nested turbo-frame | Content flash on validation | Add inner frame |
-| Not clearing frame on close | Stale content on reopen | Clear with `replaceChildren()` in `disconnect()` |
-| z-index for stacking | Battles with other elements | `<dialog>` uses top layer |
-| Manual focus trap | Complex, error-prone | `showModal()` handles it |
-| Inline backdrop div | Extra markup | Use `::backdrop` pseudo-element |
-
 ## Testing Dialogs
 
 ```ruby
@@ -247,7 +235,7 @@ within "dialog" do
   fill_in "Title", with: "My Post"
   click_button "Create"
 end
-expect(page).not_to have_selector("dialog[open]")  # Modal closed
+assert_no_selector "dialog[open]"  # Modal closed
 ```
 
 ## Browser Support
@@ -258,4 +246,4 @@ expect(page).not_to have_selector("dialog[open]")  # Modal closed
 | Invoker Commands | 135+ | 144+ | 26.2+ |
 | `@starting-style` | 117+ | 129+ | 17.5+ |
 
-For older browsers: [dialog polyfill](https://github.com/GoogleChrome/dialog-polyfill), [invokers polyfill](https://github.com/nickshanks/invokers). See [references/zero-js-patterns.md](references/zero-js-patterns.md) for progressive enhancement strategies.
+For older browsers: [dialog polyfill](https://github.com/GoogleChrome/dialog-polyfill), [invokers polyfill](https://github.com/keithamus/invokers-polyfill). See [references/zero-js-patterns.md](references/zero-js-patterns.md) for progressive enhancement strategies.
