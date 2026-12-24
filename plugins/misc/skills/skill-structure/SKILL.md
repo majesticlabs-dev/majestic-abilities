@@ -1,6 +1,6 @@
 ---
 name: skill-structure
-description: "Create, import, split, or review Agent Skills; choose between a skill, reference, script, prompt, or omission."
+description: "Create, import, split, or review Agent Skills and SKILL.md files. Use when writing a new skill, turning a prompt or document into one, splitting an oversized skill, or deciding whether something should be a skill at all."
 ---
 
 # Skill Structure
@@ -84,7 +84,7 @@ For explicit-only skills, set `disable-model-invocation: true` in frontmatter fo
 Claude Code and Pi, and `policy.allow_implicit_invocation: false` in
 `agents/openai.yaml` for Codex.
 `disable-model-invocation` is not in the specification. claude.ai uploads, the
-Skills API, and `package_skill.py` reject any key other than `name`,
+Skills API, `package_skill.py`, and `skills-ref validate` reject any key other than `name`,
 `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 
 ## Naming
