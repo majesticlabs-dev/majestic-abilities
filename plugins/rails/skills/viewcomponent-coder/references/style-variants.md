@@ -259,7 +259,7 @@ Call it as `style(:button, color:, size:)`.
 
 ## TailwindMerge Integration
 
-Use postprocessing to resolve conflicting Tailwind classes with [tailwind_merge](https://github.com/gjtorikern/tailwind_merge):
+Use postprocessing to resolve conflicting Tailwind classes with [tailwind_merge](https://github.com/gjtorikian/tailwind_merge):
 
 ```ruby
 # app/components/application_view_component.rb
@@ -267,7 +267,8 @@ class ApplicationViewComponent < ViewComponentContrib::Base
   extend Dry::Initializer
   include ViewComponentContrib::StyleVariants
 
-  style_config.postprocess_with { |classes| TailwindMerge::Merger.new.merge(classes.join(" ")) }
+  TAILWIND_MERGER = TailwindMerge::Merger.new
+  style_config.postprocess_with { |classes| TAILWIND_MERGER.merge(classes.join(" ")) }
 end
 ```
 

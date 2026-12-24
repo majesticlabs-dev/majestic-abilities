@@ -1,6 +1,6 @@
 ---
 name: sort-hat
-description: "Decide whether a proposed capability belongs in this catalog, extends a skill, or should be rejected."
+description: "Decide whether a proposed capability belongs in this catalog as a skill, standard operating procedure, or cookbook, extends an existing skill, or should be skipped. Use when given a skill idea, URL, or workflow to consider."
 ---
 
 # Sort Hat
@@ -62,7 +62,7 @@ When evaluating an external skill:
 2. Preserve the problem, trigger, decision rules, and verification steps that remain useful.
 3. Remove fixed local paths, harness commands, assumed tools, model directives, and marketplace metadata.
 4. Do not copy source wording or structure when a smaller Majestic asset is clearer.
-5. Apply the Agent Skills format only after the decision is New Skill or Update Existing.
+5. Apply the Agent Skills format only after the decision is New Skill, Standard Operating Procedure, Cookbook, or Update Existing.
 
 ## Output
 

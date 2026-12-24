@@ -1,6 +1,6 @@
 ---
 name: viewcomponent-coder
-description: "Rails ViewComponents."
+description: "Build, preview, and test Rails ViewComponents, including slots, style variants, and Lookbook previews."
 ---
 
 # ViewComponent Patterns

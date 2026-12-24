@@ -2,7 +2,7 @@
 
 | Runtime | Loads nested AGENTS.md |
 | --- | --- |
-| Claude Code 2.1.277+ | On demand when it opens a file in that directory, unless a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in that directory, or in or above the working directory, takes over |
+| Claude Code 2.1.277+ | By default, at session start for the working directory and its parents, and on demand when it opens a file in a subdirectory, unless a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in that directory, or in or above the working directory, takes over |
 | Codex | Only directories from the project root down to the launch directory; `AGENTS.override.md` replaces `AGENTS.md` in the same directory |
 | Pi | Only the working directory and its parents |
 
