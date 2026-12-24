@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 92 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 91 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 92 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 101 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 91 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 100 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -202,7 +202,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
 | [Product](plugins/product/skills/) | `majestic-product` | 7 | Discovery, idea vetting, workflow mapping, requirements, user stories, and a standard procedure for roadmaps |
 | [Rails](plugins/rails/skills/) | `majestic-rails` | 6 | Hotwire and Stimulus, dialogs, ViewComponent, Minitest, Solid Queue, and Litestream backups |
-| [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
+| [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 3 | Challenge and premortems, reasoning verification, and retrospectives |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 5 | ICP definition, outbound prospecting, pipeline analysis, and standard procedures for sales playbooks and proposals |
 | [SEO](plugins/seo/skills/) | `majestic-seo` | 9 | Technical SEO audits, [OG images and social link previews](plugins/seo/skills/og-images/), keyword research, article content, schema, and AI search visibility |
 | [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |

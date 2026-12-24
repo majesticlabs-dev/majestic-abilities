@@ -1,15 +1,15 @@
 ---
-name: decision-retrospective
-description: "Review a past decision against its original evidence and observed outcomes to improve decision rules."
+name: retrospective
+description: "Review a past decision or finished piece of work: separate process from luck, and turn evidence into specific changes for next time. Use for 'was that the right decision?', retrospectives, post-project reviews, and lessons learned."
 ---
 
-# Decision Retrospective
+# Retrospective
 
-Learn from a decision without rewarding luck, punishing bad luck, or rewriting history around the result.
+Learn from a decision or finished work without rewarding luck, punishing bad luck, or rewriting history around the result.
 
 ## Boundary
 
-Use this skill after a real decision has been made and there is an outcome, new evidence, or meaningful passage of time to examine.
+Use this skill after a decision has been made or a piece of work has finished, and there is an outcome or new evidence to examine. When no single decision is under review, use Completed Work Mode.
 
 - Use pre-decision analysis when the choice is still open.
 - Do not audit a person’s character or assign motives from one decision.
@@ -105,6 +105,10 @@ Convert each material lesson into one of:
 
 Name where the new rule should apply and where it should not.
 
+## Completed Work Mode
+
+Skip steps 1 to 3 and the verdict. State `intended outcome -> actions and conditions -> observed outcome`, then step 4. For each lesson give the evidence, the mechanism, where it applies, and one class: repeat, change, stop, add evidence, or no change. Reject lessons such as `communicate better` or `test more` unless the evidence supports a specific practice and trigger. If nothing reusable is supported, say so. Report these in place of the Output below.
+
 ## Verdict
 
 Use one:
@@ -125,12 +129,3 @@ Use one:
 7. **Verdict and remaining unknowns**
 
 Return up to five material findings and up to three changed decision rules. Zero findings or rule changes is valid when the evidence supports no change. Do not reproduce the full chronology unless it is needed to establish causation or the user requests it.
-
-## Quality Gate
-
-- The process is reconstructed from information available at the time.
-- Hindsight is identified rather than used as evidence.
-- Process quality and outcome quality remain separate.
-- Findings cite records or are labeled Unknown.
-- Counterfactuals are not presented as observed facts.
-- Every lesson changes a future rule or explicitly justifies no change.

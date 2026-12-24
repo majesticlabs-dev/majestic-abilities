@@ -1,6 +1,6 @@
 ---
 name: devils-advocate
-description: "Challenge a preferred approach before commitment: assumptions, opportunity costs, uncertainty, and alternatives."
+description: "Challenge a decision or plan before commitment: grill the user on open choices, argue against the preferred option, or run a premortem on a chosen plan."
 ---
 
 # Devil's Advocate
@@ -9,11 +9,11 @@ Challenge the preferred option honestly before commitment. The goal is a stronge
 
 ## Boundary
 
-Use this skill when multiple approaches remain possible and choosing poorly has meaningful cost or lock-in.
+Use this skill before commitment, when choosing or executing poorly has meaningful cost or lock-in.
 
-- Use `premortem` when a concrete plan needs prospective failure analysis.
-- Use `reasoning-verifier` after a completed recommendation needs traceability checking.
-- Skip this workflow for mechanical work or decisions the user has explicitly closed.
+- When a concrete plan is already chosen, use Premortem Mode below.
+- Do not use it to check whether a finished analysis follows from its evidence.
+- Skip this workflow for mechanical work or decisions that can no longer change. Do not reopen a choice the user has closed; a premortem on it is still in scope.
 
 ## Inputs
 
@@ -101,6 +101,17 @@ Every mitigation must map to a specific objection.
 ### 6. Reassess the choice
 
 Compare the revised preferred option with credible alternatives using the original constraints. Do not preserve the initial recommendation merely for consistency.
+
+## Premortem Mode
+
+Use this mode when the plan is chosen and specific enough to name its owner, intended outcome, and time horizon. Run these steps in place of the Workflow above and the Output template below.
+
+1. Fix the frame: `It is [time horizon] from now. [Plan] failed.`
+2. Write each failure as a mechanism and a consequence, independently, before combining them. Reject entries such as `poor execution`.
+3. For each material failure, record the false assumption, an observable early warning, and what already reduces the risk.
+4. Do not multiply likelihood and impact scores. Name the most likely failure, the most damaging, the hardest to detect, and any assumption they share.
+5. Map each material failure to prevention, early detection, containment, rollback, or explicit acceptance, with an owner, a date, and the evidence that will show it is done.
+6. End with three to seven checks that must pass before commitment, and stop conditions for risks that remain.
 
 ## Confidence Requests
 
