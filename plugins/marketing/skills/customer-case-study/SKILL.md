@@ -44,4 +44,4 @@ Own the approved customer-success narrative and its derivatives. Do not invent r
 - Quotations remain exact and approval status is visible.
 - Customer identity and sensitive details follow explicit permission.
 - No asset is presented as publication-ready while required approval is missing.
-- A material connection is disclosed next to the testimonial. Never tie an incentive to positive wording (US: 16 CFR 255.5, 465.4).
+- A material connection is disclosed next to the testimonial. The testimonial reflects the customer's honest experience, and no incentive depends on positive wording (US: 16 CFR 255.1, 255.5; 465.5 for insiders).
