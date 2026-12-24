@@ -186,8 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 178 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 189 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory. See [removed skills](docs/removed-skills.md) for replacements.
-
+The catalog contains 178 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 189 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
 | [Cloudflare](plugins/cloudflare/skills/) | `majestic-cloudflare` | 11 | Cloudflare platform, Workers, Agents SDK, Durable Objects, security, infrastructure, and deployment |
