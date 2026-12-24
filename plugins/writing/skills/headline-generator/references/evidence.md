@@ -18,16 +18,16 @@ Do not present this archive as a universal sample of news, B2B, product, or emai
 
 Banerjee and Urminsky found that numbers, concreteness, and stories about individuals often increased clicks in the Upworthy corpus. Direct reader address slightly decreased clicks there, so "you" is not a universal advantage.
 
-Source: <https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf>
+Source: <https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf> (January 2021 working paper with preliminary, exploratory results)
 
 Apply this by using a number only when it is verified and meaningful in context. Precision without context can mislead.
 
 ### Emotional language
 
-Robertson et al. reported an association of roughly 2.3 percent higher click-through rate for each additional negative word in tested news headlines. Gligoric et al. reported a preregistered replication. This does not justify fear, distortion, or sensational wording.
+Robertson et al. reported an association of roughly 2.3 percent higher click-through rate for each additional negative word in tested news headlines. A separate preregistered study by Gligoric et al. also found negative-emotion words associated with headline success. This does not justify fear, distortion, or sensational wording.
 
 - <https://www.nature.com/articles/s41562-023-01538-4>
-- <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0289578>
+- <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281682>
 
 Use real stakes when the evidence supports them. Never add negativity merely to chase clicks.
 
@@ -41,9 +41,9 @@ Preserve the subject and core fact while leaving open only a question the story 
 
 ### Prediction ceiling
 
-Word-level features predicted the winning member of an A/B pair only about 55 percent of the time in one large analysis. This weak ceiling supports generating materially different candidates and testing them when possible instead of claiming one formula will win.
+Linguistic features predicted the winning member of an A/B pair only about 54 percent of the time (chance is 50) in one large analysis. This weak ceiling supports generating materially different candidates and testing them when possible instead of claiming one formula will win.
 
-Source: <https://www.cs.toronto.edu/~ashton/pubs/text-success-upworthy-plosone2021.pdf>
+Source: <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281682>
 
 ## Channel caveats
 
