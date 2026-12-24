@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 119 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 105 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 119 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 128 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 105 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 114 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -204,7 +204,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [Rails](plugins/rails/skills/) | `majestic-rails` | 6 | Hotwire and Stimulus, dialogs, ViewComponent, Minitest, Solid Queue, and Litestream backups |
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 5 | ICP definition, outbound prospecting, pipeline analysis, and standard procedures for sales playbooks and proposals |
-| [SEO](plugins/seo/skills/) | `majestic-seo` | 23 | Technical SEO, [OG images and social link previews](plugins/seo/skills/og-images/), content strategy, schema, AEO, and AI search visibility |
+| [SEO](plugins/seo/skills/) | `majestic-seo` | 9 | Technical SEO audits, [OG images and social link previews](plugins/seo/skills/og-images/), keyword research, article content, schema, and AI search visibility |
 | [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |
 | [Writing](plugins/writing/skills/) | `majestic-writing` | 12 | Technical documentation, voice capture, brand voice, drafting, editing, [scannable formatting that preserves wording](plugins/writing/skills/scannable/), copy, and structure |
 

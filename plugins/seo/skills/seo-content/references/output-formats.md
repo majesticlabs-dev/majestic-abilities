@@ -5,7 +5,7 @@
 ```markdown
 # [Title]
 
-Meta description: [150-160 characters]
+Meta description: [accurate one- or two-sentence summary]
 Primary query: [query]
 Intent: [intent]
 Content type: [type]
@@ -44,7 +44,6 @@ Use `references/research-brief.md`.
 
 | Check | Result | Notes |
 |---|---|---|
-| Word count | pass/fail |  |
 | Links | pass/fail |  |
 | Technical SEO | pass/fail |  |
 | Quality loop | pass/fail |  |

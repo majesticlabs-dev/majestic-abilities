@@ -150,6 +150,7 @@ review:
     - Confirm the review and rating are genuine, visible, directly sourced, and not self-controlled in a prohibited way.
     - Omit rating fields when no approved rating evidence exists.
     - Review markup does not guarantee a review snippet or stars.
+    - Do not mark up fake or undisclosed incentivized reviews, and do not aggregate ratings from other websites.
 
 breadcrumb:
   template: |

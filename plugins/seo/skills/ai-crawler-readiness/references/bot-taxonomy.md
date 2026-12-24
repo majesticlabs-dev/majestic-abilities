@@ -6,12 +6,12 @@ Provider bot names and policies change. Verify current operator documentation be
 
 ## Operator Documentation
 
-- OpenAI bot docs: `https://platform.openai.com/docs/bots`
-- Anthropic crawler docs: search Anthropic support or docs for `ClaudeBot`, `Claude-User`, and `Claude-SearchBot`
-- Google crawler docs: `https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers`
-- Google-Extended overview: verify through current Google Search Central docs
+- OpenAI bot docs: `https://developers.openai.com/api/docs/bots`
+- Anthropic crawler docs: `https://support.claude.com/en/articles/8896518`
+- Google crawler docs: `https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers`
+- Google Search generative AI control: `https://support.google.com/webmasters/answer/16908024`
 - Applebot docs: `https://support.apple.com/en-us/119829`
-- Perplexity bot docs: `https://docs.perplexity.ai/guides/bots`
+- Perplexity bot docs: `https://docs.perplexity.ai/docs/resources/perplexity-crawlers`
 
 ## Search And Index Crawlers
 
@@ -36,6 +36,8 @@ Allow these when the site owner wants AI products to fetch URLs that users paste
 | Claude-User | `Claude-User` | Anthropic | User-initiated URL fetches |
 | Perplexity-User | `Perplexity-User` | Perplexity | User-initiated URL fetches |
 
+OpenAI says robots.txt rules may not apply to `ChatGPT-User`; Perplexity says `Perplexity-User` generally ignores them. Use WAF rules with published IP ranges if access must be restricted. `Google-Agent` (Google-hosted agents) is also user-triggered and generally ignores robots.txt.
+
 ## Training And Data-Use Crawlers
 
 Treat these as a separate consent decision. They are not required for search or user-fetch visibility.
@@ -49,9 +51,13 @@ Treat these as a separate consent decision. They are not required for search or 
 | Bytespider | `Bytespider` | ByteDance | Training data collection |
 | Meta-ExternalAgent | `Meta-ExternalAgent` | Meta | Training and agent data collection |
 
+Anthropic also honors a general no-AI-training preference signal (since 2026-10-30); a rule naming `ClaudeBot` overrides it. Google says it intends to support `user-agent: __usage_ai-training` in early 2027. Check both docs before writing training rules.
+
 ## Default Visibility Template
 
 This template allows search and user-fetch agents without opting into training crawlers.
+
+A named group replaces the `User-agent: *` group for those bots. Copy every `Disallow` from the `*` group (admin, account, internal paths) into each group below before deploying.
 
 ```text
 User-agent: OAI-SearchBot
@@ -61,6 +67,7 @@ User-agent: Applebot
 User-agent: ChatGPT-User
 User-agent: Claude-User
 User-agent: Perplexity-User
+# repeat your * group Disallow lines here
 Allow: /
 
 Sitemap: https://example.com/sitemap.xml
@@ -74,6 +81,7 @@ Use only when the site owner explicitly wants to permit model training on the co
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
+# repeat your * group Disallow lines here
 Allow: /
 ```
 

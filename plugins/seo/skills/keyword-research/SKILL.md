@@ -9,7 +9,7 @@ Find content topics and prioritize them using free tools and systematic framewor
 
 ## Boundary
 
-Own keyword-led topic discovery and prioritization. Audience-led editorial programs, portfolio balance, production capacity, calendars, and cluster depth measurement are out of scope.
+Own keyword-led topic discovery, prioritization, and coverage gaps. Editorial calendars and production capacity are out of scope.
 
 ## Required Input
 
@@ -63,35 +63,9 @@ Generate 13 content ideas from a single seed keyword using nested topic clusters
 | Tool Review | "Best [category] tools for [audience/use case]" |
 | Problem-Solution | "Why [problem happens] and how to fix it" |
 
-## Free Tool Arsenal
+## Research Sources
 
-### Demand Research
-
-| Tool | Use For | How to Access |
-|------|---------|---------------|
-| **Google Keyword Planner** | Volume ranges, competition | ads.google.com (free account, no spend) |
-| **Google Trends** | Seasonality, rising topics | trends.google.com |
-| **Ahrefs Free Generator** | 150 suggestions with difficulty | ahrefs.com/keyword-generator |
-| **Ubersuggest** | 3 searches/day with metrics | neilpatel.com/ubersuggest |
-
-### Intent Discovery
-
-| Tool | Use For | How to Access |
-|------|---------|---------------|
-| **Google Autocomplete** | Real-time user queries | Type in Google search bar |
-| **People Also Ask** | Question-based content | Scroll down in Google SERP |
-| **Answer the Public** | Visual question maps | answerthepublic.com (limited free) |
-| **AlsoAsked** | PAA clustering | alsoasked.com (limited free) |
-
-### Community Mining
-
-| Source | What to Extract |
-|--------|-----------------|
-| **Reddit** | Pain points, questions, terminology |
-| **Quora** | Question patterns, answer gaps |
-| **Industry Forums** | Niche-specific problems |
-| **YouTube Comments** | Objections, confusion points |
-| **Amazon Reviews** | Customer language, unmet needs |
+Use whatever search and research tools are available plus the user's Search Console and Keyword Planner exports. Record the source and date of every volume or difficulty figure; write `unknown` when there is none. Never estimate a volume.
 
 ## Research Protocol
 
@@ -128,7 +102,7 @@ For each target keyword, analyze top 10 results:
 
 | Signal | What to Look For | Opportunity If... |
 |--------|------------------|-------------------|
-| **Content Depth** | Word count, comprehensiveness | Top results are thin (<1000 words) |
+| **Content Depth** | Word count, comprehensiveness | Top results miss what the searcher needs |
 | **Freshness** | Publication date, last update | Top results are 2+ years old |
 | **Format Match** | Does format match intent? | Results don't match searcher need |
 | **Authority Gap** | Domain strength of rankers | Small sites ranking (not all big brands) |
@@ -136,7 +110,7 @@ For each target keyword, analyze top 10 results:
 
 ### Step 3: Prioritization Matrix
 
-Score each keyword 1-10:
+Score each keyword 1-10 from recorded evidence; leave a cell `unknown` without it:
 
 | Keyword | Demand | Competition | Intent Fit | Opportunity |
 |---------|--------|-------------|------------|-------------|
@@ -151,6 +125,36 @@ Score each keyword 1-10:
 | New site (0-6 months) | 100-500 | Low |
 | Growing site (6-18 months) | 500-2,000 | Low-Medium |
 | Established site (18+ months) | 1,000-10,000 | Medium |
+
+## Buying-intent modifiers
+
+For readers close to a decision, combine the product or category with these modifiers:
+
+- **Transactional:** pricing, plans, free trial, discount, coupon code, subscription, buy
+- **Comparative:** vs [competitor], alternative, competitors, compared to, switch from
+- **Evaluative:** review, pros and cons, is it worth it
+- **Use-case:** best [category] for [use case], [category] for [audience], how to [solve problem] with [product]
+
+Do not report volume without a data source.
+
+## Coverage gaps
+
+Inventory the sitemaps (yours and competitors'), map the pages into topic clusters, then list the gaps.
+
+| Topic | Your Content | Competitor A | Competitor B | Gap |
+|-------|--------------|--------------|--------------|-----|
+| [Topic 1] | Yes/No/Partial | Y/N/P | Y/N/P | Priority |
+| [Topic 2] | | | | |
+
+| Gap Type | Indicators | Priority |
+|----------|------------|----------|
+| Missing topic | Competitor ranks, you don't | High |
+| Shallow coverage | Your page leaves the reader's question unanswered | High |
+| Outdated | No update in 12+ months | Medium |
+| Missing format | They have video, you don't | Medium |
+| Weak depth | Your content less comprehensive | Medium |
+
+Do not create a page per query variation; Google treats this as scaled content abuse when done to manipulate rankings or AI responses.
 
 ## Output Format
 
@@ -225,15 +229,6 @@ site:reddit.com "[niche]" + "vs"
 - **Terminology and slang** → Keyword variations
 - **Recommended resources** → Competitor analysis
 - **Upvote patterns** → Topic demand signals
-
-## Integration with Other Skills
-
-| After This Skill | Use For |
-|------------------|---------|
-| `seo-content` | Turning a prioritized keyword into a research brief, outline, and finished SEO asset |
-| `bofu-keywords` | Bottom-of-funnel conversion keywords |
-| `editorial-planning` | Scheduling the content queue against production capacity |
-| `content-writer` | Writing the actual content |
 
 ## What This Skill Does NOT Do
 

@@ -81,4 +81,4 @@ Use this structure when the user asks why performance changed:
 5. **Test:** [smallest comparison, fetch, log check, or owner confirmation]
 6. **Decision rule:** [what result would support or reject the hypothesis]
 
-Do not label an age, authority, click, or machine-learning theory as the cause without attributable evidence. See [the bounded evidence vocabulary](../assets/google-ranking-signals.yaml) used by this skill.
+Do not label an age, authority, click, or machine-learning theory as the cause without attributable evidence. See [the bounded evidence vocabulary](evidence-vocabulary.yaml) used by this skill.
