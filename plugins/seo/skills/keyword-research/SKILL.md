@@ -1,6 +1,6 @@
 ---
 name: keyword-research
-description: "Research search queries to select topics and keywords."
+description: "Research search queries, buying-intent keywords, and topic coverage gaps against competitors to choose and prioritize content topics."
 ---
 
 # Keyword Research Without Expensive Tools
@@ -18,6 +18,7 @@ Ask the user for:
 2. **Target Audience** - Who are you writing for?
 3. **Business Goal** - Traffic, leads, sales, authority?
 4. **Existing Content** - Do you have a site/blog already?
+5. **Product and Competitors** - Needed only for buying-intent keywords or coverage gaps
 
 ## The 6 Circles Method
 
@@ -90,7 +91,7 @@ Use whatever search and research tools are available plus the user's Search Cons
 - Common questions: [list]
 - Pain points mentioned: [list]
 
-### From Answer the Public
+### From Question and Comparison Searches
 - Questions: [list]
 - Prepositions: [list]
 - Comparisons: [list]
@@ -102,7 +103,7 @@ For each target keyword, analyze top 10 results:
 
 | Signal | What to Look For | Opportunity If... |
 |--------|------------------|-------------------|
-| **Content Depth** | Word count, comprehensiveness | Top results miss what the searcher needs |
+| **Content Depth** | Subquestions answered, evidence, examples | Top results miss what the searcher needs |
 | **Freshness** | Publication date, last update | Top results are 2+ years old |
 | **Format Match** | Does format match intent? | Results don't match searcher need |
 | **Authority Gap** | Domain strength of rankers | Small sites ranking (not all big brands) |
@@ -128,7 +129,7 @@ Score each keyword 1-10 from recorded evidence; leave a cell `unknown` without i
 
 ## Buying-intent modifiers
 
-For readers close to a decision, combine the product or category with these modifiers:
+Use in Step 1 when the goal is leads or sales. For readers close to a decision, combine the product or category with these modifiers:
 
 - **Transactional:** pricing, plans, free trial, discount, coupon code, subscription, buy
 - **Comparative:** vs [competitor], alternative, competitors, compared to, switch from
@@ -139,7 +140,7 @@ Do not report volume without a data source.
 
 ## Coverage gaps
 
-Inventory the sitemaps (yours and competitors'), map the pages into topic clusters, then list the gaps.
+Use when the user has a site or names competitors. Inventory the sitemaps (yours and competitors'), map the pages into topic clusters, then list the gaps.
 
 | Topic | Your Content | Competitor A | Competitor B | Gap |
 |-------|--------------|--------------|--------------|-----|
@@ -152,7 +153,6 @@ Inventory the sitemaps (yours and competitors'), map the pages into topic cluste
 | Shallow coverage | Your page leaves the reader's question unanswered | High |
 | Outdated | No update in 12+ months | Medium |
 | Missing format | They have video, you don't | Medium |
-| Weak depth | Your content less comprehensive | Medium |
 
 Do not create a page per query variation; Google treats this as scaled content abuse when done to manipulate rankings or AI responses.
 
@@ -164,39 +164,43 @@ Do not create a page per query variation; Google treats this as scaled content a
 ## 6 Circles Content Plan
 
 ### Primary Keyword: [keyword]
-- Monthly searches: [range]
+- Monthly searches: [volume (source, date) or unknown]
 - Competition: [low/medium/high]
 - Intent: [informational/commercial/transactional]
 
 ### Sub-topic A: [theme]
-1. [Article idea] - [target keyword] - [volume]
-2. [Article idea] - [target keyword] - [volume]
-3. [Article idea] - [target keyword] - [volume]
+1. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+2. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+3. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ### Sub-topic B: [theme]
-4. [Article idea] - [target keyword] - [volume]
-5. [Article idea] - [target keyword] - [volume]
-6. [Article idea] - [target keyword] - [volume]
+4. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+5. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+6. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ### Sub-topic C: [theme]
-7. [Article idea] - [target keyword] - [volume]
-8. [Article idea] - [target keyword] - [volume]
-9. [Article idea] - [target keyword] - [volume]
+7. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+8. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+9. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ## Prioritized Content Queue
 
-| Priority | Topic | Keyword | Volume | Difficulty | Opportunity |
-|----------|-------|---------|--------|------------|-------------|
-| 1 | [topic] | [keyword] | [vol] | [1-10] | [score] |
-| 2 | [topic] | [keyword] | [vol] | [1-10] | [score] |
-| 3 | [topic] | [keyword] | [vol] | [1-10] | [score] |
+| Priority | Topic | Keyword | Volume (source, date) | Difficulty | Opportunity |
+|----------|-------|---------|-----------------------|------------|-------------|
+| 1 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
+| 2 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
+| 3 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
 
 ## Quick Wins (Low Competition, Decent Volume)
 - [keyword 1] - [rationale]
 - [keyword 2] - [rationale]
 - [keyword 3] - [rationale]
 
+## Buying-Intent Keywords (when in scope)
+- [keyword] - [modifier type] - [page that should answer it]
+
 ## Content Gaps Found
+[Coverage table when competitors were compared]
 - [gap 1] - competitors missing [what]
 - [gap 2] - outdated content on [topic]
 - [gap 3] - no good [format] exists for [query]
