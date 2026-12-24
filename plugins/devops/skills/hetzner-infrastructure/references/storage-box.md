@@ -89,10 +89,6 @@ accessories:
       - myapp_storage:/rails/storage
     files:
       - config/litestream.yml:/etc/litestream.yml
-    env:
-      secret:
-        - LITESTREAM_ACCESS_KEY_ID
-        - LITESTREAM_SECRET_ACCESS_KEY
 ```
 
 Litestream config uses local path replica instead of S3:

@@ -82,14 +82,14 @@ LITESTREAM_SECRET_ACCESS_KEY=$(op read "op://myproject/production-s3/secret_acce
 ```bash
 kamal accessory exec litestream --reuse "litestream status"
 kamal accessory exec litestream --reuse "litestream ltx -level all /rails/storage/production.sqlite3"
-kamal accessory logs litestream --grep ERROR
+kamal accessory logs litestream --since 1h
 ```
 
-`status` shows local state only. Check that `ltx` lists recent files on the replica and that the logs have no sync errors.
+`status` shows local state only. Check that `ltx` lists recent files on the replica and that the logs have no `ERROR` or `WARN` lines. Do not add `--grep ERROR`: the command fails when nothing matches.
 
 ## Restore
 
-`kamal accessory exec` without `--reuse` starts a new container with the accessory's volumes, configuration and secrets. The image's entrypoint is `litestream`, so pass only the subcommand.
+`kamal accessory exec` without `--reuse` starts a new container with the accessory's volumes, configuration and secrets. The image's entrypoint is `litestream`, so pass only the subcommand. It uses the configuration and secrets that the last `kamal accessory boot` or `reboot` uploaded, so reboot the accessory after changing them.
 
 ### Test a restore
 
@@ -101,9 +101,10 @@ kamal accessory exec litestream "restore -integrity-check quick -o /tmp/restore-
 
 ### Replace the production database
 
-1. Stop everything that has the database open, including a separate job role:
+1. Note the running version, then stop everything that has the database open, including a separate job role:
 
    ```bash
+   kamal app version
    kamal app stop
    kamal accessory stop litestream
    ```
@@ -120,28 +121,54 @@ kamal accessory exec litestream "restore -integrity-check quick -o /tmp/restore-
    kamal accessory exec litestream "restore -integrity-check quick /rails/storage/production.sqlite3"
    ```
 
-4. On the server, give the file back to the app user. Litestream runs as root; the default Rails image uses uid 1000:
+4. On the server, give the directory and file to the app user. Litestream runs as root; the default Rails image uses uid 1000:
 
    ```bash
-   docker run --rm -v myapp_storage:/s alpine chown 1000:1000 /s/production.sqlite3
+   docker run --rm -v myapp_storage:/s alpine chown 1000:1000 /s /s/production.sqlite3
    ```
 
-5. Start the app, check the data, then start Litestream:
+5. Start the app with the version from step 1, check the data, then start Litestream. Without `--version`, Kamal uses the local Git commit, which may not match the stopped container:
 
    ```bash
-   kamal app start
+   kamal app start --version=<VERSION>
    kamal accessory start litestream
    ```
 
 6. Delete the `before-restore-*` directory only after the owner confirms the restored data.
 
+### Restore onto a new server
+
+Do this before the first deploy, so the app does not create an empty database:
+
+1. Set the new server's address in `config/deploy.yml`.
+2. Install Docker, then boot Litestream to upload its configuration and secrets. It waits while no database exists:
+
+   ```bash
+   kamal server bootstrap
+   kamal accessory boot litestream
+   kamal accessory stop litestream
+   ```
+
+3. Follow steps 3 and 4 above.
+4. Deploy, check the data, then start Litestream:
+
+   ```bash
+   kamal deploy
+   kamal accessory start litestream
+   ```
+
 ## VACUUM
 
 Do not run `VACUUM` on a database while Litestream is replicating it. If space must be reclaimed:
 
-1. Stop the app and the Litestream accessory.
-2. Run `VACUUM`.
+1. Note the version from `kamal app version`, then stop the app and the Litestream accessory.
+2. On the server, run `VACUUM` as the app user, so the file keeps its owner:
+
+   ```bash
+   docker run --rm --user 1000:1000 -v myapp_storage:/s python:3-alpine python -c "import sqlite3; sqlite3.connect('/s/production.sqlite3').execute('VACUUM')"
+   ```
+
 3. Run `kamal accessory exec litestream "reset /rails/storage/production.sqlite3"`. This clears local Litestream state and forces a new snapshot; existing remote backups stay.
-4. Start the app and Litestream, then check replication.
+4. Run `kamal app start --version=<VERSION>`, then `kamal accessory start litestream`, and check replication.
 
 Never swap in a `VACUUM INTO` copy while the app is running. Writes made during the copy are lost, and the old WAL is paired with the new file.

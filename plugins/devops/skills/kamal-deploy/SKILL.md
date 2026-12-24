@@ -82,7 +82,7 @@ registry:
   server: localhost:5555
 ```
 
-When the server starts with `localhost`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed. The servers' SSH configuration must allow TCP forwarding (`AllowTcpForwarding`).
+When the server is `localhost:<port>`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed. The servers' SSH configuration must have `AllowTcpForwarding` set to `yes` or `remote`.
 
 ### With Accessories
 
@@ -119,7 +119,7 @@ accessories:
 
 Always name a bind address. A bare `port: 5432` is published on every interface and bypasses UFW, and current Kamal rejects it.
 
-`kamal deploy` does not update running accessories. After changing an accessory's port, image, volumes or options, run `kamal accessory reboot NAME`. This restarts it, so expect a short outage. Until then, a port that was public stays public.
+`kamal deploy` does not update running accessories. After changing an accessory's port, image, volumes, files, env or options, run `kamal accessory reboot NAME`. This restarts it, so expect a short outage. Until then, a port that was public stays public.
 
 ### Docker Volumes for Persistence
 
