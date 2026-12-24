@@ -1,8 +1,8 @@
 {
   "name": "majestic-product",
   "displayName": "Majestic Product",
-  "version": "5.0.2",
-  "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
+  "version": "6.0.0",
+  "description": "Product discovery, idea vetting, workflow opportunities, requirements, user stories, engineering handoff, and a standard procedure for roadmaps.",
   "author": {
     "name": "Majestic Labs"
   },

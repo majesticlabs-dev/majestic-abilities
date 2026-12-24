@@ -110,8 +110,8 @@
     {
       "name": "majestic-product",
       "source": "./plugins/product",
-      "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
-      "version": "5.0.2",
+      "description": "Product discovery, idea vetting, workflow opportunities, requirements, user stories, engineering handoff, and a standard procedure for roadmaps.",
+      "version": "6.0.0",
       "category": "product",
       "keywords": [
         "product",

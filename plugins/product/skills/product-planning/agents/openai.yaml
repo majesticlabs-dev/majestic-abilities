@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Planning"
+  short_description: "Prioritize opportunities into a roadmap"
+  default_prompt: "Use $product-planning to prioritize these opportunities into a roadmap."
+policy:
+  allow_implicit_invocation: false

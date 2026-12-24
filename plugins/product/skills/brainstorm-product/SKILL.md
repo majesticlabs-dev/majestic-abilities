@@ -1,6 +1,6 @@
 ---
 name: brainstorm-product
-description: "Guide a one-question-at-a-time product or builder-project brainstorm to a written artifact."
+description: "Vet a product idea or a growth ceiling, or shape a builder project, one question at a time; ends in a verdict and a written test or build plan."
 ---
 
 # Brainstorm Product
@@ -21,6 +21,7 @@ Apply these rules only to Modes A and B:
 2. **Attack rationalizations.** Test every stated reason: *"If that were really the reason, what would you be asking instead?"*
 3. **Powers of 10 only** for market estimates. Refuse false precision.
 4. **Emotion is data.** Record the gut reaction to every option verbatim.
+5. **Test honestly.** Any fake-door, paid-traffic, or paid test must state availability honestly and collect no unnecessary data. Verify price, fulfillment, cancellation, and refunds before taking money, and give test sign-ups a way to cancel and delete their data.
 
 ## Step 0: Pick the mode
 
@@ -36,7 +37,7 @@ Do not force demand, revenue, or market-size tests onto Mode C. If commercial in
 
 ---
 
-## Mode A: Existing product (11 steps)
+## Mode A: Existing product (12 steps)
 
 **A1. Frame.** Get the facts: MRR, customer count, monthly revenue churn %, new MRR added
 per month (net and gross), age of business, team size, profitability. Separate problem from
@@ -79,15 +80,16 @@ imply opposite strategies. Run the regret test on discarded options.
 expertise, audience, cash flow). Flag any option where the user starts from zero.
 
 **A10. Discovery sprint.** For the top uncertain option, design a ~4-week time-boxed sprint:
-skeleton-mode plan for the business, concrete discovery actions (integrations, marketing
+a plan that keeps the existing business on minimum maintenance, concrete discovery actions (integrations, marketing
 passes, paid traffic to conversations, structured customer interviews), the question being
 answered ("is this a good idea and what exactly is it", NOT "how do I scale it"), and the
 named comfort-work temptation to refuse (slipping back into Incremental product work
-because it feels safer than discovery).
+because it feels safer than discovery). Write the sprint as one pass/fail question, and cut, defer, or delegate work that competes with it.
 
-**A11. Closure audit.** Prescribe one customer-base audit for closure. Set expectation:
-small patterns (Incremental-option material), not a savior: a solo founder has no fog of
-war.
+**A11. Closure audit.** Prescribe one customer-base audit for closure. Tell the user to
+expect small patterns (material for the Incremental option), not a new direction.
+
+**A12. Sprint verdict.** Write the artifact after A11 and return to this step when the sprint ends. After the deadline, compare the collected evidence with the sprint pass/fail question and return exactly one of `PURSUE` (evidence supports the option), `RESHAPE` (narrower or adjacent path: restate the option and run a shorter sprint; never repeat a failed option unchanged), or `DISCARD` (return to the A7 options menu). No `PURSUE` without evidence collected after the sprint was designed.
 
 ---
 
@@ -109,10 +111,12 @@ discovery sprint. Not-sure-and-avoidant → default no.
 
 **B5. Discovery sprint (pre-build).** For survivors: a time-boxed sprint of customer
 conversations, landing-page / fake-door tests, and manual marketing, **before writing
-code**. Define the hypotheses, the sharp questions, and the pass/fail signal.
+code**. Define the hypotheses, the sharp questions, and the criteria for `PURSUE`, `RESHAPE`, and `DISCARD` before collecting results.
 
-**B6. Verdict.** One sentence per idea: pursue (with sprint plan) / reshape / discard (with
+**B6. Pre-sprint decision.** One sentence per idea: test (with sprint plan) / reshape / discard (with
 the crux that killed it).
+
+**B7. Sprint verdict.** After the deadline, return `PURSUE`, `RESHAPE`, or `DISCARD` by the A12 rules. For `DISCARD`, move to the next idea.
 
 ---
 
@@ -136,6 +140,6 @@ the crux that killed it).
 
 At the end of a session, write `product-brainstorm-<idea-or-product-name>-<date>.md` to a location confirmed with the user.
 
-For Modes A and B, include the facts, real goal, relevant ceiling or Power-of-10 analysis, agreed crux, options with gut reactions, leverage ranking, and sprint with deadline and decision criteria.
+For Modes A and B, include the facts, real goal, relevant ceiling or Power-of-10 analysis, agreed crux, options with gut reactions, leverage ranking, and sprint with deadline and decision criteria. Add the sprint verdict once the evidence is in.
 
 For Mode C, include the intended experience, available leverage, showable core, alternatives, chosen shape, exclusions, build sequence, distribution need, and next action.
