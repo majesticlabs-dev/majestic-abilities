@@ -5,18 +5,6 @@
   },
   "plugins": [
     {
-      "name": "majestic-cloudflare",
-      "source": {
-        "source": "local",
-        "path": "./plugins/cloudflare"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
       "name": "majestic-core",
       "source": {
         "source": "local",
