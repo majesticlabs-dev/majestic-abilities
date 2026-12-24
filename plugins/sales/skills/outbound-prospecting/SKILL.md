@@ -1,6 +1,6 @@
 ---
 name: outbound-prospecting
-description: Design or diagnose evidence-safe cold outreach across email, phone, and professional social channels, including personalization and response-rate tests.
+description: Write, review, or diagnose cold outreach by email, phone, or LinkedIn. Use when the user asks for a cold email or prospecting sequence, wants to contact a purchased or scraped list, or needs to improve reply rates.
 ---
 
 # Outbound Prospecting
@@ -19,7 +19,7 @@ Own sequence architecture, personalization, response handling, and diagnosis. Do
 
 ## Workflow
 
-1. Verify list provenance and channel eligibility for each target jurisdiction, including suppression, do-not-call, sender identification, and platform status. Stop and escalate legal uncertainty to qualified counsel before writing executable outreach.
+1. Verify list provenance and channel eligibility for each target jurisdiction, including suppression, do-not-call, sender identification, and platform status. Stop and escalate legal uncertainty to qualified counsel before writing executable outreach. Read [sender-rules.md](references/sender-rules.md) for email, phone and LinkedIn constraints.
 2. Choose a single goal and one primary response action.
 3. Map a short sequence where each touch adds a distinct reason to respond.
 4. Set personalization depth by account value and available verified evidence.

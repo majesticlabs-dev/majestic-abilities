@@ -3,7 +3,7 @@ name: first-customers
 disable-model-invocation: true
 description: "Plan first B2B customer acquisition through audience, channel, offer, and pricing decisions."
 metadata:
-  requires: "icp-definition,go-to-market-motion,outbound-prospecting,pricing-strategy"
+  requires: "icp-definition,outbound-prospecting"
 ---
 
 # First Customers
@@ -31,13 +31,13 @@ For a consumer adaptation, preserve the same evidence discipline while replacing
 
 ## Phase 2: Price And Package The Offer
 
-Invoke the `pricing-strategy` skill using the ICP, customer job, alternatives, sales motion, cost to serve, billing limits, and current pricing evidence.
+Define the price and package from the ICP, customer job, alternatives, sales motion, cost to serve, billing limits, and dated pricing evidence.
 
-Use its output to state the smallest offer that can be tested, the value metric, willingness-to-pay evidence, scenario assumptions, and rollback questions. Keep unknown willingness to pay and unit economics visible. Do not use a free or low price as a default or present an unsupported competitor price as evidence.
+State the smallest offer that can be tested, the value metric, willingness-to-pay evidence, scenario assumptions, and rollback questions. Keep unknown willingness to pay and unit economics visible. Do not use a free or low price as a default or present an unsupported competitor price as evidence.
 
 ## Phase 3: Select The Motion And Route
 
-Invoke the `go-to-market-motion` skill with the ICP and offer evidence plus stage, capacity, cash constraints, adoption path, and implementation burden. Choose one primary motion and at most two supporting channels. Map each selected channel to a route only when the evidence supports it.
+Using the ICP and offer evidence plus stage, capacity, cash constraints, adoption path, and implementation burden, compare candidate motions on buyer access, trust required, sales complexity, time to value, and economics, then choose one primary motion and at most two supporting channels. Map each selected channel to a route only when the evidence supports it.
 
 Compare these route families:
 
@@ -50,7 +50,7 @@ Record the selected route, rejected routes, evidence for each rating, validation
 ## Phase 4: Prepare The Selected Route
 
 - For a warm route, map relevant relationships and prepare a truthful conversation or introduction request. Do not send it.
-- For a community route, identify eligible spaces, relevant questions, contribution boundaries, and feedback prompts. Follow the space rules and do not publish anything.
+- For a community route, identify eligible spaces, relevant questions, contribution boundaries, and feedback prompts. Complete [rule-verification.md](references/rule-verification.md) for each space, disclose the affiliation whenever a product or employer is relevant, and do not publish anything.
 - For a cold route, invoke the `outbound-prospecting` skill. Pass the verified target, offer, proof, claims, channels, jurisdictions, list provenance, and permission boundary. Keep its sequence and response branches as drafts. If eligibility or legal basis is unknown, stop before an executable sequence and record the escalation.
 - For every unselected route, record the missing evidence and the condition that would justify reconsidering it. Do not create irrelevant social or email work merely to fill the plan.
 
@@ -84,7 +84,7 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill first-customers \
-  icp-definition go-to-market-motion outbound-prospecting pricing-strategy
+  icp-definition outbound-prospecting
 ```
 
 ## Hard Gates
