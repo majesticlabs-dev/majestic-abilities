@@ -67,6 +67,7 @@ accessories:
         - LITESTREAM_SECRET_ACCESS_KEY
 ```
 
+- Pin an exact version. Before using this one, check for a newer 0.5 release, and test a restore after each upgrade. Do not go below 0.5.19, which added the warning for ignored settings.
 - Use the same volume as the app. Mount it read-write: Litestream keeps its state beside the database, and a `:ro` mount stops replication.
 - Do not use `litestream databases` as a health check. It only reads the configuration and passes while replication is failing.
 
