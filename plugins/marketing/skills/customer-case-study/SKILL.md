@@ -16,6 +16,7 @@ Own the approved customer-success narrative and its derivatives. Do not invent r
 - Verified before-and-after measures with definitions, baselines, and time windows
 - Exact quotations with speaker attribution and approval status
 - Intended audience, channel, call to action, and review owners
+- Any discount, credit, payment, investment, employment or other connection between the customer (or quoted person) and the company
 
 ## Workflow
 
@@ -43,3 +44,4 @@ Own the approved customer-success narrative and its derivatives. Do not invent r
 - Quotations remain exact and approval status is visible.
 - Customer identity and sensitive details follow explicit permission.
 - No asset is presented as publication-ready while required approval is missing.
+- A material connection is disclosed next to the testimonial. Never tie an incentive to positive wording (US: 16 CFR 255.5, 465.4).

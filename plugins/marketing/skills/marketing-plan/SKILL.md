@@ -3,7 +3,7 @@ name: marketing-plan
 disable-model-invocation: true
 description: "Create an organic marketing plan and assess paid-spend readiness."
 metadata:
-  requires: "editorial-planning,social-content,newsletter-editorial,growth-experimentation"
+  requires: "social-content"
 ---
 
 # Marketing Plan
@@ -20,9 +20,9 @@ Run this user-invoked cookbook to prepare an organic marketing plan and decide w
 
 ## Phase 1: Set The Audience And Content Decision
 
-Invoke the `editorial-planning` skill with the business outcome, audience questions, offer, available channels, planning horizon, content pillars, source material, proof, capacity, and recent performance signals.
+Build the plan from the business outcome, audience questions, offer, channels, horizon, source material, proof, capacity and recent performance. Score ideas on audience value, evidence strength, strategic relevance, distinctiveness, effort and shelf life; balance funnel stage, format and pillar; schedule only what capacity can produce.
 
-Constrain its output to:
+Produce:
 
 - a signal log linked to the audience behavior the plan may influence
 - a ranked organic idea backlog with evidence, strategic role, effort, and shelf life
@@ -35,13 +35,13 @@ Do not turn a topic score into a forecast of reach, demand, or revenue.
 
 If a professional social platform is a supported channel for the audience and goal, invoke the `social-content` skill. Pass the platform, account, audience, source material, proof, voice, capacity, desired action, and permission boundary. Verify current platform limits and policy constraints, and keep posts or threads as drafts unless publishing is separately authorized.
 
-If a recurring newsletter is an appropriate channel and an owned audience, editorial promise, sources, and sending owner exist, invoke the `newsletter-editorial` skill. Keep its edition, links, source notes, and feedback loop as drafts. Do not invent a subscriber list, deliverability result, sending configuration, or compliance completion.
+If a recurring newsletter is an appropriate channel and an owned audience, editorial promise, sources, and sending owner exist, draft one edition around a single reader payoff: subject and preview options, sections, one primary action, verified links, sponsorship labelled, and a feedback loop. Keep it a draft. Do not invent a subscriber list, deliverability result, sending configuration, or compliance completion.
 
 If either channel is not supported by evidence or capacity, record it as unselected with the missing condition. Use the editorial plan for other organic formats that fit the request instead of forcing social or email output.
 
 ## Phase 3: Design The Learning Loop
 
-Invoke the `growth-experimentation` skill for the selected organic test and, when useful, the proposed paid test. Define one decision, one primary variable per experiment, a control or comparison, instrumentation, primary metric, guardrails, contamination risks, cost, and decision rules. Use the user's measurement window or leave timing unresolved. Low-volume results remain provisional, and no winner is declared from inadequate evidence.
+For the selected organic test and, when useful, the proposed paid test, define one decision, one primary variable per experiment, a control or comparison, instrumentation, primary metric, guardrails, contamination risks, cost, and decision rules. Use the user's measurement window, or mark timing unresolved in the plan. Low-volume results remain provisional, and no winner is declared from inadequate evidence. Fix the primary outcome, the needed sample (from baseline and minimum meaningful effect) and the stop date before launch, and do not stop early on a good-looking interim result. Classify each result keep, discard or inconclusive. Variants never use deception, false urgency, hidden terms or exploitative segmentation.
 
 ## Phase 4: Make The Paid-Spend Decision
 
@@ -79,7 +79,7 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill marketing-plan \
-  editorial-planning social-content newsletter-editorial growth-experimentation
+  social-content
 ```
 
 ## Hard Gates

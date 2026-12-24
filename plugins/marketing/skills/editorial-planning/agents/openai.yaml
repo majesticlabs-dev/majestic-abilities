@@ -1,0 +1,6 @@
+interface:
+  display_name: "Editorial Planning"
+  short_description: "Plan a content backlog and calendar"
+  default_prompt: "Use $editorial-planning to plan a publishing calendar from these signals."
+policy:
+  allow_implicit_invocation: false

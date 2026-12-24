@@ -1,0 +1,6 @@
+interface:
+  display_name: "Newsletter Editorial"
+  short_description: "Draft a sourced newsletter edition"
+  default_prompt: "Use $newsletter-editorial to draft an edition from these sources."
+policy:
+  allow_implicit_invocation: false

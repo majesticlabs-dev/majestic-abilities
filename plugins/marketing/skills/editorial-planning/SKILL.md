@@ -1,9 +1,12 @@
 ---
 name: editorial-planning
+disable-model-invocation: true
 description: "Plan an audience-led content backlog and publishing calendar."
 ---
 
 # Editorial Planning
+
+Standard operating procedure for editorial planning. If the team has its own planning process or calendar template, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 
