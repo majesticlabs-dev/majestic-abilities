@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 131 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 124 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 131 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 142 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 124 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 135 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -200,7 +200,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
-| [Product](plugins/product/skills/) | `majestic-product` | 14 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
+| [Product](plugins/product/skills/) | `majestic-product` | 7 | Discovery, idea vetting, workflow mapping, requirements, user stories, and a standard procedure for roadmaps |
 | [Rails](plugins/rails/skills/) | `majestic-rails` | 6 | Hotwire and Stimulus, dialogs, ViewComponent, Minitest, Solid Queue, and Litestream backups |
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
 | [Sales](plugins/sales/skills/) | `majestic-sales` | 5 | ICP definition, outbound prospecting, pipeline analysis, and standard procedures for sales playbooks and proposals |
@@ -243,7 +243,7 @@ Use the [engineering workflow guide](docs/engineering-workflow.md) to install th
 
 ## Explicit Invocation
 
-These 14 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
+These 15 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
 
 - [actionable-communication](plugins/misc/skills/actionable-communication/SKILL.md)
 - [ai-search-visibility-foundation](plugins/seo/skills/ai-search-visibility-foundation/SKILL.md)
@@ -254,6 +254,7 @@ These 14 skills require explicit invocation. Each sets `disable-model-invocation
 - [marketing-plan](plugins/marketing/skills/marketing-plan/SKILL.md)
 - [plugin-release](.agents/skills/plugin-release/SKILL.md), repository only
 - [product-engineering-handoff](plugins/product/skills/product-engineering-handoff/SKILL.md)
+- [product-planning](plugins/product/skills/product-planning/SKILL.md), standard operating procedure
 - [rails-feature](plugins/rails/skills/rails-feature/SKILL.md)
 - [sales-enablement](plugins/sales/skills/sales-enablement/SKILL.md), standard operating procedure
 - [sales-proposal](plugins/sales/skills/sales-proposal/SKILL.md), standard operating procedure

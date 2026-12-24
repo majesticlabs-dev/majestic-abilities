@@ -1,7 +1,7 @@
 {
   "name": "majestic-product",
-  "version": "5.0.2",
-  "description": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
+  "version": "6.0.0",
+  "description": "Product discovery, idea vetting, workflow opportunities, requirements, user stories, engineering handoff, and a standard procedure for roadmaps.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -14,8 +14,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Product",
-    "shortDescription": "Product discovery, requirements, strategy, and planning skills.",
-    "longDescription": "Product discovery, workflow opportunities, decision alignment, stakeholder rehearsal, requirements, roadmaps, pricing, and retention.",
+    "shortDescription": "Product discovery, requirements, stories, and planning skills.",
+    "longDescription": "Product discovery, idea vetting, workflow opportunities, requirements, user stories, engineering handoff, and a standard procedure for roadmaps.",
     "developerName": "Majestic Labs",
     "category": "Product",
     "capabilities": ["Skills"],

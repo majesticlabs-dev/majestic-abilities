@@ -1,9 +1,12 @@
 ---
 name: product-planning
+disable-model-invocation: true
 description: Prioritize product opportunities and build an evidence-based Now, Next, Later roadmap with tradeoffs, confidence, and a not-doing list.
 ---
 
 # Product Planning
+
+Standard operating procedure for prioritization and roadmap communication. If the team has its own prioritization method or roadmap format, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 

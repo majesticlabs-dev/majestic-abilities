@@ -1,6 +1,6 @@
 ---
 name: product-requirements
-description: "Write a product requirements document for an approved direction and implementation handoff."
+description: "Write a feature brief for an undecided direction, or a product requirements document for an approved one."
 ---
 
 # Product Requirements
@@ -9,7 +9,7 @@ Create the smallest PRD that makes the product decision, expected behavior, and 
 
 ## Boundary
 
-Use `feature-brief` when the problem, options, or recommendation are still being explored. Use this skill when the direction is sufficiently stable to define implementation-ready product requirements.
+If the direction is not yet approved, write a one-page decision brief instead: problem and evidence, options including doing nothing, recommendation, exclusions, success measure with baseline, open questions, and the decision asked for. Do not number requirements in a brief. The inputs, workflow, output, and quality gate below apply to the PRD for an approved direction.
 
 A PRD defines the product outcome and behavioral contract. It should not prescribe technical architecture unless a technical constraint is part of the approved product decision.
 

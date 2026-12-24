@@ -1,6 +1,6 @@
 ---
 name: brainstorm-product
-description: "Guide a one-question-at-a-time product or builder-project brainstorm to a written artifact."
+description: "Vet a product idea or a growth ceiling, or shape a builder project, one question at a time; ends in a verdict and written test plan."
 ---
 
 # Brainstorm Product
@@ -36,7 +36,7 @@ Do not force demand, revenue, or market-size tests onto Mode C. If commercial in
 
 ---
 
-## Mode A: Existing product (11 steps)
+## Mode A: Existing product (12 steps)
 
 **A1. Frame.** Get the facts: MRR, customer count, monthly revenue churn %, new MRR added
 per month (net and gross), age of business, team size, profitability. Separate problem from
@@ -79,15 +79,16 @@ imply opposite strategies. Run the regret test on discarded options.
 expertise, audience, cash flow). Flag any option where the user starts from zero.
 
 **A10. Discovery sprint.** For the top uncertain option, design a ~4-week time-boxed sprint:
-skeleton-mode plan for the business, concrete discovery actions (integrations, marketing
+a plan that keeps the existing business on minimum maintenance, concrete discovery actions (integrations, marketing
 passes, paid traffic to conversations, structured customer interviews), the question being
 answered ("is this a good idea and what exactly is it", NOT "how do I scale it"), and the
 named comfort-work temptation to refuse (slipping back into Incremental product work
-because it feels safer than discovery).
+because it feels safer than discovery). Write the sprint as one pass/fail question, and cut, defer, or delegate work that competes with it.
 
-**A11. Closure audit.** Prescribe one customer-base audit for closure. Set expectation:
-small patterns (Incremental-option material), not a savior: a solo founder has no fog of
-war.
+**A11. Closure audit.** Prescribe one customer-base audit for closure. Tell the user to
+expect small patterns (material for the Incremental option), not a new direction.
+
+**A12. Sprint verdict.** After the deadline, compare the collected evidence with the sprint pass/fail question and return exactly one of `PURSUE` (evidence supports the option), `RESHAPE` (narrower or adjacent path: restate the option and run a shorter sprint; never repeat a failed option unchanged), or `DISCARD` (return to the A7 options menu). No `PURSUE` without evidence collected after the sprint was designed.
 
 ---
 
@@ -109,7 +110,7 @@ discovery sprint. Not-sure-and-avoidant → default no.
 
 **B5. Discovery sprint (pre-build).** For survivors: a time-boxed sprint of customer
 conversations, landing-page / fake-door tests, and manual marketing, **before writing
-code**. Define the hypotheses, the sharp questions, and the pass/fail signal.
+code**. Define the hypotheses, the sharp questions, and the pass/fail signal. Set pass, revise, and stop criteria before collecting results. A fake-door or paid test must state availability honestly, collect no unnecessary data, and have price, fulfillment, cancellation, and refunds verified before money is taken; the same applies to paid traffic and tests in A10. Test sign-ups need a cancellation and deletion path.
 
 **B6. Verdict.** One sentence per idea: pursue (with sprint plan) / reshape / discard (with
 the crux that killed it).
