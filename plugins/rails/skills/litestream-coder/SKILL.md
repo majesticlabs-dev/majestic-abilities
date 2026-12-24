@@ -22,7 +22,7 @@ dbs:
       type: s3
       bucket: ${BUCKET_NAME}
       path: sqlite/production
-      endpoint: ${S3_ENDPOINT}   # omit for AWS S3
+      endpoint: ${S3_ENDPOINT}   # for AWS S3, remove this line and S3_ENDPOINT in deploy.yml
       region: ${S3_REGION}
       access-key-id: ${LITESTREAM_ACCESS_KEY_ID}
       secret-access-key: ${LITESTREAM_SECRET_ACCESS_KEY}
@@ -38,7 +38,10 @@ Litestream 0.5 ignores the 0.3 per-replica keys `retention`, `snapshot-interval`
 
 1. Replace the `replicas:` list with one `replica:` map per database.
 2. Move retention to the top-level `snapshot:` block.
-3. After deploying, search the logs for `unrecognized or duplicate key`. Any match means a setting is not applied.
+3. Run `kamal accessory reboot litestream`. `kamal deploy` does not update running accessories.
+4. Search the logs for `unrecognized or duplicate key`. Any match means a setting is not applied.
+
+The replica path can stay the same: 0.5.7 and later also restore 0.3 backups. The exception is Age encryption, which 0.5 does not support. Keep 0.3 to restore Age-encrypted backups.
 
 ## Kamal 2 Deployment
 
@@ -108,7 +111,7 @@ kamal accessory exec litestream "restore -integrity-check quick -o /tmp/restore-
 2. On the server, move the old files aside. Litestream refuses to overwrite an existing database, and stale `-wal` or state files must not be paired with the restored one:
 
    ```bash
-   docker run --rm -v myapp_storage:/s alpine sh -c 'cd /s && mkdir before-restore && for f in production.sqlite3 production.sqlite3-wal production.sqlite3-shm .production.sqlite3-litestream; do [ ! -e "$f" ] || mv "$f" before-restore/; done'
+   docker run --rm -v myapp_storage:/s alpine sh -c 'cd /s && d="before-restore-$(date -u +%Y%m%dT%H%M%SZ)" && mkdir "$d" && for f in production.sqlite3 production.sqlite3-wal production.sqlite3-shm .production.sqlite3-litestream; do [ ! -e "$f" ] || mv "$f" "$d/"; done'
    ```
 
 3. Restore. For a point in time, add `-timestamp 2026-01-15T10:30:00Z`:
@@ -130,7 +133,7 @@ kamal accessory exec litestream "restore -integrity-check quick -o /tmp/restore-
    kamal accessory start litestream
    ```
 
-6. Delete `before-restore` only after the owner confirms the restored data.
+6. Delete the `before-restore-*` directory only after the owner confirms the restored data.
 
 ## VACUUM
 

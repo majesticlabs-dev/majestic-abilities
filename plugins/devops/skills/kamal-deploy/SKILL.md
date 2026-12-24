@@ -82,7 +82,7 @@ registry:
   server: localhost:5555
 ```
 
-When the server starts with `localhost`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed.
+When the server starts with `localhost`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed. The servers' SSH configuration must allow TCP forwarding (`AllowTcpForwarding`).
 
 ### With Accessories
 
@@ -91,7 +91,8 @@ accessories:
   db:
     image: postgres:16
     host: <SERVER_IP>
-    # Private to this server. The app connects to myapp-db:5432.
+    # Optional: for access from this server or an SSH tunnel only.
+    # The app connects to myapp-db:5432 over the kamal network.
     # If the app runs on another server, use this server's private IP instead.
     port: "127.0.0.1:5432:5432"
     env:
@@ -107,7 +108,8 @@ accessories:
   redis:
     image: redis:7-alpine
     host: <SERVER_IP>
-    # Private to this server. The app connects to myapp-redis:6379.
+    # Optional: for access from this server or an SSH tunnel only.
+    # The app connects to myapp-redis:6379 over the kamal network.
     # If the app runs on another server, use this server's private IP instead.
     port: "127.0.0.1:6379:6379"
     directories:
@@ -116,6 +118,8 @@ accessories:
 ```
 
 Always name a bind address. A bare `port: 5432` is published on every interface and bypasses UFW, and current Kamal rejects it.
+
+`kamal deploy` does not update running accessories. After changing an accessory's port, image, volumes or options, run `kamal accessory reboot NAME`. This restarts it, so expect a short outage. Until then, a port that was public stays public.
 
 ### Docker Volumes for Persistence
 

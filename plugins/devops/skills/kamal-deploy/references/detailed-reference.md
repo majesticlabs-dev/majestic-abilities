@@ -205,7 +205,7 @@ dbs:
       sync-interval: 5s
 ```
 
-This is the Litestream 0.5 format; 0.3 used a `replicas:` list. Mount storage read-write, because Litestream keeps its state beside the database.
+This is the Litestream 0.5 format; 0.3 used a `replicas:` list. Mount storage read-write, because Litestream keeps its state beside the database. Run `kamal accessory reboot litestream` to apply changes to an accessory that is already running.
 
 ## Directory Structure
 

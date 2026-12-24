@@ -82,7 +82,7 @@ Organize mount point by service and backup type:
 accessories:
   litestream:
     image: litestream/litestream:0.5.21
-    host: 203.0.113.10
+    host: <SERVER_IP>
     cmd: replicate
     volumes:
       - /mnt/storage_box/backups/sqlite3/myapp:/backup
@@ -118,7 +118,7 @@ dbs:
 accessories:
   backup:
     image: offen/docker-volume-backup:v2
-    host: 203.0.113.10
+    host: <SERVER_IP>
     volumes:
       - myapp_storage:/backup/myapp_storage:ro
       - /mnt/storage_box/backups/volumes/myapp:/archive
