@@ -99,6 +99,11 @@ resource "hcloud_load_balancer_service" "https" {
     interval = 10
     timeout  = 5
     retries  = 3
+
+    http {
+      path         = "/health"
+      status_codes = ["200"]
+    }
   }
 }
 ```
@@ -136,7 +141,7 @@ resource "hcloud_ssh_key" "deploy" {
 
 ## References
 
-- [references/hetzner-server-types.md](hetzner-server-types.md) - All server types with specs
+- [references/hetzner-server-types.md](hetzner-server-types.md) - Server type families and how to list current types
 - [references/ansible-integration.md](ansible-integration.md) - Inventory outputs from OpenTofu for Ansible
 - [references/best-practices.md](best-practices.md) - Labels, cost optimization, placement groups, snapshots
 - [references/object-storage.md](object-storage.md) - S3-compatible Object Storage with AWS provider
