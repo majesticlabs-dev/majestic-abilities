@@ -14,7 +14,9 @@ import statistics
 import sys
 
 WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*", re.UNICODE)
-ABBREVIATIONS = ("e.g.", "i.e.", "Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "vs.")
+ABBREVIATIONS = ("e.g.", "i.e.", "Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "vs.", "U.S.", "U.K.")
+WRAPPED_ITEM_RE = re.compile(r"^([ \t]*(?:[-*+]|\d+[.)])[ \t].*\S)[ \t]*\n[ \t]+(?!(?:[-*+]|\d+[.)]|#{1,6})[ \t]|[>|])(?=\S)", re.M)
+TABLE_RE = re.compile(r"^[^\n]*\|[^\n]*\n[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$(?:\n[^\n]*\|[^\n]*)*", re.M)
 SENTINEL = "∯"
 
 
@@ -22,18 +24,25 @@ def clean_markdown(text):
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"`[^`]*`", " CODE ", text)
     text = re.sub(r"\A---\s*\n.*?\n---\s*(?:\n|\Z)", "", text, flags=re.S)
+    text = TABLE_RE.sub("", text)
+    wrapped = 1
+    while wrapped:
+        text, wrapped = WRAPPED_ITEM_RE.subn(r"\1 ", text)
     lines = []
     for line in text.splitlines():
         stripped = line.strip()
-        if stripped.startswith(("#", ">")):
+        if stripped.startswith(("#", ">", "|")):
             continue
         if not stripped:
             lines.append("")
             continue
         line = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", line)
         line = re.sub(r"https?://\S+", "", line)
-        line = re.sub(r"^\s*[-*+]\s+", "", line)
-        lines.append(line.rstrip())
+        line, is_item = re.subn(r"^\s*(?:[-*+]|\d+[.)])\s+", "", line)
+        line = line.rstrip()
+        if is_item and not line.endswith((".", "!", "?")):
+            line += "."
+        lines.append(line)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
@@ -41,8 +50,8 @@ def split_sentences(text):
     protected = re.sub(r"(?<=\d)\.(?=\d)", SENTINEL, text)
     for abbreviation in ABBREVIATIONS:
         protected = re.sub(
-            re.escape(abbreviation),
-            abbreviation.replace(".", SENTINEL),
+            r"\b" + re.escape(abbreviation),
+            lambda match: match.group(0).replace(".", SENTINEL),
             protected,
             flags=re.I,
         )
@@ -98,7 +107,8 @@ for pattern in hedge_patterns:
     matches = re.findall(pattern, prose, flags=re.I)
     if matches:
         hedge_counts[pattern.replace(r"\b", "")] = len(matches)
-contractions = [word for word in lower_words if "'" in word]
+CONTRACTION_RE = re.compile(r"(n't|'re|'ve|'ll|'m|'d)$|^(it|that|what|there|here|he|she|who|where|when|how|why|let)'s$")
+contractions = [word for word in lower_words if CONTRACTION_RE.search(word)]
 openers = []
 for sentence in sentences:
     match = WORD_RE.search(sentence)

@@ -1,6 +1,6 @@
 ---
 name: prose-reviser
-description: "Rewrite prose for clarity while preserving facts and the author's voice."
+description: "Review or rewrite existing prose for clarity while preserving facts and the author's voice."
 ---
 
 # Prose Reviser
@@ -9,15 +9,9 @@ Return a clearer version of existing prose without changing what the author know
 
 ## Boundary
 
-Use this skill when the requested deliverable is revised prose.
+Revised prose is the default deliverable. When the user asks to review, critique, or proofread without rewriting, use [Review mode](#review-mode).
 
-- For a diagnosis with quoted findings and recommendations, use `copy-editor` when available.
-- For drafting new long-form content from a topic, use `content-writer` when available.
-- An ordinary style guide can constrain this revision. When measured compliance with a reusable voice profile is primary, use `style-writer` when available.
-- For commercial copy whose persuasion strategy is in scope, use `direct-response-copy` when available.
-- Do not add factual research, translation, or a new argument unless the user asks for that work explicitly.
-
-The skill must remain useful by itself. Other skills are optional routing suggestions, not dependencies.
+Do not add factual research, translation, or a new argument unless the user asks for that work explicitly.
 
 If a broad request such as "make this better" does not reveal whether the user wants revised copy or an editorial report, ask which deliverable they want. Do not silently choose.
 
@@ -51,15 +45,7 @@ For legal, medical, financial, safety, security, compliance, or public-commitmen
 
 ## Instruction precedence
 
-Apply guidance in this order:
-
-1. Explicit user requirements for the deliverable, degree of change, and format.
-2. Supplied legal, claims, terminology, accessibility, or formatting constraints.
-3. Supplied style or voice guide.
-4. Established project conventions.
-5. The defaults in this skill.
-
-When lower-priority guidance conflicts with a higher-priority constraint, follow the higher-priority constraint. If a requested style change would alter factual meaning, preserve the meaning and state the conflict briefly.
+Explicit user requirements beat supplied legal/terminology constraints, which beat the style guide and project conventions. Never change factual meaning to satisfy a style request.
 
 ## Workflow
 
@@ -160,13 +146,44 @@ Preserve questionable claims in the prose unless the user authorizes factual cha
 
 Do not expose the internal audit, alternate drafts, full change log, or self-critique unless the user asks for it.
 
-## Quality Gate
+## Review mode
 
-The revision is ready when:
+Use when the user asks to review, critique, or proofread without rewriting. Deliver findings and leave the prose unchanged. Reread the whole text once without the issue list before reporting.
 
-- the requested improvement is visible without exceeding the selected revision depth
-- no functional material was removed merely to shorten the text
-- facts, uncertainty, attribution, and authorship are intact
-- actions and consequences are operational when the genre requires them
-- the prose sounds natural without fabricated personality
-- no style metric or generic AI-tell rule overrode clarity or source evidence
+Use three severity levels:
+
+- **High:** changes meaning, creates factual or legal risk, hides the required action, or violates an explicit constraint.
+- **Medium:** materially harms comprehension, trust, structure, or audience fit.
+- **Low:** optional consistency or polish with limited reader impact.
+
+Quote the exact triggering text. Cite the applicable rule when one exists. Otherwise explain the reader-facing consequence. Never verify quotations or attributions from model recall. Quick scan returns at most five findings.
+
+### Full report
+
+```markdown
+## Editorial report
+
+**Document:** [name or description]
+**Purpose and audience:** [brief statement]
+**Overall assessment:** [one or two sentences]
+
+### Findings
+
+| Location | Exact text | Category | Severity | Finding and evidence | Recommended fix |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+### Recurring patterns
+- [pattern, count or scope, and consequence]
+
+### Top priorities
+1. [highest-impact change]
+2. [next change]
+3. [next change]
+
+### Ambiguities, verification, or high-stakes review needs
+- [unresolved rule, claim, source question, or owner-review requirement]
+
+### Cold-read check
+- [whole-document issue confirmed or cleared on the separate cold-read pass]
+```

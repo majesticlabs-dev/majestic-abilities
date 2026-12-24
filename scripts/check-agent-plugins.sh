@@ -382,8 +382,8 @@ for plugin_dir in plugin_dirs:
                 fail(f"cannot resolve symlink {path}: {error}")
 
 standalone_count = len(plugin_skill_files) - len(plugin_cookbook_files)
-if standalone_count != 105:
-    fail(f"expected 105 standalone plugin skills, found {standalone_count}")
+if standalone_count != 97:
+    fail(f"expected 97 standalone plugin skills, found {standalone_count}")
 if len(plugin_cookbook_files) != 7:
     fail(f"expected 7 plugin-hosted cookbooks, found {len(plugin_cookbook_files)}")
 for obsolete_directory in (root / "cookbooks", root / "skills"):

@@ -1,15 +1,11 @@
 {
   "name": "majestic-writing",
   "displayName": "Majestic Writing",
-  "version": "5.1.1",
-  "description": "Draft, revise, and audit prose and technical documentation: voice capture, brand voice, copy editing, direct response, and Minto structure.",
+  "version": "6.0.0",
+  "description": "Write and revise prose: voice design and capture, editing and review, headlines, and scannable formatting that keeps the wording.",
   "author": {
     "name": "Majestic Labs"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": [
-    "writing",
-    "editing",
-    "copy"
-  ]
+  "keywords": ["writing", "editing", "voice"]
 }
