@@ -48,7 +48,7 @@
       "name": "majestic-devops",
       "source": "./plugins/devops",
       "description": "Provision and operate infrastructure: OpenTofu, Ansible, cloud-init, Kamal deploys, secrets, and infrastructure review.",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "devops",
       "keywords": [
         "devops",
@@ -132,7 +132,7 @@
       "name": "majestic-rails",
       "source": "./plugins/rails",
       "description": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "rails",
       "keywords": [
         "rails",

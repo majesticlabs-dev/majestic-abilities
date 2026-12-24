@@ -17,7 +17,7 @@ image: myapp
 
 servers:
   web:
-    - 203.0.113.10
+    - <SERVER_IP>
 
 proxy:
   ssl: true
@@ -44,10 +44,10 @@ image: myapp
 
 servers:
   web:
-    - 203.0.113.10
+    - <SERVER_IP>
   job:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     cmd: bin/jobs start
 
 proxy:
@@ -75,27 +75,14 @@ env:
 
 ### With Local Registry
 
-Eliminates Docker Hub dependency, rate limits, and external costs:
+Avoids a Docker Hub account, rate limits and external costs. Requires Kamal 2.8 or later:
 
 ```yaml
 registry:
   server: localhost:5555
-  username: ignored
-  password:
-    - KAMAL_REGISTRY_PASSWORD
 ```
 
-Deploy the registry as an accessory:
-
-```yaml
-accessories:
-  registry:
-    image: registry:2
-    host: 203.0.113.10
-    port: "5555:5000"
-    volumes:
-      - registry_data:/var/lib/registry
-```
+When the server is `localhost:<port>`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed. The servers' SSH configuration must have `AllowTcpForwarding` set to `yes` or `remote`.
 
 ### With Accessories
 
@@ -103,8 +90,11 @@ accessories:
 accessories:
   db:
     image: postgres:16
-    host: 203.0.113.10
-    port: 5432
+    host: <SERVER_IP>
+    # Optional: for access from this server or an SSH tunnel only.
+    # The app connects to myapp-db:5432 over the kamal network.
+    # If the app runs on another server, use this server's private IP instead.
+    port: "127.0.0.1:5432:5432"
     env:
       clear:
         POSTGRES_DB: myapp_production
@@ -117,12 +107,19 @@ accessories:
 
   redis:
     image: redis:7-alpine
-    host: 203.0.113.10
-    port: 6379
+    host: <SERVER_IP>
+    # Optional: for access from this server or an SSH tunnel only.
+    # The app connects to myapp-redis:6379 over the kamal network.
+    # If the app runs on another server, use this server's private IP instead.
+    port: "127.0.0.1:6379:6379"
     directories:
       - data:/data
     cmd: redis-server --appendonly yes
 ```
+
+Always name a bind address. A bare `port: 5432` is published on every interface and bypasses UFW, and current Kamal rejects it.
+
+`kamal deploy` does not update running accessories. After changing an accessory's port, image, volumes, files, env or options, run `kamal accessory reboot NAME`. This restarts it, so expect a short outage. Until then, a port that was public stays public.
 
 ### Docker Volumes for Persistence
 
@@ -132,14 +129,14 @@ For SQLite + ActiveStorage apps, mount a named volume:
 servers:
   web:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     volumes:
       - myapp_storage:/rails/storage
     labels:
       docker-volume-backup.stop-during-backup: "true"
   job:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     cmd: bin/jobs start
     volumes:
       - myapp_storage:/rails/storage

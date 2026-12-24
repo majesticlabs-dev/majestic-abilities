@@ -81,31 +81,30 @@ Organize mount point by service and backup type:
 # config/deploy.yml
 accessories:
   litestream:
-    image: litestream/litestream:0.3
-    host: 203.0.113.10
+    image: litestream/litestream:0.5
+    host: <SERVER_IP>
     cmd: replicate
     volumes:
       - /mnt/storage_box/backups/sqlite3/myapp:/backup
-      - myapp_storage:/rails/storage:ro
+      - myapp_storage:/rails/storage
     files:
       - config/litestream.yml:/etc/litestream.yml
-    env:
-      secret:
-        - LITESTREAM_ACCESS_KEY_ID
-        - LITESTREAM_SECRET_ACCESS_KEY
 ```
 
 Litestream config uses local path replica instead of S3:
 
 ```yaml
 # config/litestream.yml (local replica variant)
+snapshot:
+  interval: 24h
+  retention: 720h   # 30 days; the default is 24h
+
 dbs:
   - path: /rails/storage/production.sqlite3
-    replicas:
-      - type: file
-        path: /backup/production
-        retention: 720h
-        sync-interval: 5s
+    replica:
+      type: file
+      path: /backup/production
+      sync-interval: 5s
 ```
 
 ### docker-volume-backup to Storage Box
@@ -115,7 +114,7 @@ dbs:
 accessories:
   backup:
     image: offen/docker-volume-backup:v2
-    host: 203.0.113.10
+    host: <SERVER_IP>
     volumes:
       - myapp_storage:/backup/myapp_storage:ro
       - /mnt/storage_box/backups/volumes/myapp:/archive
