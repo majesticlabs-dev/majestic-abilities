@@ -9,10 +9,6 @@
   },
   "plugins": [
     {
-      "name": "majestic-cloudflare",
-      "source": "./plugins/cloudflare"
-    },
-    {
       "name": "majestic-core",
       "source": "./plugins/core"
     },
