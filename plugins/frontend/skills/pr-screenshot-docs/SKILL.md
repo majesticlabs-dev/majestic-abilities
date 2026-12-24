@@ -45,7 +45,7 @@ Use screenshots for static changes. Use video when timing, animation, drag behav
 
 ### 3. Store Media Safely
 
-Do not commit review media. On GitHub, attach media with GitHub CLI 2.99 or later and push access. Reference the local files in the body file; `gh` rewrites each path to the uploaded URL:
+Do not commit review media. On GitHub.com or GHE.com, attach media with GitHub CLI 2.99 or later and push access; GitHub Enterprise Server is not supported. Reference the local files in the body file; `gh` rewrites each path to the uploaded URL:
 
 ```sh
 gh pr edit 123 --body-file body.md --attach before.png --attach after.png
@@ -53,7 +53,7 @@ gh pr edit 123 --body-file body.md --attach before.png --attach after.png
 
 Paths in the body file are relative to its directory. An attached file the body does not reference is appended to the end. For a video player, put `![](demo.mp4)` alone in its paragraph. If `gh pr edit --help` has no `--attach`, ask the user to update `gh`. Elsewhere, use the repository's established attachment flow.
 
-When editing an existing body, start from its current text, preserve unrelated `user-attachments` embeds, and replace only evidence the change made stale. If some uploads fail, `gh` still saves the rest and exits non-zero, so re-read the saved body.
+When editing an existing body, start from its current text, preserve unrelated `user-attachments` embeds, and replace only evidence the change made stale. `gh` stops at the first failed upload and exits non-zero. If earlier files uploaded, it saves the body with only those rewritten, so re-read it.
 
 Before uploading, confirm that media contains no credentials, personal data, private customer content, internal URLs, browser extensions, or unrelated applications. Use stable seeded data when possible.
 

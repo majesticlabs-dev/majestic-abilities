@@ -1,6 +1,6 @@
 # Visual Critique
 
-Use this review after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
+Use this review to verify a rendered UI change, or after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
 
 ## Evidence
 

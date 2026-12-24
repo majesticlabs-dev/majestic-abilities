@@ -57,7 +57,7 @@ Anthropic also honors a general no-AI-training preference signal (since 2026-10-
 
 This template allows search and user-fetch agents without opting into training crawlers.
 
-A named group replaces the `User-agent: *` group for those bots. Copy every `Disallow` from the `*` group (admin, account, internal paths) into each group below before deploying.
+A named group replaces the `User-agent: *` group for those bots. Copy every `Disallow` from the `*` group (admin, account, internal paths) into each group below before deploying. Do not add these groups to a site whose `*` group has `Disallow: /`, such as staging: `Allow: /` wins over an equally long `Disallow: /`. `robots.txt` does not protect private paths, and user-fetch agents may ignore it; use authentication.
 
 ```text
 User-agent: OAI-SearchBot

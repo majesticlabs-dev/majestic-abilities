@@ -110,7 +110,7 @@ Do not expose a table or directory while it is only partially replaced.
 An incremental model needs more than `is_incremental()`:
 
 - reliable source change signal
-- explicit `unique_key`
+- explicit `unique_key` when rows are updated or deduplicated; append-only and partition-replacement strategies may not need one
 - adapter-supported strategy
 - deterministic update precedence
 - overlap for late changes where needed

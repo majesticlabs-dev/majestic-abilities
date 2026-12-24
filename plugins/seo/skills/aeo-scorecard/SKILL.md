@@ -75,6 +75,7 @@ Calculate each measure from its own eligible denominator:
 - **Access rate:** verified fetches for the scoped URLs / relevant verified requests, if that denominator is meaningful
 - **Referral rate:** measurable AI referrals / sessions in the declared analytics scope
 - **Survey discovery rate:** respondents selecting an AI discovery option / valid survey responses
+- **Google AI feature visibility:** impressions, clicks, and CTR as reported by Search Console; do not add them to other measures
 
 Report numerator, denominator, date range, query/prompt scope, and coding rule. A failed, blocked, malformed, or partial sample is `failed` or `partial`, not zero. Keep it in a coverage field and explain whether it is excluded from the eligible denominator.
 
@@ -86,7 +87,7 @@ Use current provider documentation before changing robots policies or interpreti
 - [OpenAI bots](https://developers.openai.com/api/docs/bots)
 - [Search Console Generative AI performance report](https://support.google.com/webmasters/answer/16984139)
 
-`Google-Extended` is a robots control token. It has no separate HTTP user-agent. It governs Google's training and grounding uses and does not control Google Search inclusion or ranking. Do not tell users to find `Google-Extended` in GA4.
+`Google-Extended` is a robots control token. It has no separate HTTP user-agent. It governs Google's training and non-Search grounding uses and does not control Google Search inclusion or ranking. Do not tell users to find `Google-Extended` in GA4.
 
 Before interpreting Google AI data, record the property's Search generative AI control (Search Console > Settings > Search generative AI). Excluded sites get no AI Overview or AI Mode impressions ([help](https://support.google.com/webmasters/answer/16908024)).
 
@@ -101,6 +102,7 @@ For OpenAI, keep roles distinct: `OAI-SearchBot` supports search, `GPTBot` conce
 **Baseline:** [date, method, and site-specific baseline]
 **Target:** [owner-approved target and review date]
 **Coverage:** [completed / failed / partial / blocked samples]
+**Search generative AI control:** [Search Console setting and date checked, or unavailable]
 
 | Evidence class | Numerator | Eligible denominator | Rate or count | Source and limitation |
 |---|---:|---:|---:|---|
@@ -110,6 +112,7 @@ For OpenAI, keep roles distinct: `OAI-SearchBot` supports search, `GPTBot` conce
 | Verified access | [n] | [n] | [count/rate] | server/CDN logs |
 | Click referrals | [n] | [n] | [rate/count] | analytics |
 | Survey discovery | [n] | [n] | [rate] | valid survey responses |
+| Google AI feature visibility | [clicks] | [impressions] | [CTR] | Search Console Generative AI report |
 
 ### Prompt and sample notes
 [Platform/model, prompt IDs, locale, search mode, replicates, failures, coding changes]

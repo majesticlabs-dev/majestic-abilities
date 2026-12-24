@@ -104,7 +104,7 @@ Compare the revised preferred option with credible alternatives using the origin
 
 ## Premortem Mode
 
-Use this mode when the plan is chosen and specific enough to name its owner, intended outcome, and time horizon. Run these steps in place of the Workflow above and the Output template below.
+Use this mode when the plan is chosen and specific enough to name its owner, affected people, intended outcome, and time horizon. Run these steps in place of the Inputs and Workflow above and the Output template and Quality Gate below. Save the report to a file only when the user asks.
 
 1. Fix the frame: `It is [time horizon] from now. [Plan] failed.`
 2. Write each failure as a mechanism and a consequence, independently, before combining them. Reject entries such as `poor execution`.
