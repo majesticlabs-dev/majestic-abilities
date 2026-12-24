@@ -81,12 +81,12 @@ Organize mount point by service and backup type:
 # config/deploy.yml
 accessories:
   litestream:
-    image: litestream/litestream:0.3
+    image: litestream/litestream:0.5.21
     host: 203.0.113.10
     cmd: replicate
     volumes:
       - /mnt/storage_box/backups/sqlite3/myapp:/backup
-      - myapp_storage:/rails/storage:ro
+      - myapp_storage:/rails/storage
     files:
       - config/litestream.yml:/etc/litestream.yml
     env:
@@ -99,13 +99,16 @@ Litestream config uses local path replica instead of S3:
 
 ```yaml
 # config/litestream.yml (local replica variant)
+snapshot:
+  interval: 24h
+  retention: 720h   # 30 days; the default is 24h
+
 dbs:
   - path: /rails/storage/production.sqlite3
-    replicas:
-      - type: file
-        path: /backup/production
-        retention: 720h
-        sync-interval: 5s
+    replica:
+      type: file
+      path: /backup/production
+      sync-interval: 5s
 ```
 
 ### docker-volume-backup to Storage Box

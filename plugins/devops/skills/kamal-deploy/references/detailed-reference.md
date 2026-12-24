@@ -30,7 +30,7 @@ service: myapp
 service: myapp-staging
 servers:
   web:
-    - 203.0.113.20
+    - <STAGING_SERVER_IP>
 proxy:
   host: staging.myapp.com
 ```
@@ -168,16 +168,16 @@ Based on [kamal-ansible-manager](https://github.com/guillaumebriday/kamal-ansibl
 
 ## Litestream Backup Accessory
 
-For SQLite apps, add Litestream as an accessory (see `litestream-coder` for full config):
+For SQLite apps, add Litestream as an accessory:
 
 ```yaml
 accessories:
   litestream:
-    image: litestream/litestream:0.3
-    host: 203.0.113.10
+    image: litestream/litestream:0.5.21
+    host: <SERVER_IP>
     cmd: replicate
     volumes:
-      - myapp_storage:/rails/storage:ro
+      - myapp_storage:/rails/storage
     files:
       - config/litestream.yml:/etc/litestream.yml
     env:
@@ -186,7 +186,26 @@ accessories:
         - LITESTREAM_SECRET_ACCESS_KEY
 ```
 
-Mount storage as read-only (`:ro`): Litestream only reads WAL files.
+```yaml
+# config/litestream.yml
+snapshot:
+  interval: 24h
+  retention: 720h   # 30 days; the default is 24h
+
+dbs:
+  - path: /rails/storage/production.sqlite3
+    replica:
+      type: s3
+      bucket: myapp-backups
+      path: sqlite/production
+      endpoint: https://fsn1.your-objectstorage.com   # omit for AWS S3
+      region: fsn1
+      access-key-id: ${LITESTREAM_ACCESS_KEY_ID}
+      secret-access-key: ${LITESTREAM_SECRET_ACCESS_KEY}
+      sync-interval: 5s
+```
+
+This is the Litestream 0.5 format; 0.3 used a `replicas:` list. Mount storage read-write, because Litestream keeps its state beside the database.
 
 ## Directory Structure
 

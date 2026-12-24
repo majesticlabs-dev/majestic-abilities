@@ -104,12 +104,12 @@ Make executable: `chmod +x docker-entrypoint.sh`
 servers:
   web:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     volumes:
       - myapp_storage:/rails/storage
   job:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     cmd: bin/jobs start
     volumes:
       - myapp_storage:/rails/storage
@@ -125,7 +125,7 @@ Add labels for docker-volume-backup integration:
 servers:
   web:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     volumes:
       - myapp_storage:/rails/storage
     labels:

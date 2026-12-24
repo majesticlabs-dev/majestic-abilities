@@ -17,7 +17,7 @@ image: myapp
 
 servers:
   web:
-    - 203.0.113.10
+    - <SERVER_IP>
 
 proxy:
   ssl: true
@@ -44,10 +44,10 @@ image: myapp
 
 servers:
   web:
-    - 203.0.113.10
+    - <SERVER_IP>
   job:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     cmd: bin/jobs start
 
 proxy:
@@ -75,27 +75,14 @@ env:
 
 ### With Local Registry
 
-Eliminates Docker Hub dependency, rate limits, and external costs:
+Avoids a Docker Hub account, rate limits and external costs. Requires Kamal 2.8 or later:
 
 ```yaml
 registry:
   server: localhost:5555
-  username: ignored
-  password:
-    - KAMAL_REGISTRY_PASSWORD
 ```
 
-Deploy the registry as an accessory:
-
-```yaml
-accessories:
-  registry:
-    image: registry:2
-    host: 203.0.113.10
-    port: "127.0.0.1:5555:5000"
-    volumes:
-      - registry_data:/var/lib/registry
-```
+When the server starts with `localhost`, Kamal starts the registry on the machine running Kamal and servers pull from it over an SSH port forward. No credentials or registry accessory are needed.
 
 ### With Accessories
 
@@ -103,7 +90,9 @@ accessories:
 accessories:
   db:
     image: postgres:16
-    host: 203.0.113.10
+    host: <SERVER_IP>
+    # Private to this server. The app connects to myapp-db:5432.
+    # If the app runs on another server, use this server's private IP instead.
     port: "127.0.0.1:5432:5432"
     env:
       clear:
@@ -117,14 +106,16 @@ accessories:
 
   redis:
     image: redis:7-alpine
-    host: 203.0.113.10
+    host: <SERVER_IP>
+    # Private to this server. The app connects to myapp-redis:6379.
+    # If the app runs on another server, use this server's private IP instead.
     port: "127.0.0.1:6379:6379"
     directories:
       - data:/data
     cmd: redis-server --appendonly yes
 ```
 
-Without a bind address, Docker publishes an accessory port on every interface and bypasses UFW. The app reaches accessories by container name on the `kamal` network, such as `myapp-db:5432`, and does not need a published port.
+Always name a bind address. A bare `port: 5432` is published on every interface and bypasses UFW, and current Kamal rejects it.
 
 ### Docker Volumes for Persistence
 
@@ -134,14 +125,14 @@ For SQLite + ActiveStorage apps, mount a named volume:
 servers:
   web:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     volumes:
       - myapp_storage:/rails/storage
     labels:
       docker-volume-backup.stop-during-backup: "true"
   job:
     hosts:
-      - 203.0.113.10
+      - <SERVER_IP>
     cmd: bin/jobs start
     volumes:
       - myapp_storage:/rails/storage
