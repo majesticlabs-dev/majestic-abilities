@@ -154,8 +154,8 @@ Forms must submit when user presses Enter in a text field:
 ```jsx
 import { List } from 'react-window';
 
-function Row({ index, style, items }) {
-  return <div style={style}>{items[index].name}</div>;
+function Row({ index, style, ariaAttributes, items }) {
+  return <div style={style} {...ariaAttributes}>{items[index].name}</div>;
 }
 
 <List rowComponent={Row} rowCount={items.length} rowHeight={50} rowProps={{ items }} style={{ height: 400 }} />

@@ -57,10 +57,12 @@ function StaggeredList({ items }) {
 ```jsx
 import { AnimatePresence, motion } from "motion/react";
 
-function PageWrapper({ children }) {
+// pageKey must change with the page, for example the route path.
+function PageWrapper({ pageKey, children }) {
   return (
     <AnimatePresence mode="wait">
       <motion.div
+        key={pageKey}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}

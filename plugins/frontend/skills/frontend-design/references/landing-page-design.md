@@ -286,7 +286,7 @@ Alternative: Split layout
 | **Brutalist** | JetBrains Mono, IBM Plex Mono | IBM Plex Mono |
 | **Playful** | Fredoka, Quicksand | DM Sans |
 
-Check that the chosen host serves each family. Google Fonts does not serve Clash Display or Satoshi, and a combined request can succeed while omitting the missing family.
+Check that the chosen host serves each family. Google Fonts does not serve Clash Display, Satoshi, or General Sans, and a combined request can succeed while omitting the missing family.
 
 ---
 
