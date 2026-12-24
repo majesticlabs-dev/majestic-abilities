@@ -171,6 +171,11 @@ resource "hcloud_load_balancer_service" "http" {
     interval = 10
     timeout  = 5
     retries  = 3
+
+    http {
+      path         = "/up"
+      status_codes = ["200"]
+    }
   }
 }
 

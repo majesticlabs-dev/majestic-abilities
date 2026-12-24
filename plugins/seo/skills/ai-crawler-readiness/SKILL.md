@@ -133,7 +133,7 @@ Dashboard minimums:
 1. Declare scope: local-code audit or live-site audit.
 2. Refresh the bot taxonomy from operator docs when live accuracy matters.
 3. Audit `robots.txt` against the intended search, user-fetch, and training decisions.
-4. For Google, check Search Console > Settings > Search generative AI. An excluded property cannot appear in AI Overviews or AI Mode; `Google-Extended` controls training and grounding, not this inclusion.
+4. For Google, check Search Console > Settings > Search generative AI. An excluded property cannot appear in AI Overviews or AI Mode; `Google-Extended` controls training and non-Search grounding, not this inclusion.
 5. Inventory content URLs that should have Markdown twins.
 6. Choose the generation strategy for the site's stack.
 7. Add the HTML alternate link.

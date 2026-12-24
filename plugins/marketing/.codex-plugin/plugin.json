@@ -20,7 +20,7 @@
     "category": "Marketing",
     "capabilities": ["Skills"],
     "defaultPrompt": [
-      "Plan organic marketing for this launch.",
+      "Draft LinkedIn posts from this launch article.",
       "Review this positioning against the audience."
     ]
   }

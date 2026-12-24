@@ -180,7 +180,7 @@ services:
     command: bin/jobs
 ```
 
-For a single server, add `plugin :solid_queue` to `config/puma.rb` instead of running a separate worker.
+For a single server, add `plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]` to `config/puma.rb` and set `SOLID_QUEUE_IN_PUMA` in production instead of running a separate worker.
 
 ## Error Handling
 

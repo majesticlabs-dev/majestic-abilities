@@ -77,13 +77,13 @@ Mark unsupported dimensions `Unknown` rather than failing them automatically.
 
 Describe what happened, then separate:
 
-- effects plausibly caused by the decision
-- execution quality after the decision
+- effects plausibly caused by the decision or actions
+- execution quality
 - external changes
 - randomness or favorable timing
 - indicators that were missing or misread
 
-Do not claim causation merely because the outcome followed the decision.
+Do not claim causation merely because the outcome followed the decision or action.
 
 ### 5. Compare expectation with reality
 
@@ -107,7 +107,7 @@ Name where the new rule should apply and where it should not.
 
 ## Completed Work Mode
 
-Skip steps 1 to 3 and the verdict. State `intended outcome -> actions and conditions -> observed outcome`, then step 4. For each lesson give the evidence, the mechanism, where it applies, and one class: repeat, change, stop, add evidence, or no change. Reject lessons such as `communicate better` or `test more` unless the evidence supports a specific practice and trigger. If nothing reusable is supported, say so. Report these in place of the Output below.
+Use this section and step 4 in place of Required Inputs, the other workflow steps, the Verdict, and the Output. Collect the scope, intended and actual outcome, key actions and changes, and verification evidence. State `intended outcome -> actions and conditions -> observed outcome`, then step 4. For each lesson give the evidence, the mechanism, where it applies and where it does not, and one class: repeat, change, stop, add evidence, or no change. Reject lessons such as `communicate better` or `test more` unless the evidence supports a specific practice and trigger. List remaining unknowns. If nothing reusable is supported, say so.
 
 ## Verdict
 
@@ -127,5 +127,7 @@ Use one:
 5. **Expectation versus reality**
 6. **Updated decision rules and review triggers**
 7. **Verdict and remaining unknowns**
+
+Return the retrospective in the conversation. Write a file or edit repository instructions only when the user asks.
 
 Return up to five material findings and up to three changed decision rules. Zero findings or rule changes is valid when the evidence supports no change. Do not reproduce the full chronology unless it is needed to establish causation or the user requests it.

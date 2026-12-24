@@ -177,10 +177,6 @@ Re-render the form with `422` status to keep modal open:
 render :new, status: :unprocessable_entity
 ```
 
-### Turbo Stream Response (Stay in Modal)
-
-Use `turbo_stream.update("modal", "")` to clear modal without full redirect. See [references/dialog-examples.md](references/dialog-examples.md) for full example.
-
 ## Confirmation Dialog Pattern
 
 For destructive actions: add a `confirm_delete` member route, render a dialog in a turbo frame, trigger via `link_to` with `data: { turbo_frame: :modal }`.
