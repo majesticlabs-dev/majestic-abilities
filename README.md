@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 81 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 78 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 81 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 90 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 78 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 87 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -197,7 +197,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [DevOps](plugins/devops/skills/) | `majestic-devops` | 8 | OpenTofu (including Cloudflare resources), Ansible, cloud-init, Hetzner, Kamal, secrets, storage, and infrastructure review |
 | [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 9 | Verification skill creation and updates, checked statecharts, plan writing and review, test review, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), scope control, PR descriptions, and code simplification |
 | [Founder](plugins/founder/skills/) | `majestic-founder` | 7 | Company values, manual service pilots, plan review, founder fit, finance, technology impact, and launch readiness |
-| [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
+| [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 2 | Visual direction, accessibility, visual verification, and pull request screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 8 | Positioning, case studies, social content, paid search, YouTube, and standard procedures for calendars, newsletters, and experiments |
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 2 | Skill grading and skill structure |
 | [Product](plugins/product/skills/) | `majestic-product` | 7 | Discovery, idea vetting, workflow mapping, requirements, user stories, and a standard procedure for roadmaps |

@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "Design or restyle frontend interfaces, including visual direction, interaction states, and accessibility."
+description: "Design, restyle, or visually verify frontend interfaces, including visual direction, interaction states, and accessibility."
 ---
 
 # Frontend Design
@@ -24,15 +24,17 @@ An interface is correct when all of these hold:
 | Selecting an external resource | [references/design-resources.md](references/design-resources.md) | Components, fonts, color, illustration, effects, and scroll verification |
 | Token system | [references/design-tokens.md](references/design-tokens.md) | Token contract, role notes, extension rules |
 | CSS implementation | [references/css-patterns.md](references/css-patterns.md) | Typography, color, motion, spatial composition |
-| Measurable UI constraints | [references/ui-implementation-guide.md](references/ui-implementation-guide.md) | Type scale, forms, buttons, tables, dark mode |
-| Motion | [references/motion-patterns.md](references/motion-patterns.md) | Page load, scroll triggers, hover, performance, repeatable frame checks |
+| Measurable UI constraints | [references/ui-implementation-guide.md](references/ui-implementation-guide.md) | Typography spacing, forms, buttons, tables, dark mode |
+| Motion | [references/motion-patterns.md](references/motion-patterns.md) | Timing, scroll triggers, hover, performance, repeatable frame checks |
 | States, a11y, failure paths | [references/web-interface-standards.md](references/web-interface-standards.md) | Keyboard, touch targets, failure states, budgets |
 | Polish | [references/css-polish-tips.md](references/css-polish-tips.md) | Accessibility debugging, focus, defensive CSS |
-| React/Vue | [references/react-vue.md](references/react-vue.md) | Framer Motion, Vue Transitions, token-driven components |
-| Landing pages | [references/landing-page-design.md](references/landing-page-design.md) | Section design, palettes, typography pairings |
+| React/Vue | [references/react-vue.md](references/react-vue.md) | Motion for React, Vue Transitions, token-driven components |
+| Landing pages | [references/landing-page-design.md](references/landing-page-design.md) | Section design, typography pairings |
 | Rendered critique | [references/visual-critique.md](references/visual-critique.md) | Screenshot review, approved mockup comparison, and bounded correction loop |
 
 ## Workflow
+
+When the user only wants a rendered change verified, go straight to [visual-critique.md](references/visual-critique.md) and return its verdict. The steps, output shape, and quality gate below are for building or restyling.
 
 ### 1. Establish context
 

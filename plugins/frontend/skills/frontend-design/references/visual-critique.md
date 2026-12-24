@@ -1,12 +1,14 @@
 # Visual Critique
 
-Use this review after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
+Use this review to verify a rendered UI change, or after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
 
 ## Evidence
 
 Review representative desktop and mobile screenshots. Include important interaction states when they affect the design. For refinement work, keep comparable baseline screenshots when practical.
 
 Record the product goal, audience, intended tone, and the role of each supplied reference. Use inspiration to judge quality and direction. Use an approved implementation mockup to check the views and states it specifies.
+
+Start from the assumption that the requested change is not achieved, and look for evidence that it failed. A visible difference is not proof of the intended one. Take sizes, colors, and contrast ratios from computed styles or a measuring tool, never by eye; mark a value unmeasured when no tool is available. Keep data, theme, viewport, and interaction state the same between comparisons.
 
 When an independent reviewer is available, provide only the screenshots and review context. Withhold code, implementation history, prior feedback, and target scores so those details do not bias the review.
 
@@ -39,6 +41,7 @@ Return:
 - no more than five gaps, ordered by user impact
 - one concrete correction for each gap
 - any critical functional, responsive, or accessibility problem
+- when a specific change was requested: `ACHIEVED`, `PARTIALLY ACHIEVED`, or `NOT ACHIEVED`, with the evidence for each goal
 
 ## Correction Loop
 

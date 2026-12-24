@@ -4,17 +4,6 @@ Specific, measurable rules for professional-grade interface implementation.
 
 ## Typography System
 
-### The Rule of Four
-
-Limit designs to **4 font sizes** maximum:
-
-| Level | iOS Standard | Usage |
-|-------|--------------|-------|
-| Titles/Actions | 17px | Primary headings, CTAs |
-| Subtitles/Body | 15px | Body text, subtitles |
-| Secondary Actions | 13px | Secondary buttons, links |
-| Metadata | 11px | Timestamps, captions |
-
 ### Vertical Rhythm
 
 - **Small headlines**: 8-12px gap to related text (tight connection)
@@ -61,7 +50,7 @@ RIGHT: Increase saturation + decrease brightness
 
 ### WCAG Accessibility
 
-**Minimum contrast ratio: 4.5:1** (AA Rating) for all essential UI elements.
+**Minimum contrast (AA):** 4.5:1 for normal text, 3:1 for large text, and 3:1 for UI components, states, and focus indicators.
 
 **When white text fails contrast:**
 - Flip it: Use darker text on lighter background version of that color

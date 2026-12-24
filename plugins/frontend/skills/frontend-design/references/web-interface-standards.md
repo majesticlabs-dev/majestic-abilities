@@ -53,9 +53,7 @@ document.querySelector('main').focus();
 | Mobile | 44×44px | Finger tap area requires larger targets |
 | Spacing | 8px between | Prevent accidental adjacent taps |
 
-**Visual bounds = interactive bounds:**
-- Don't make hit area larger than visual element
-- Users expect clicks outside visual bounds to do nothing
+**Small visuals still need full targets:** when an icon is smaller than the minimum, extend its hit area with padding or a pseudo-element, without overlapping neighbours.
 
 **Tailwind enforcement:**
 ```html
@@ -147,26 +145,20 @@ Forms must submit when user presses Enter in a text field:
 |-----------|--------|-------------|
 | POST/PATCH/DELETE | < 500ms perceived | Time to success feedback |
 | Page navigation | < 1s perceived | Largest Contentful Paint |
-| Time to Interactive | < 3.8s | Mobile 4G baseline |
-| First Input Delay | < 100ms | User can interact |
+| Interaction to Next Paint | <= 200ms | 75th percentile of real-user data |
 
 ### List Virtualization
 
 **Required when:** List > 100 items OR item render > 10ms
 
 ```jsx
-// React with react-window
-import { FixedSizeList } from 'react-window';
+import { List } from 'react-window';
 
-<FixedSizeList
-  height={400}
-  itemCount={items.length}
-  itemSize={50}
->
-  {({ index, style }) => (
-    <div style={style}>{items[index].name}</div>
-  )}
-</FixedSizeList>
+function Row({ index, style, ariaAttributes, items }) {
+  return <div style={style} {...ariaAttributes}>{items[index].name}</div>;
+}
+
+<List rowComponent={Row} rowCount={items.length} rowHeight={50} rowProps={{ items }} style={{ height: 400 }} />
 ```
 
 ### Heavy Visual Effects

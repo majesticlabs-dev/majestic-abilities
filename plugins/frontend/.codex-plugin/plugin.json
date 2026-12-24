@@ -1,27 +1,23 @@
 {
   "name": "majestic-frontend",
-  "version": "5.0.3",
-  "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
+  "version": "6.0.0",
+  "description": "Design and visually verify user interfaces, and document UI changes with before-and-after screenshots or video.",
   "author": {
     "name": "Majestic Labs"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": [
-    "frontend",
-    "ui",
-    "performance"
-  ],
+  "keywords": ["frontend", "ui", "design"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Frontend",
-    "shortDescription": "Interface design, accessibility, performance, and validation skills.",
-    "longDescription": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
+    "shortDescription": "Interface design, visual verification, and PR screenshots.",
+    "longDescription": "Design and visually verify user interfaces, and document UI changes with before-and-after screenshots or video.",
     "developerName": "Majestic Labs",
     "category": "Developer Tools",
     "capabilities": ["Skills"],
     "defaultPrompt": [
       "Design this interface with clear states.",
-      "Audit this UI for accessibility and performance."
+      "Attach before-and-after screenshots to this pull request."
     ]
   }
 }
