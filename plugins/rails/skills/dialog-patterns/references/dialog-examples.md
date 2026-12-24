@@ -144,24 +144,3 @@ close() {
   this.previouslyFocused?.focus()
 }
 ```
-
-## Turbo Stream Response (Stay in Modal)
-
-```ruby
-def create
-  @post = Post.new(post_params)
-  if @post.save
-    respond_to do |format|
-      format.turbo_stream {
-        render turbo_stream: [
-          turbo_stream.append("posts", partial: "posts/post", locals: { post: @post }),
-          turbo_stream.update("modal", "")
-        ]
-      }
-      format.html { redirect_to posts_path }
-    end
-  else
-    render :new, status: :unprocessable_entity
-  end
-end
-```
