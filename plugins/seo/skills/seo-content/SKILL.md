@@ -9,7 +9,7 @@ Create **one** publishable SEO/AEO content asset that answers real search intent
 
 Use this when the user asks to write SEO content, choose the next search-led article, turn keyword research into a finished asset, or create a guide, how-to, listicle, or comparison around explicit search intent.
 
-Do not use this for a general article without a keyword, search opportunity, or SEO/AEO workflow. Use `content-writer` instead. Use `keyword-research` when the user only wants a keyword set or opportunity analysis.
+Do not use this for a general article without a keyword, search opportunity, or SEO/AEO workflow, or when the user only wants a keyword set or opportunity analysis.
 
 ---
 
@@ -156,9 +156,8 @@ Recommended checks:
 Resolve the skill directory from this `SKILL.md`. From that directory, run:
 
 ```bash
-python3 scripts/word_count.py <draft.md> --type guide
 python3 scripts/link_audit.py <draft.md>
-python3 scripts/tech_audit.py <draft.md> --keyword "primary keyword"
+python3 scripts/tech_audit.py <draft.md>
 ```
 
 References:

@@ -14,6 +14,8 @@ LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
 def classify(url: str) -> str:
+    if url.startswith("#"):
+        return "other"
     parsed = urlparse(url)
     if parsed.scheme in {"http", "https"}:
         return "external"

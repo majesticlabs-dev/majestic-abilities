@@ -1,17 +1,12 @@
 ---
 name: ai-crawler-readiness
-description: "Improve a site's AI-crawler access, Markdown delivery, and AI-fetch analytics."
+description: "Set which AI bots can read a site: robots.txt rules for AI search, user fetches, and training crawlers, plus Markdown delivery and AI-fetch analytics. Use when writing or auditing robots.txt for AI crawlers."
 ---
 
 # AI Crawler Readiness
 
 **Audience:** Developers configuring websites for AI visibility.
 **Goal:** Make content discoverable, fetchable, and measurable through standard HTTP signals instead of content tricks.
-
-**Related skills:**
-- `llms-txt-builder` creates the `/llms.txt` navigation file.
-- `geo-content-optimizer` improves citation-friendly content framing.
-- `schema-architect` handles Google rich results and AI Overviews, not direct LLM citation.
 
 ## Scope
 
@@ -125,7 +120,6 @@ Bucket AI referrers by host:
 - Perplexity: `perplexity.ai`
 - Gemini: `gemini.google.com`
 - Copilot: `copilot.microsoft.com`
-- Phind: `phind.com`
 - You.com: `you.com`
 
 Dashboard minimums:
@@ -139,14 +133,15 @@ Dashboard minimums:
 1. Declare scope: local-code audit or live-site audit.
 2. Refresh the bot taxonomy from operator docs when live accuracy matters.
 3. Audit `robots.txt` against the intended search, user-fetch, and training decisions.
-4. Inventory content URLs that should have Markdown twins.
-5. Choose the generation strategy for the site's stack.
-6. Add the HTML alternate link.
-7. Add the HTTP `Link` response header.
-8. Implement `Accept: text/markdown` with `Vary: Accept`.
-9. Add structured logging for Markdown and AI navigation endpoints.
-10. Build a baseline dashboard before claiming citation lift.
-11. Cross-link with `llms-txt-builder`: `/llms.txt` should point to the Markdown URLs.
+4. For Google, check Search Console > Settings > Search generative AI. An excluded property cannot appear in AI Overviews or AI Mode; `Google-Extended` controls training and non-Search grounding, not this inclusion.
+5. Inventory content URLs that should have Markdown twins.
+6. Choose the generation strategy for the site's stack.
+7. Add the HTML alternate link.
+8. Add the HTTP `Link` response header.
+9. Implement `Accept: text/markdown` with `Vary: Accept`.
+10. Add structured logging for Markdown and AI navigation endpoints.
+11. Build a baseline dashboard before claiming citation lift.
+12. If `/llms.txt` exists, point it at the Markdown URLs.
 
 ## Output
 
@@ -168,6 +163,6 @@ Priority Fixes:
 
 ## Caveats
 
-- Major AI providers have not promised to read `/llms.txt`, Markdown alternates, or alternate `Link` headers. Treat them as discoverability hedges.
+- Major AI providers have not promised to read `/llms.txt`, Markdown alternates, or alternate `Link` headers. Treat them as discoverability hedges. Google states that Search, including its AI features, ignores `llms.txt` and special Markdown files.
 - Schema.org JSON-LD helps Google search features, but there is no public evidence that current chat LLMs parse JSON-LD when answering.
 - Meta AI tags, HTML comments, and dedicated "AI info pages" are unproven. Skip them unless there is measurable demand.

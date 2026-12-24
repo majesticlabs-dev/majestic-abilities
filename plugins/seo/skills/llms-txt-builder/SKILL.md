@@ -8,17 +8,19 @@ description: "Create or audit an llms.txt index of authoritative site pages."
 **Audience:** Site owners wanting AI visibility
 **Goal:** Generate llms.txt file for AI system navigation
 
-**Related:** Use `ai-crawler-readiness` for the HTTP-layer setup around this file: robots.txt allowlists, Markdown shadow routes, alternate Link headers, content negotiation, and AI-referrer analytics.
-
 ## What is llms.txt?
 
 A file at `https://yoursite.com/llms.txt` that helps AI systems understand site structure.
+
+Google Search, including AI Overviews and AI Mode, ignores llms.txt. Build it for agents that fetch docs; do not promise search visibility.
 
 ## Format
 
 ```
 # Site Name
 > Brief description of the site and its purpose
+
+Support: support@example.com
 
 ## Main Sections
 
@@ -31,12 +33,9 @@ A file at `https://yoursite.com/llms.txt` that helps AI systems understand site 
 - [Getting Started Guide](URL): Description
 - [API Documentation](URL): Description
 - [Pricing](URL): Description
-
-## Contact
-
-- Email: contact@example.com
-- Support: support@example.com
 ```
+
+Only the H1 is required. Each H2 section is a list of `[name](url): note` links. Link to Markdown versions where they exist. A file may live at a subpath (`/docs/llms.txt`) and covers URLs under it. An optional `Base URL:` line resolves relative links. See https://llmstxt.org/.
 
 ## Best Practices
 
@@ -81,12 +80,11 @@ A file at `https://yoursite.com/llms.txt` that helps AI systems understand site 
 # [Site Name]
 > [One-line site purpose]
 
+Support: support@example.com
+
 ## Main Sections
 [3-5 core sections with links]
 
 ## Key Resources
 [5-10 important pages]
-
-## Contact
-[Support channels]
 ```

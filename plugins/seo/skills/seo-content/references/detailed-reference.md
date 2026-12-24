@@ -28,7 +28,6 @@ Use the focused references instead of treating this file as the whole playbook.
 Resolve the skill directory from its `SKILL.md`. From that directory, run:
 
 ```bash
-python3 scripts/word_count.py <draft.md> --type guide
 python3 scripts/link_audit.py <draft.md>
-python3 scripts/tech_audit.py <draft.md> --keyword "primary keyword"
+python3 scripts/tech_audit.py <draft.md>
 ```

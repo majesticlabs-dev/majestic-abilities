@@ -124,6 +124,24 @@ product:
     - Do not add AggregateRating unless genuine reviews, the reviewed entity, and current policy eligibility are verified.
     - Product and Offer do not guarantee a price result or stars.
 
+software_application:
+  template: |
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "{{application_name}}",
+      "applicationCategory": "{{application_category}}",
+      "operatingSystem": "{{operating_system}}",
+      "offers": {
+        "@type": "Offer",
+        "price": "{{price}}",
+        "priceCurrency": "{{currency}}"
+      }
+    }
+  notes:
+    - Use only current visible name, price, and currency facts.
+    - Google's rich result also requires a genuine aggregateRating or review. Without one, keep the markup but do not expect the rich result.
+
 review:
   template: |
     {
@@ -150,6 +168,7 @@ review:
     - Confirm the review and rating are genuine, visible, directly sourced, and not self-controlled in a prohibited way.
     - Omit rating fields when no approved rating evidence exists.
     - Review markup does not guarantee a review snippet or stars.
+    - Do not mark up fake or undisclosed incentivized reviews, and do not aggregate ratings from other websites.
 
 breadcrumb:
   template: |
