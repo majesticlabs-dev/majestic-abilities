@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sales Proposal"
+  short_description: "Write a proposal after discovery"
+  default_prompt: "Use $sales-proposal to write a proposal from these discovery notes."
+policy:
+  allow_implicit_invocation: false

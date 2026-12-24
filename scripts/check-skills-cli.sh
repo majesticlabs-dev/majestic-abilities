@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 192 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 192 abilities" >&2
+if ! grep -Fq 'Found 191 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 191 abilities" >&2
   exit 1
 fi
 
@@ -157,7 +157,7 @@ done
     --skill rails-feature dhh-rails-style ruby-coder minitest-coder \
       rails-lint rails-code-review test-reviewer implementation-planning \
       company-values manual-service-pilot first-customers marketing-plan \
-      icp-definition go-to-market-motion outbound-prospecting pricing-strategy \
+      icp-definition outbound-prospecting \
       editorial-planning social-content newsletter-editorial growth-experimentation \
     --agent codex \
     --copy \
@@ -177,9 +177,7 @@ for skill in \
   first-customers \
   marketing-plan \
   icp-definition \
-  go-to-market-motion \
   outbound-prospecting \
-  pricing-strategy \
   editorial-planning \
   social-content \
   newsletter-editorial \
@@ -191,4 +189,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 192 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 191 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"

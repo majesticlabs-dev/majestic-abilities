@@ -1,8 +1,8 @@
 {
   "name": "majestic-sales",
   "displayName": "Majestic Sales",
-  "version": "5.0.1",
-  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, enablement, proposals, and account expansion.",
+  "version": "6.0.0",
+  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, first-customer planning, and standard procedures for sales playbooks and proposals.",
   "author": {
     "name": "Majestic Labs"
   },

@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 181 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 180 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 181 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 192 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 180 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 191 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -202,7 +202,7 @@ The catalog contains 181 skills plus nine cookbooks. Two repository-operating sk
 | [Product](plugins/product/skills/) | `majestic-product` | 14 | Discovery, workflow mapping, requirements, planning, pricing, and retention |
 | [Rails](plugins/rails/skills/) | `majestic-rails` | 35 | Rails and Ruby implementation, Hotwire, architecture, testing, and review |
 | [Reasoning](plugins/reasoning/skills/) | `majestic-reasoning` | 4 | Decision retrospectives, challenge, premortems, and reasoning verification |
-| [Sales](plugins/sales/skills/) | `majestic-sales` | 6 | ICP, outbound, pipeline, enablement, proposals, and account expansion |
+| [Sales](plugins/sales/skills/) | `majestic-sales` | 5 | ICP definition, outbound prospecting, pipeline analysis, and standard procedures for sales playbooks and proposals |
 | [SEO](plugins/seo/skills/) | `majestic-seo` | 23 | Technical SEO, [OG images and social link previews](plugins/seo/skills/og-images/), content strategy, schema, AEO, and AI search visibility |
 | [Video](plugins/video/skills/) | `majestic-video` | 1 | [Video production](plugins/video/skills/video-production/), motion review, continuity repairs, seamless loops, and web exports |
 | [Writing](plugins/writing/skills/) | `majestic-writing` | 12 | Technical documentation, voice capture, brand voice, drafting, editing, [scannable formatting that preserves wording](plugins/writing/skills/scannable/), copy, and structure |
@@ -229,7 +229,7 @@ Cookbooks are user-invoked workflows that sequence catalog skills by name. Catal
 | [`launch-decision`](plugins/founder/skills/launch-decision/) | Founder plugin | `majestic-founder`, `majestic-sales` | Assess launch audience, route to market, legal unknowns, and readiness |
 | [`growth-stage-decision`](plugins/founder/skills/growth-stage-decision/) | Founder plugin | `majestic-founder`, `majestic-product` | Decide the next growth stage through an evidence sprint |
 | [`product-engineering-handoff`](plugins/product/skills/product-engineering-handoff/) | Product plugin | `majestic-engineer`, `majestic-product` | Prepare an approved product direction for engineering |
-| [`first-customers`](plugins/sales/skills/first-customers/) | Sales plugin | `majestic-sales`, `majestic-founder`, `majestic-product` | Plan initial customer acquisition, offers, and evidence tracking |
+| [`first-customers`](plugins/sales/skills/first-customers/) | Sales plugin | `majestic-sales` | Plan initial customer acquisition, offers, and evidence tracking |
 | [`marketing-plan`](plugins/marketing/skills/marketing-plan/) | Marketing plugin | `majestic-marketing` | Coordinate content channels, growth experiments, and spending decisions |
 | [`rails-feature`](plugins/rails/skills/rails-feature/) | Rails plugin | `majestic-engineer`, `majestic-rails` | Build and review a Rails feature end to end |
 | [`engineering-workflow`](plugins/engineer/skills/engineering-workflow/) | Engineer plugin | `majestic-engineer`, `majestic-writing` | Coordinate scoped engineering work from investigation through implementation, review, verification, and handoff |
@@ -242,7 +242,7 @@ Use the [engineering workflow guide](docs/engineering-workflow.md) to install th
 
 ## Explicit Invocation
 
-These 12 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex.
+These 14 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
 
 - [actionable-communication](plugins/misc/skills/actionable-communication/SKILL.md)
 - [ai-search-visibility-foundation](plugins/seo/skills/ai-search-visibility-foundation/SKILL.md)
@@ -254,6 +254,8 @@ These 12 skills require explicit invocation. Each sets `disable-model-invocation
 - [plugin-release](.agents/skills/plugin-release/SKILL.md), repository only
 - [product-engineering-handoff](plugins/product/skills/product-engineering-handoff/SKILL.md)
 - [rails-feature](plugins/rails/skills/rails-feature/SKILL.md)
+- [sales-enablement](plugins/sales/skills/sales-enablement/SKILL.md), standard operating procedure
+- [sales-proposal](plugins/sales/skills/sales-proposal/SKILL.md), standard operating procedure
 - [seo-operator](plugins/seo/skills/seo-operator/SKILL.md)
 - [to-tasks](plugins/engineer/skills/to-tasks/SKILL.md)
 

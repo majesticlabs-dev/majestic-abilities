@@ -1,9 +1,12 @@
 ---
 name: sales-proposal
+disable-model-invocation: true
 description: Write an evidence-based sales proposal or commercial response for a qualified deal after discovery.
 ---
 
 # Sales Proposal
+
+Standard operating procedure for a commercial proposal. If the team has its own proposal template, approval limits, or pricing rules, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 

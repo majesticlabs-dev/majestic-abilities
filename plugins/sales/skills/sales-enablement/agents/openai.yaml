@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sales Enablement"
+  short_description: "Build a reusable B2B sales playbook"
+  default_prompt: "Use $sales-enablement to build a sales playbook from our stages, objections, and proof."
+policy:
+  allow_implicit_invocation: false

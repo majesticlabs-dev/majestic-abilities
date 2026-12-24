@@ -1,9 +1,12 @@
 ---
 name: sales-enablement
+disable-model-invocation: true
 description: Build an evidence-backed B2B sales playbook and reusable talk tracks for a team, representative, or deal.
 ---
 
 # Sales Enablement
+
+Standard operating procedure for building a sales playbook. If the team has its own sales stages, qualification method, or playbook format, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 
