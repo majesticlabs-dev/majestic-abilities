@@ -7,7 +7,7 @@ description: "Create, trim, or split AGENTS.md guidance at the root or in nested
 
 Treat repeated agent failures as repository feedback. Fix missing context and deterministic enforcement before adding more generic instructions.
 
-Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
+Use **Create Root Guidance** when the repository has no root `AGENTS.md`. To split or audit nested files under an existing root, follow [nested-guidance.md](references/nested-guidance.md). Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
 
 ## Principles
 
@@ -19,7 +19,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use th
 
 ## Create Root Guidance
 
-1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. Claude Code v2.1.277 and later reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it (the user's `~/.claude/CLAUDE.md` does not count). When none exists, add none. When one exists, put `@AGENTS.md` in a `CLAUDE.md` next to `AGENTS.md`. Codex stops at 32 KiB of combined project instructions by default.
+1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. By default, Claude Code v2.1.277 and later reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it (the user's `~/.claude/CLAUDE.md` does not count). When none exists, add none. When the project has a `CLAUDE.md`, put `@AGENTS.md` in a `CLAUDE.md` next to `AGENTS.md`. When only a personal `CLAUDE.local.md` gets in the way, leave the repository alone and set **Project instructions** to `claude-md-and-agents-md` in `/config`. Codex stops at 32 KiB of combined project instructions by default.
 2. **Collect repository facts.** Read the README, dependency manifests, task runners, CI configuration, and existing docs. Record only facts the repository supports:
    - purpose and main entry points
    - setup, test, lint, build, and run commands

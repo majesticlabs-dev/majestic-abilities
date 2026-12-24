@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: "Write a HANDOFF.md so a different session, agent, or machine can continue coding work, or resume from one. Use before ending or switching a session, or when a HANDOFF.md exists."
+description: "Write a HANDOFF.md so a different session, agent, or machine can continue coding work, or resume from one. Use when handing work to a clean session, another agent, or another machine, or when resuming from a HANDOFF.md."
 ---
 
 # Session Handoff
