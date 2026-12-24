@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 189 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 189 abilities" >&2
+if ! grep -Fq 'Found 191 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 191 abilities" >&2
   exit 1
 fi
 
@@ -189,4 +189,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 189 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 191 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"

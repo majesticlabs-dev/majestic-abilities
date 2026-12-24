@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-sales",
   "version": "6.0.0",
-  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, and first-customer acquisition planning.",
+  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, first-customer planning, and standard procedures for sales playbooks and proposals.",
   "author": {
     "name": "Majestic Labs"
   },

@@ -1,7 +1,7 @@
 {
   "name": "majestic-sales",
   "version": "6.0.0",
-  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, and first-customer acquisition planning.",
+  "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, first-customer planning, and standard procedures for sales playbooks and proposals.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Majestic Sales",
     "shortDescription": "B2B ICP, prospecting, pipeline, and first-customer skills.",
-    "longDescription": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, and first-customer acquisition planning.",
+    "longDescription": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, first-customer planning, and standard procedures for sales playbooks and proposals.",
     "developerName": "Majestic Labs",
     "category": "Sales",
     "capabilities": ["Skills"],

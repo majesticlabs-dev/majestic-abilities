@@ -154,7 +154,7 @@
     {
       "name": "majestic-sales",
       "source": "./plugins/sales",
-      "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, and first-customer acquisition planning.",
+      "description": "B2B selling: ICP definition, outbound prospecting, pipeline analysis, first-customer planning, and standard procedures for sales playbooks and proposals.",
       "version": "6.0.0",
       "category": "sales",
       "keywords": [
