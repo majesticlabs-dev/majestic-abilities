@@ -1,8 +1,8 @@
 {
   "name": "majestic-data",
   "displayName": "Majestic Data",
-  "version": "5.0.1",
-  "description": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
+  "version": "6.0.0",
+  "description": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
   "author": {
     "name": "Majestic Labs"
   },

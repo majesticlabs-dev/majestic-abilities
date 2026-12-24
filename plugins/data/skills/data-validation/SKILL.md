@@ -1,17 +1,11 @@
 ---
 name: data-validation
-description: Design executable data contracts across records, DataFrames, warehouse models, and pipeline boundaries, including schema evolution, quarantine, and failure policy.
+description: Design executable data contracts across records, DataFrames, warehouse models, and pipeline boundaries, including schema evolution, quarantine, and failure policy, and the thresholds, alerting and gate logic that operate them.
 ---
 
 # Data Validation
 
 Turn data expectations into executable checks with explicit failure behavior. Validation should protect a boundary, not merely produce a report.
-
-## Boundary
-
-- Use `data-quality` to define ongoing trust indicators, service levels, and alert ownership.
-- Use `data-source-assessment` when the source contract is still unknown.
-- Use `data-pipeline-testing` to test transformation code and replay behavior.
 
 ## Inputs
 
@@ -82,6 +76,8 @@ For every check, choose:
 
 State severity, owner, evidence retained, and replay behavior. Never silently drop invalid records.
 
+A statistical flag is a review signal, not a contract violation; do not mutate or delete records on it.
+
 ### 5. Control coercion
 
 Document accepted conversions such as string to date or integer widening. Reject ambiguous conversions such as locale-unknown dates or lossy numeric casts.
@@ -121,6 +117,40 @@ Cap samples without hiding total failure counts.
 
 Test valid, invalid, null, boundary, malformed, and schema-change cases. Verify quarantine, batch blocking, and replay behavior, not just rule predicates.
 
+### 9. Operate the checks
+
+Derive thresholds from:
+
+- explicit business requirements
+- observed normal ranges
+- seasonality and calendar effects
+- downstream tolerance
+- historical incidents
+
+Document warning, blocking, and unknown states. Do not hard-code conventional values such as 95 percent completeness without justification.
+
+Every alert must define:
+
+- condition and evaluation window
+- severity
+- affected consumers
+- owner and escalation path
+- deduplication or suppression
+- investigation link or evidence
+- recovery and backfill expectation
+
+Prefer a small actionable alert set over a noisy comprehensive dashboard.
+
+Do not let a composite score average away a failed critical invariant. Report:
+
+- critical checks individually
+- dimension-level status
+- trends and exceptions
+- unknown or unevaluable checks
+- overall status based on explicit gating logic
+
+Do not count an unknown check as a pass, and do not let a composite score hide a blocker.
+
 ## Output
 
 ```markdown
@@ -143,6 +173,9 @@ Test valid, invalid, null, boundary, malformed, and schema-change cases. Verify 
 - ...
 
 ## Validator Tests
+- ...
+
+## Thresholds, Alerts, and Gates
 - ...
 ```
 

@@ -1,7 +1,7 @@
 {
   "name": "majestic-data",
-  "version": "5.0.1",
-  "description": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
+  "version": "6.0.0",
+  "description": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -14,14 +14,14 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Data",
-    "shortDescription": "Data pipelines, contracts, quality, and dbt skills.",
-    "longDescription": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
+    "shortDescription": "Data pipeline design, testing, and validation skills.",
+    "longDescription": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
     "developerName": "Majestic Labs",
     "category": "Data & Analytics",
     "capabilities": ["Skills"],
     "defaultPrompt": [
       "Design a reliable data pipeline.",
-      "Review this data quality control."
+      "Define data contracts for this dataset."
     ]
   }
 }
