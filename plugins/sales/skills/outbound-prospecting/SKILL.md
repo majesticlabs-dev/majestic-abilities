@@ -1,6 +1,6 @@
 ---
 name: outbound-prospecting
-description: Write, review, or diagnose cold outreach by email, phone, or LinkedIn. Use when the user asks for a cold email or prospecting sequence, wants to contact a purchased or scraped list, or needs to improve reply rates.
+description: Write, review, or diagnose cold outreach by email, phone, or LinkedIn. Use when the user asks for a cold email or prospecting sequence, wants to contact a purchased or scraped list, or needs to improve cold outreach reply rates.
 ---
 
 # Outbound Prospecting
