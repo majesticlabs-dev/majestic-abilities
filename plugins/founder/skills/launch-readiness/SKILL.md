@@ -18,7 +18,7 @@ Collect before issuing a verdict. Missing evidence is not clearance.
 - Target launch date and how reversible the launch is
 - Named owners for sequencing, fulfillment, support, refunds, follow-up, and incidents
 - Evidence for operational readiness and material unknowns
-- Any known legal, compliance, privacy, safety, or regulated-industry exposure
+- Jurisdictions involved, and any known legal, compliance, privacy, safety, or regulated-industry exposure
 
 ## Workflow
 
@@ -26,7 +26,7 @@ Collect before issuing a verdict. Missing evidence is not clearance.
 2. Check offer, audience, messaging, and the response path after interest or payment appears.
 3. Review sequencing, ownership, fulfillment, support, refunds, follow-up, and incident handling.
 4. Record evidence and material unknowns. Never treat absence of evidence as approval.
-5. Identify legal or compliance escalation triggers. Do not attest legal readiness or draft policies, terms, contracts, or entity advice.
+5. Identify legal or compliance escalation triggers and list the questions to raise with counsel. Do not attest legal readiness or draft policies, terms, contracts, or entity advice.
 6. Apply the decision gates below and return exactly one verdict: `GO`, `NARROW`, or `DELAY`.
 7. State the smallest material fixes that change the verdict.
 
@@ -60,6 +60,6 @@ Return:
 3. **Blockers:** each with evidence, impact, owner, and minimum corrective action
 4. **Material unknowns:** what was not evidenced
 5. **Minimum fixes:** smallest changes that improve readiness or enable a narrower ship
-6. **Escalations:** counsel or specialist handoffs, if any
+6. **Escalations:** counsel or specialist handoffs and the ordered questions to raise, if any
 
 If asked for a thirty-day campaign plan or entity setup, refuse that expansion and stay on the readiness verdict.

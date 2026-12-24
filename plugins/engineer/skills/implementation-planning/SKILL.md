@@ -70,17 +70,6 @@ Do not leave material design choices as “figure out during implementation.”
 6. **Change risk, evidence gaps, migration, and rollback notes**
 7. **Verification plan**
 
-## Review an Existing Plan
-
-Read the document and the code it depends on. When a PRD and its plan are both supplied, review them together. Report:
-
-1. **Verdict:** `READY`, `NEEDS REVISION`, or `BLOCKED`. Any blocker decides the verdict; do not average it into a score.
-2. **Blockers:** information the next phase needs, decisions disguised as steps, contradictions with the original request, untestable acceptance criteria, consumers not accounted for, or a consequential decision with no owner. Cite the section and state the edit that resolves it.
-3. **Smaller path:** the existing flow or smaller change that already meets the goal, if one exists.
-4. **Non-blocking gaps:** wording and polish, kept separate.
-
-Do not flag explicit deferrals with owners, options analysis, or named spikes with a decision question.
-
 ## Quality Gate
 
 Before returning the plan, confirm that:
@@ -91,3 +80,14 @@ Before returning the plan, confirm that:
 - risky paths have verification
 - no unnecessary abstraction or speculative scope was introduced
 - a different engineer could execute the plan without inventing major decisions
+
+## Review an Existing Plan
+
+Read the document and the code it depends on. When a PRD and its plan are both supplied, review them together. Report:
+
+1. **Verdict:** `READY`, `NEEDS REVISION`, or `BLOCKED`. Any blocker rules out `READY`; do not average it into a score. Use `NEEDS REVISION` when the author can resolve the blockers from the repository or spec, and `BLOCKED` when one needs a decision or owner the author does not have.
+2. **Blockers:** information the next phase needs, decisions disguised as steps, contradictions with the original request, untestable acceptance criteria, consumers not accounted for, or a consequential decision with no owner. Cite the section and state the edit that resolves it.
+3. **Smaller path:** the existing flow or smaller change that already meets the goal, if one exists.
+4. **Non-blocking gaps:** wording and polish, kept separate.
+
+Do not flag explicit deferrals with owners, options analysis, or named spikes with a decision question.

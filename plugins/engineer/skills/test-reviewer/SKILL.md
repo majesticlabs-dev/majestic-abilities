@@ -43,6 +43,7 @@ description: "Review test coverage, assertions, isolation, and failure cases to 
   - Do tests depend on execution order?
   - Are only external systems substituted, with the unproven part stated?
   - Is test data properly set up and torn down?
+
 ### 4. Identify Missing Scenarios
 
 Recommend a missing test only when it would detect a failure that existing tests miss. State the test level and that failure for each recommendation. Prefer extending an acceptance test over adding a unit test that duplicates cases the acceptance tests already exercise reliably and cheaply.
@@ -70,7 +71,7 @@ Recommend a missing test only when it would detect a failure that existing tests
 - Acceptance expectations changed during a refactor or rewrite to match the new implementation without an independently established requirement change. Locator and setup changes are acceptable when the behavioral assertions stay the same
 - Implementation-coupled or temporary tests kept as protected assets. Recommend rewriting or removing them when acceptance or regression protection at the right level remains
 - Missing database state verification
-- **Frozen fixture assertions**: Exact collection comparisons (`assert_equal [a, b], scope` or `expect(scope).to eq([a, b])`) that break when unrelated fixtures are added. Assert both sides instead: the expected records are included and a named record that must be filtered out is not (`assert_includes scope, a` and `assert_not_includes scope, b`). Keep the exact comparison when order or the full set is the contract.
+- **Frozen fixture assertions**: Exact collection comparisons (`assert_equal [a, b], scope` or `expect(scope).to eq([a, b])`) that break when unrelated fixtures are added. Assert both sides instead: the expected records are included and a named record that must be filtered out is not (`assert_includes scope, a` and `refute_includes scope, excluded`). Keep the exact comparison when order or the full set is the contract.
 
 ## Test Quality Review Report
 
