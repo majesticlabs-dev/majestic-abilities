@@ -1,7 +1,7 @@
 {
   "name": "majestic-reasoning",
-  "version": "5.0.1",
-  "description": "Review decisions and pressure-test plans and conclusions through retrospectives, devil's advocate, premortem, and reasoning verification.",
+  "version": "6.0.0",
+  "description": "Challenge decisions and plans before commitment, check finished reasoning, and learn from past decisions and completed work.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Majestic Reasoning",
     "shortDescription": "Decision review, critique, premortem, and reasoning skills.",
-    "longDescription": "Review decisions and pressure-test plans and conclusions through retrospectives, devil's advocate, premortem, and reasoning verification.",
+    "longDescription": "Challenge decisions and plans before commitment, check finished reasoning, and learn from past decisions and completed work.",
     "developerName": "Majestic Labs",
     "category": "Productivity",
     "capabilities": ["Skills"],
