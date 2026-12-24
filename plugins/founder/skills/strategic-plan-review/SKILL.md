@@ -130,7 +130,6 @@ Return:
 - More ambition must produce more value through a credible mechanism.
 - Focus can require expansion, reduction, or no scope change.
 - Every material finding needs evidence, consequence, and a correction or decision.
-- Every failure must be visible to operators. Make it visible to users when it changes their result, latency, or state.
 - Do not invent method names, exception classes, metrics, thresholds, effort estimates, or risks that the available plan cannot support.
 - Diagrams are required only when they clarify a non-trivial flow or decision.
 - Scope remains under user control.
