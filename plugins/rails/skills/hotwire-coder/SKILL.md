@@ -113,7 +113,7 @@ A redirect after a form inside a frame is loaded into that frame; if the target 
 
 ```erb
 <%# posts/index.html.erb; @page responds to number and next (adapt to the app's paginator) %>
-<turbo-frame id="posts_page_<%= @page.number %>">
+<turbo-frame id="posts_page_<%= @page.number %>" target="_top">
   <%= render @posts %>
   <% if @page.next %>
     <turbo-frame id="posts_page_<%= @page.next %>" src="<%= posts_path(page: @page.next) %>" loading="lazy">
@@ -123,7 +123,7 @@ A redirect after a form inside a frame is loaded into that frame; if the target 
 </turbo-frame>
 ```
 
-Each response is a `<turbo-frame id="posts_page_N">` holding that page's posts plus the next lazy frame, `posts_page_N+1`. A single frame cannot infinite-scroll.
+Each response is a `<turbo-frame id="posts_page_N">` holding that page's posts plus the next lazy frame, `posts_page_N+1`. A single frame cannot infinite-scroll. `target="_top"` lets links inside a post open the full page instead of looking for the frame.
 
 ## Anti-Patterns
 
@@ -165,6 +165,8 @@ disconnect() {
 When a controller shows or hides content, update `aria-expanded`, `aria-selected`, or `aria-hidden` in the same callback. Put click actions on a `<button>`, not a `<div>` or `<span>`.
 
 ```js
+import { Controller } from "@hotwired/stimulus"
+
 export default class extends Controller {
   static targets = ["button", "content"]
   static values = { open: Boolean }

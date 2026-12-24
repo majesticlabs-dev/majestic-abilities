@@ -68,7 +68,7 @@ terraform {
 
 ### OpenTofu State Encryption (Unique Feature)
 
-**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then replace `fallback` with `enforced = true`. Back up state and keys. Passphrase >= 16 characters.
+**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then remove the `unencrypted` method and replace `fallback` with `enforced = true`. Back up state and keys. Passphrase >= 16 characters.
 
 ```hcl
 terraform {

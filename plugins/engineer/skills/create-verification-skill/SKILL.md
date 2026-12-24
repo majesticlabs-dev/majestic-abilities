@@ -26,7 +26,7 @@ A request to create the verifier authorizes its local files and safe, disposable
 
 ## 2. Write the project skill
 
-Use the project's existing local skill directory, or, when none is configured, `.claude/skills/verifier/SKILL.md` for Claude Code and `.agents/skills/verifier/SKILL.md` for Codex and other clients that read it. When the project uses both, keep one copy and symlink the other. Set frontmatter `name: verifier`. Its description must tell the agent to use it to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
+Use the project's existing local skill directory, or, when none is configured, `.claude/skills/verifier/SKILL.md` for Claude Code and `.agents/skills/verifier/SKILL.md` for Codex and other clients that read it. When the project uses both, keep one `verifier/` directory and symlink the other to it. Set frontmatter `name: verifier`. Its description must tell the agent to use it to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
 
 In Claude Code, check for a recipe at `.claude/skills/verify/` or `.claude/skills/run-*/` and reuse its launch steps instead of rediscovering them.
 
