@@ -81,7 +81,7 @@ Organize mount point by service and backup type:
 # config/deploy.yml
 accessories:
   litestream:
-    image: litestream/litestream:0.5.21
+    image: litestream/litestream:0.5
     host: <SERVER_IP>
     cmd: replicate
     volumes:

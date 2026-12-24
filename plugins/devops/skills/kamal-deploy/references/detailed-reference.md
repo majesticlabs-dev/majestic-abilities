@@ -173,7 +173,7 @@ For SQLite apps, add Litestream as an accessory:
 ```yaml
 accessories:
   litestream:
-    image: litestream/litestream:0.5.21
+    image: litestream/litestream:0.5
     host: <SERVER_IP>
     cmd: replicate
     volumes:
