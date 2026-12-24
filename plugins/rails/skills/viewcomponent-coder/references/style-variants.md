@@ -10,7 +10,6 @@ Comprehensive guide to ViewComponentContrib::StyleVariants - a powerful DSL for 
 - [Multiple Style Sets](#multiple-style-sets)
 - [Inheritance Strategies](#inheritance-strategies)
 - [TailwindMerge Integration](#tailwindmerge-integration)
-- [Tailwind LSP Configuration](#tailwind-lsp-configuration)
 
 ## Basic Usage
 
@@ -127,9 +126,6 @@ style do
   # Multiple compounds
   compound(color: :danger, outline: :yes) { "border-red-500 text-red-500" }
   compound(color: :primary, outline: :yes) { "border-blue-500 text-blue-500" }
-
-  # Compound with multiple values (matches any)
-  compound(color: [:primary, :secondary], size: :lg) { "font-bold" }
 end
 ```
 
@@ -234,66 +230,44 @@ end
 
 ## Inheritance Strategies
 
-When extending components, choose how styles are inherited:
+A child's `style do` replaces the parent set. Inside it use `variants(strategy: :merge) do ... end` to deep-merge into parent variants (overrides only the named values), or `strategy: :extend` to merge by variant group (a redeclared group replaces that group). `base`, `defaults` and compounds are redeclared in the child.
 
-### Override (Default)
-
-Completely replaces parent styles:
+The set name derives from the class name. To share one, name it explicitly in parent and child, and use the parent's own default name (`:button` for `ButtonComponent`): `:merge` and `:extend` read the parent's default-named set.
 
 ```ruby
-class PrimaryButtonComponent < ButtonComponent
-  # Replaces all parent styles
-  style do
-    base { %w[bg-blue-600 text-white font-bold] }
+class ButtonComponent < ApplicationViewComponent
+  include ViewComponentContrib::StyleVariants
+
+  style :button do
+    variants {
+      color { primary { "bg-blue-500" } }
+      size { md { "px-4" } }
+    }
   end
 end
-```
 
-### Merge (Deep Merge)
-
-Preserves all parent variant keys unless explicitly overwritten:
-
-```ruby
 class DangerButtonComponent < ButtonComponent
-  style(inherit: :merge) do
-    # Only override the color variants, keep size variants from parent
-    variants {
-      color {
-        primary { %w[bg-red-500 text-white] }  # Override primary to be red
-      }
-    }
+  style :button do
+    variants(strategy: :merge) do
+      color { primary { "bg-red-500" } }
+    end
   end
 end
 ```
 
-### Extend (Shallow Merge)
-
-Adds to parent styles without overwriting:
-
-```ruby
-class IconButtonComponent < ButtonComponent
-  style(inherit: :extend) do
-    # Add new variant while keeping all parent variants
-    variants {
-      icon_position {
-        left { "flex-row-reverse" }
-        right { "flex-row" }
-      }
-    }
-  end
-end
-```
+Call it as `style(:button, color:, size:)`.
 
 ## TailwindMerge Integration
 
 Use postprocessing to resolve conflicting Tailwind classes with [tailwind_merge](https://github.com/gjtorikern/tailwind_merge):
 
 ```ruby
-# config/initializers/view_component.rb
-require "tailwind_merge"
+# app/components/application_view_component.rb
+class ApplicationViewComponent < ViewComponentContrib::Base
+  extend Dry::Initializer
+  include ViewComponentContrib::StyleVariants
 
-ViewComponentContrib::StyleVariants.postprocess = ->(classes) do
-  TailwindMerge::Merger.new.merge(classes)
+  style_config.postprocess_with { |classes| TailwindMerge::Merger.new.merge(classes.join(" ")) }
 end
 ```
 
@@ -318,86 +292,4 @@ end
 <%# Without TailwindMerge: "p-4 bg-blue-500 p-8 bg-red-500" (conflicting) %>
 <%# With TailwindMerge: "p-8 bg-red-500" (resolved) %>
 <div class="<%= style(size: :lg, color: :red) %>">
-```
-
-## Tailwind LSP Configuration
-
-To enable Tailwind CSS IntelliSense for the Style Variants DSL in VS Code:
-
-```json
-// .vscode/settings.json
-{
-  "tailwindCSS.includeLanguages": {
-    "erb": "html",
-    "ruby": "html"
-  },
-  "tailwindCSS.experimental.classRegex": [
-    "%w\\[([^\\]]*)\\]",
-    "\"([^\"]*)\""
-  ]
-}
-```
-
-This enables:
-- Class autocompletion inside `%w[]` and strings
-- Color swatches preview
-- Hover documentation for Tailwind classes
-- Lint warnings for invalid classes
-
-## Best Practices
-
-### 1. Use Base for Common Styles
-
-Put classes that apply to all variants in `base`:
-
-```ruby
-style do
-  base { %w[inline-flex items-center justify-center font-medium transition-colors] }
-  variants { ... }
-end
-```
-
-### 2. Keep Variants Focused
-
-Each variant group should control one aspect:
-
-```ruby
-# Good - focused variants
-variants {
-  color { ... }      # Controls colors
-  size { ... }       # Controls sizing
-  rounded { ... }    # Controls border radius
-}
-
-# Avoid - mixed concerns in one variant
-variants {
-  type {
-    primary_large { "bg-blue-500 text-lg px-6" }  # Mixing color and size
-  }
-}
-```
-
-### 3. Use Compound for Complex Combinations
-
-When styles depend on multiple variants:
-
-```ruby
-# Instead of complex conditionals in template
-compound(size: :lg, color: :primary) { "uppercase" }
-compound(disabled: :yes, loading: :yes) { "cursor-wait" }
-```
-
-### 4. Leverage Defaults
-
-Set sensible defaults to reduce template verbosity:
-
-```ruby
-style do
-  defaults { { color: :primary, size: :md, rounded: :md } }
-end
-```
-
-```erb
-<%# Just override what you need %>
-<button class="<%= style(size: :lg) %>">
 ```

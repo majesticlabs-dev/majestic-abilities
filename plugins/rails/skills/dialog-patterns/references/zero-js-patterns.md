@@ -13,7 +13,11 @@ Modern browsers support the **Invoker Commands API** for declarative dialog cont
   <p id="confirm-desc">This action cannot be undone.</p>
   <footer>
     <button commandfor="delete-dialog" command="close">Cancel</button>
-    <button type="submit" formmethod="dialog">Delete</button>
+    <form method="post" action="/items/1">
+      <input type="hidden" name="_method" value="delete">
+      <!-- authenticity token -->
+      <button type="submit">Delete</button>
+    </form>
   </footer>
 </dialog>
 ```
@@ -130,10 +134,10 @@ Now `data-turbo-confirm` uses your styled dialog:
 | Feature | Chrome | Safari | Firefox |
 |---------|--------|--------|---------|
 | `command`/`commandfor` | 135+ | 26.2+ | 144+ |
-| `closedby` | 135+ | 26.2+ (polyfill) | 144+ |
+| `closedby` | 134+ | 27.3+ | 141+ |
 | `@starting-style` | 117+ | 17.5+ | 129+ |
 
-For `closedby` in Safari, include the [invokers polyfill](https://github.com/nickshanks/invokers).
+For older browsers use [invokers-polyfill](https://github.com/keithamus/invokers-polyfill) (command/commandfor) and [dialog-closedby-polyfill](https://github.com/tak-dcxi/dialog-closedby-polyfill) (closedby).
 
 ## Progressive Enhancement
 

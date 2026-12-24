@@ -7,25 +7,9 @@ description: "Rails ViewComponents."
 
 Build modern, component-based UIs with ViewComponent using Evil Martians' [view_component-contrib](https://github.com/palkan/view_component-contrib) patterns.
 
-## When to Use This Skill
-
-- Creating ViewComponent classes
-- Implementing slots and style variants
-- Building Lookbook previews
-- Testing components in isolation
-- Refactoring partials to components
-
 ## Core Principle: Components Over Partials
 
 **Prefer ViewComponents over partials** for reusable UI.
-
-### Why ViewComponents?
-
-- Better encapsulation than partials
-- Testable in isolation
-- Object-oriented approach with explicit contracts
-- IDE support and type safety
-- Performance benefits (compiled templates)
 
 ## Setup
 
@@ -136,30 +120,16 @@ end
   <p>Body content</p>
 
   <% card.with_action do %>
-    <%= helpers.link_to "Edit", edit_path %>
+    <%= link_to "Edit", edit_path %>
   <% end %>
 <% end %>
 ```
 
 ## Important Rules
 
-**1. Prefix Rails helpers with `helpers.`**
+**1. Helpers**
 
-```erb
-<%# CORRECT %>
-<%= helpers.link_to "Home", root_path %>
-<%= helpers.image_tag "logo.png" %>
-<%= helpers.inline_svg_tag "icons/user.svg" %>
-
-<%# WRONG - will fail in component context %>
-<%= link_to "Home", root_path %>
-```
-
-**Exception**: `t()` i18n helper does NOT need prefix:
-
-```erb
-<%= t('.title') %>
-```
+Rails built-ins (`link_to`, `image_tag`, `t`) work directly in component templates. Use `helpers.name` (or `include` the helper module in the component) for app and third-party view helpers such as `inline_svg_tag`. ViewComponent 4 removed `use_helpers`.
 
 **2. SVG Icons as Separate Files**
 
@@ -200,15 +170,16 @@ class ButtonComponentPreview < ApplicationViewComponentPreview
   end
 
   def all_sizes
-    render_with(wrapper: :flex_row) do
-      safe_join([
-        render(ButtonComponent.new(text: "Small", size: :sm)),
-        render(ButtonComponent.new(text: "Medium", size: :md)),
-        render(ButtonComponent.new(text: "Large", size: :lg))
-      ])
-    end
+    render_with_template
   end
 end
+```
+
+```erb
+<%# spec/components/previews/button_component_preview/all_sizes.html.erb %>
+<%= render ButtonComponent.new(text: "Small", size: :sm) %>
+<%= render ButtonComponent.new(text: "Medium", size: :md) %>
+<%= render ButtonComponent.new(text: "Large", size: :lg) %>
 ```
 
 Access at: `http://localhost:3000/lookbook`
@@ -229,8 +200,20 @@ RSpec.describe ButtonComponent, type: :component do
 end
 ```
 
+Minitest:
+
+```ruby
+require "test_helper"
+
+class ButtonComponentTest < ViewComponent::TestCase
+  test "renders button text" do
+    render_inline(ButtonComponent.new(text: "Click me"))
+    assert_selector "button", text: "Click me"
+  end
+end
+```
+
 ## Detailed References
 
 For advanced patterns and examples:
-- `references/patterns.md` - Slots, collections, polymorphic components, Turbo integration
 - `references/style-variants.md` - Full Style Variants DSL, compound variants, TailwindMerge

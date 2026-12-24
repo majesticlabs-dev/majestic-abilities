@@ -89,18 +89,20 @@ body:has(dialog[open]) {
 ```erb
 <%# app/views/posts/confirm_delete.html.erb %>
 <%= turbo_frame_tag :modal do %>
-  <dialog data-controller="dialog" data-action="click->dialog#clickOutside" open>
+  <dialog data-controller="dialog" data-action="click->dialog#clickOutside">
     <article>
       <h2>Delete Post?</h2>
       <p>Are you sure you want to delete "<%= @post.title %>"? This cannot be undone.</p>
       <footer class="flex gap-2 justify-end mt-4">
         <button data-action="dialog#close" class="btn btn-secondary">Cancel</button>
-        <%= button_to "Delete", @post, method: :delete, class: "btn btn-danger", data: { turbo_confirm: false } %>
+        <%= button_to "Delete", @post, method: :delete, class: "btn btn-danger", data: { turbo_frame: "_top" } %>
       </footer>
     </article>
   </dialog>
 <% end %>
 ```
+
+The button submits from inside the frame, so it targets `_top`, and the controller answers with `redirect_to posts_path, status: :see_other`.
 
 ### Route
 

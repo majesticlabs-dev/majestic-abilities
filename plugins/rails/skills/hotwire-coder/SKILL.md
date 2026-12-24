@@ -1,17 +1,9 @@
 ---
 name: hotwire-coder
-description: "Hotwire features with Turbo Drive, Turbo Frames, and Turbo Streams."
+description: "Hotwire and Stimulus features: Turbo Drive, Frames, Streams, morphing, and controllers that survive Turbo navigation."
 ---
 
 # Hotwire Coder
-
-## Hotwire Philosophy
-
-Hotwire sends HTML over the wire instead of JSON:
-
-- **Turbo Drive** - Accelerates navigation by replacing `<body>` without full page reloads
-- **Turbo Frames** - Decompose pages into independent contexts that update on request
-- **Turbo Streams** - Deliver partial page updates from server (HTTP or WebSocket)
 
 ## Turbo Drive
 
@@ -33,42 +25,7 @@ end
 
 ## Turbo Frames
 
-### Basic Frame
-
-```erb
-<turbo-frame id="comments">
-  <%= render @post.comments %>
-  <%= link_to "Load More", post_comments_path(@post, page: 2) %>
-</turbo-frame>
-```
-
-### Lazy Loading
-
-```erb
-<turbo-frame id="notifications" src="<%= notifications_path %>" loading="lazy">
-  <p>Loading...</p>
-</turbo-frame>
-```
-
-See `references/lazy-loading.md` for skeleton UI patterns, infinite scroll, and Stimulus loading controllers.
-
-### Breaking Out of Frames
-
-```erb
-<%= link_to "View Post", post_path(@post), data: { turbo_frame: "_top" } %>
-<%= link_to "Results", search_path, data: { turbo_frame: "results" } %>
-```
-
-### Inline Editing Pattern
-
-```erb
-<turbo-frame id="<%= dom_id(post) %>">
-  <article>
-    <h2><%= post.title %></h2>
-    <%= link_to "Edit", edit_post_path(post) %>
-  </article>
-</turbo-frame>
-```
+Lazy frames load with `src` and `loading="lazy"`. See `references/lazy-loading.md` for placeholder and pagination rules.
 
 ## Turbo Streams
 
@@ -109,7 +66,7 @@ end
 <div id="comments"><%= render @post.comments %></div>
 ```
 
-> **Note:** For LLM streaming or features requiring message delivery guarantees, see `anycable-coder` skill. Action Cable provides at-most-once delivery which can lose chunks on reconnection.
+> **Note:** Action Cable provides at-most-once delivery, which can lose chunks on reconnection. For LLM streaming or features requiring message delivery guarantees, use AnyCable; its gem ships its own skill in anycable/anycable-rails.
 
 ## Turbo 8 Morphing
 
@@ -150,16 +107,23 @@ Broadcast callbacks run outside the request context. Pass explicit locals to par
 <turbo-frame id="modal"></turbo-frame>
 ```
 
+A redirect after a form inside a frame is loaded into that frame; if the target lacks it you get Content missing. Respond with a turbo stream, or set `data-turbo-frame="_top"`.
+
 ### Infinite Scroll
 
 ```erb
-<div id="posts"><%= render @posts %></div>
-<% if @posts.next_page? %>
-  <turbo-frame id="pagination" src="<%= posts_path(page: @posts.next_page) %>" loading="lazy">
-    <p>Loading more...</p>
-  </turbo-frame>
-<% end %>
+<%# posts/index.html.erb; @page responds to number and next (adapt to the app's paginator) %>
+<turbo-frame id="posts_page_<%= @page.number %>">
+  <%= render @posts %>
+  <% if @page.next %>
+    <turbo-frame id="posts_page_<%= @page.next %>" src="<%= posts_path(page: @page.next) %>" loading="lazy">
+      <p>Loading more...</p>
+    </turbo-frame>
+  <% end %>
+</turbo-frame>
 ```
+
+Each response is a `<turbo-frame id="posts_page_N">` holding that page's posts plus the next lazy frame, `posts_page_N+1`. A single frame cannot infinite-scroll.
 
 ## Anti-Patterns
 
@@ -167,15 +131,63 @@ Broadcast callbacks run outside the request context. Pass explicit locals to par
 |--------------|---------|----------|
 | Mismatched frame IDs | Silent failures | Validate IDs match |
 | Missing status codes | Turbo ignores response | Use 422/303 correctly |
-| Implicit locals in broadcasts | Runtime errors | Always pass `request_id: nil` |
+| Request-dependent partials in broadcasts | No current_user/request in the render | Pass explicit locals |
 | Tenant-unscoped stream names | Cross-account data leaks | Include tenant/user context in stream names |
 | Action Cable for rendered HTML | Duplicates Turbo Streams | Broadcast server-rendered streams instead |
 | Stimulus selectors for dynamic content | Misses broadcast-inserted elements | Use targets, values, and target callbacks |
 
+## Stimulus with Turbo
+
+Controllers connect and disconnect repeatedly; release in `disconnect()` everything acquired in `connect()`. Prefer `data-action` with `@window`/`@document` over `addEventListener`; if binding manually, store the bound function and remove it. Tear down DOM-mutating widgets on `turbo:before-cache`. Configure through values and classes; communicate with `dispatch` or outlets.
+
+```js
+connect() {
+  this.boundResize = this.resize.bind(this)
+  window.addEventListener("resize", this.boundResize, { passive: true })
+}
+
+disconnect() {
+  window.removeEventListener("resize", this.boundResize)
+}
+```
+
+```js
+connect() {
+  this.beforeCache = () => this.teardown()
+  document.addEventListener("turbo:before-cache", this.beforeCache)
+}
+
+disconnect() {
+  document.removeEventListener("turbo:before-cache", this.beforeCache)
+}
+```
+
+When a controller shows or hides content, update `aria-expanded`, `aria-selected`, or `aria-hidden` in the same callback. Put click actions on a `<button>`, not a `<div>` or `<span>`.
+
+```js
+export default class extends Controller {
+  static targets = ["button", "content"]
+  static values = { open: Boolean }
+
+  toggle() { this.openValue = !this.openValue }
+
+  openValueChanged() {
+    this.contentTarget.classList.toggle("hidden", !this.openValue)
+    this.buttonTarget.setAttribute("aria-expanded", this.openValue)
+  }
+}
+```
+
+```erb
+<div data-controller="toggle">
+  <button type="button" data-toggle-target="button" data-action="toggle#toggle" aria-expanded="false">Details</button>
+  <div data-toggle-target="content" class="hidden">...</div>
+</div>
+```
+
 ## Debugging
 
 ```javascript
-Turbo.setDebug(true)
 document.addEventListener("turbo:frame-missing", (e) => console.error("Frame not found:", e.detail.response))
 ```
 
