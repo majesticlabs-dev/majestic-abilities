@@ -1,6 +1,6 @@
 ---
 name: strategic-plan-review
-description: "Review business or product plans for premise, scope, value, and execution risk."
+description: "Challenge whether a business or product plan is worth doing and at what scope (expand, hold, or reduce); not an implementation-readiness review."
 ---
 
 # Strategic Plan Review
@@ -11,7 +11,7 @@ Review an existing plan as a consequential business or product decision. Challen
 
 This skill owns the plan's premise, scope posture, strategic leverage, user value, future direction, and executive execution risk. It can examine technical detail because technical failure can invalidate the plan.
 
-Do not implement, edit the plan, write TODO files, or change repository files. Return proposed changes and scope decisions for the user to approve. Use an engineering implementation-readiness review when the question is only whether a handoff is complete and executable. Use a company-strategy workflow when the user needs to create medium- or long-term direction rather than review a concrete plan.
+Do not implement, edit the plan, write TODO files, or change repository files. Return proposed changes and scope decisions for the user to approve. Use an engineering implementation-readiness review when the question is only whether a handoff is complete and executable. This skill reviews a concrete plan; it does not create medium- or long-term direction.
 
 ## Required Inputs
 
@@ -38,10 +38,6 @@ Choose the posture before posture-specific analysis. If the user did not choose 
 4. **Reduce:** Find the smallest version that still produces and proves the core outcome.
 
 Do not change scope silently. Preserve the selected posture, but revise the recommendation when later evidence exposes a material contradiction or unacceptable risk.
-
-## References
-
-Load [review-sections.md](references/review-sections.md) after the premise, alternatives, posture, and proposed scope are clear. Evaluate every section for applicability. Mark a section `Not applicable` with a reason instead of inventing findings.
 
 ## Workflow
 
@@ -101,9 +97,9 @@ Ask for approval only when a material scope decision blocks the rest of the revi
 
 Identify decisions that an implementer or operator would otherwise discover too late. Cover foundations, core behavior, integration, verification, rollout, support, and follow-up. Resolve material ambiguity now or assign an owner and deadline.
 
-### 7. Run the full review
+### 7. Review execution risk
 
-Use [review-sections.md](references/review-sections.md). Review applicable architecture, failure, security, data, maintainability, verification, performance, operations, deployment, trajectory, and design concerns. Findings must name evidence, consequence, and the smallest corrective action.
+Name only the material risks that could invalidate the premise or selected scope (dependency, operating capacity, security or privacy exposure, rollout reversibility, path dependency). For each give evidence, consequence, and smallest correction.
 
 ### 8. Issue the verdict
 
@@ -123,12 +119,10 @@ Return:
 4. **Alternatives and recommendation**
 5. **Scope decision register:** accepted, deferred, rejected, pending
 6. **What already exists:** reusable capabilities and prior decisions
-7. **Review findings:** grouped by every review section, with non-applicable sections identified
-8. **Failure and recovery registry:** when the plan introduces fallible paths
-9. **Rollout and rollback assessment**
-10. **Not in scope**
-11. **Unresolved decisions:** owner and deadline where known
-12. **Next decision or action**
+7. **Execution risks:** evidence, consequence, correction
+8. **Not in scope**
+9. **Unresolved decisions:** owner and deadline where known
+10. **Next decision or action**
 
 ## Standards
 
@@ -136,7 +130,6 @@ Return:
 - More ambition must produce more value through a credible mechanism.
 - Focus can require expansion, reduction, or no scope change.
 - Every material finding needs evidence, consequence, and a correction or decision.
-- Every failure must be visible to operators. Make it visible to users when it changes their result, latency, or state.
 - Do not invent method names, exception classes, metrics, thresholds, effort estimates, or risks that the available plan cannot support.
-- Diagrams and registries are required only when they clarify a non-trivial flow or decision.
+- Diagrams are required only when they clarify a non-trivial flow or decision.
 - Scope remains under user control.

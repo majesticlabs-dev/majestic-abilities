@@ -133,4 +133,4 @@ Return up to five material implications and up to three materially different res
 - Novelty is not used as a proxy for value.
 - No competitive advantage is asserted without a mechanism and evidence.
 - Reversibility, opportunity cost, and dependencies affect the verdict.
-- No material action is accepted when the evidence supports it.
+- `No material action` is returned when the evidence supports it.

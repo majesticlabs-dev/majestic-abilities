@@ -62,8 +62,8 @@
     {
       "name": "majestic-founder",
       "source": "./plugins/founder",
-      "description": "Founder decisions: company strategy, plan review, priorities, technology impact, bootstrapped finance, go-to-market, fundraising asks, and launch readiness.",
-      "version": "5.0.1",
+      "description": "Founder decisions: plan review, bootstrapped finance, founder fit, company values, manual service pilots, technology impact, and launch readiness.",
+      "version": "6.0.0",
       "category": "founder",
       "keywords": [
         "founder",
