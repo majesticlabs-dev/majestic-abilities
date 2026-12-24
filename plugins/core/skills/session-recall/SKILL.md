@@ -1,6 +1,6 @@
 ---
 name: session-recall
-description: "Reconstruct prior work on a named topic from authorized records and current repository or pull request state."
+description: "Find what was decided, tried, or finished on a topic in earlier agent sessions, issues, and pull requests, and check it against current repository state."
 ---
 
 # Session Recall
@@ -55,7 +55,7 @@ Read the current repository state when a repository is in scope. Capture the abs
 
 Use the available indexed search, task records, chat or conversation API, notes, issues, reviews, and durable logs that the current environment authorizes. Search topic terms and identifiers first. Read the smallest relevant excerpts, then expand only when a decision, failure, or contradiction needs context.
 
-Do not assume a fixed transcript path, a particular client, a hidden archive, or an external service. Do not perform a broad history sweep when focused records answer the question. If a source is unavailable, record the gap instead of substituting guesswork.
+Local agent transcripts are a source when the user asks about earlier sessions. Default locations: Claude Code `~/.claude/projects/<working-directory-with-non-alphanumerics-as-hyphens>/*.jsonl`, with `memory/` in the directory named for the repository root; Codex `~/.codex/sessions/` and `~/.codex/archived_sessions/`; Pi `~/.pi/agent/sessions/`. Each can be moved by configuration, and old transcripts may have been deleted. Search them with a topic term and read only matching lines. Do not perform a broad history sweep when focused records answer the question. If a source is unavailable, record the gap instead of substituting guesswork.
 
 ### 4. Reconstruct the chain
 
@@ -85,16 +85,3 @@ Use this shape unless the user requests another format:
 7. **Evidence references:** concise paths, record identifiers, revisions, and dates
 
 Do not turn the result into a new plan unless the user asks for one. Do not update instructions or begin the next action automatically.
-
-## Quality Gate
-
-Before returning the recall, confirm:
-
-- the topic and scope came from the request or current context
-- no arbitrary time window or fixed transcript location was introduced
-- current repository or pull request state was checked when it was in scope
-- every status claim has matching evidence or is labeled unverified or unknown
-- decisions, failures, and unresolved conflicts that affect the next action are retained
-- planned work is not described as completed
-- the output is compact enough to use without replaying full records
-- no files, instructions, task state, pull requests, or external systems were changed

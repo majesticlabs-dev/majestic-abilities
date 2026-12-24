@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: "Hand work to another session or resume from HANDOFF.md."
+description: "Write a HANDOFF.md so a different session, agent, or machine can continue coding work, or resume from one. Use when handing work to a clean session, another agent, or another machine, or when resuming from a HANDOFF.md."
 ---
 
 # Session Handoff
@@ -20,13 +20,15 @@ A host can invoke this skill automatically, but the skill does not promise to mo
 
 Do not use a session handoff as a product specification, implementation plan, task decomposition, transcript archive, or substitute for committing required work.
 
+When the same agent on the same machine will continue the same conversation, its own resume, fork, or compact command keeps more context than a file. Write a handoff for a different agent, machine, or person, or to start clean on purpose.
+
 Load [handoff-format.md](references/handoff-format.md) before writing or resuming a handoff.
 
 ## Triggers And Pressure Policy
 
 Prepare a handoff when the user requests one or when the host reports a lifecycle event such as context pressure, pre-compaction, session end, repeated tool-result bloat, or an imminent session switch.
 
-When the host supplies both used tokens and the model context limit, calculate `used / limit` and apply the host's configured policy. Use these defaults only when no policy exists:
+When the host supplies used tokens, divide them by the point where the host compacts, or by the model context limit when the host has no earlier compaction point, and apply the host's configured policy. Claude Code compacts current 1M-context models near 400K tokens by default, so 40% of 1M is already too late. Use these defaults only when no policy exists:
 
 | State | Usage | Action |
 | --- | ---: | --- |
@@ -42,7 +44,7 @@ A Yellow draft is not ready for transfer. Refresh it after later decisions, file
 ## Prepare Workflow
 
 1. **Identify the chain.** Reuse the current `chain_id`. If none exists, create one stable opaque identifier. Do not derive it from a session ID.
-2. **Resolve the store.** Follow an existing project convention. Otherwise use `.handoffs/<project>/<chain-id>/`, where `<project>` is a stable filesystem-safe project name.
+2. **Resolve the store.** Follow an existing project convention. Otherwise use `.handoffs/<project>/<chain-id>/`, where `<project>` is a stable filesystem-safe project name. When this creates `.handoffs/` in a Git repository and the directory is not already ignored, write `.handoffs/.gitignore` containing `*` before capturing Git state.
 3. **Inspect durable state.** Read the relevant source files and existing handoff. When Git is available, capture the absolute repository path, branch, HEAD, dirty state, changed and untracked paths, and a bounded diff summary.
 4. **Capture execution evidence.** Record only commands and checks that actually ran, their results, and relevant failure details. Do not convert an unrun command into a successful check.
 5. **Separate knowledge.** Distinguish settled user requirements, verified facts, implementation decisions, hypotheses, blockers, and unknowns. Record decision reasons that the next session cannot recover from code.

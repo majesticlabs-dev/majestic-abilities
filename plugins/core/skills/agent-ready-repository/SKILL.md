@@ -1,13 +1,13 @@
 ---
 name: agent-ready-repository
-description: "Create or trim root AGENTS.md guidance, turn recurring review feedback into tested repository rules, or fix commands and boundaries that coding agents repeatedly misuse."
+description: "Create, trim, or split AGENTS.md guidance at the root or in nested directories, turn recurring review feedback into tested repository rules, or fix commands and boundaries that coding agents repeatedly misuse."
 ---
 
 # Agent-Ready Repository
 
 Treat repeated agent failures as repository feedback. Fix missing context and deterministic enforcement before adding more generic instructions.
 
-Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
+Use **Create Root Guidance** when the repository has no root `AGENTS.md`. To split or audit nested files under an existing root, follow [nested-guidance.md](references/nested-guidance.md). Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
 
 ## Principles
 
@@ -19,7 +19,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use th
 
 ## Create Root Guidance
 
-1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. If a runtime reads a different file, such as `CLAUDE.md`, link or import `AGENTS.md` from it instead of duplicating content.
+1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. By default, Claude Code v2.1.277 and later reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it (the user's `~/.claude/CLAUDE.md` does not count). When none exists, add none. When the project has a `CLAUDE.md`, put `@AGENTS.md` in a `CLAUDE.md` next to `AGENTS.md`. When only a personal `CLAUDE.local.md` gets in the way, leave the repository alone and set **Project instructions** to `claude-md-and-agents-md` in `/config`. Codex stops at 32 KiB of combined project instructions by default.
 2. **Collect repository facts.** Read the README, dependency manifests, task runners, CI configuration, and existing docs. Record only facts the repository supports:
    - purpose and main entry points
    - setup, test, lint, build, and run commands
@@ -29,7 +29,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use th
 3. **Verify commands.** Run safe local commands where practical. Mark detected but unrun commands as unverified.
 4. **Record the testing policy.** Map each kind of behavior to the project's test command at its acceptance boundary. Add a testing policy, such as the acceptance-first template in [patterns.md](references/patterns.md), only when the user or team adopts it. Do not install a policy by default.
 5. **Write the smallest root file.** Include repository-wide commands, invariants, and gates. Link long rationale and runbooks instead of copying them. Do not add generic coding advice, framework tutorials, or rules for problems the repository does not have.
-6. **Plan nested guidance separately.** Use `agents-md-hierarchy` when areas need different commands or rules.
+6. **Plan nested guidance separately.** When areas need different commands or rules, follow [nested-guidance.md](references/nested-guidance.md).
 
 Report the facts used, verified and unverified commands, adopted policies, and open questions.
 
@@ -62,7 +62,7 @@ Check:
 - ownership of generated files and migrations
 - links from guidance to canonical implementation or validation
 
-Use `agents-md-hierarchy` when the repository specifically needs nested guidance.
+When the repository needs nested guidance, follow [nested-guidance.md](references/nested-guidance.md).
 
 ### 3. Choose the Smallest Durable Fix
 

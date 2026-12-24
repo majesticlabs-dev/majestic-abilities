@@ -1,17 +1,12 @@
----
-name: agents-md-hierarchy
-description: "Refine scoped AGENTS.md guidance where repository areas need different commands or rules. Requires a root AGENTS.md."
----
+# Nested Guidance
 
-# AGENTS.md Hierarchy
+| Runtime | Loads nested AGENTS.md |
+| --- | --- |
+| Claude Code 2.1.277+ | By default, at session start for the working directory and its parents, and on demand when it opens a file in a subdirectory, unless a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in that directory, or in or above the working directory, takes over |
+| Codex | Only directories from the project root down to the launch directory; `AGENTS.override.md` replaces `AGENTS.md` in the same directory |
+| Pi | Only the working directory and its parents |
 
-Create nested guidance only where project boundaries justify it.
-
-## Preconditions
-
-- Confirm that root repository guidance already exists. If it does not, stop and create root guidance with the `agent-ready-repository` Create Root Guidance route before designing a hierarchy.
-- Identify the target agent runtimes and verify how each runtime discovers, scopes, and prioritizes instruction files.
-- If a target runtime does not support nested `AGENTS.md` files, keep path-specific guidance in the root or another supported instruction mechanism.
+For Codex and Pi, a rule that must hold in a session started at the root belongs in the root file.
 
 ## Workflow
 
@@ -43,26 +38,9 @@ Create nested guidance only where project boundaries justify it.
 7. Verify every referenced path and run safe local commands where practical. Mark detected but unrun commands as unverified.
 8. Report created, updated, retained, and rejected instruction files with the evidence for each decision.
 
-## Content Shape
-
-A nested file should normally contain only:
-
-- the area's purpose and boundary
-- local setup or verification commands
-- rules that differ from the parent
-- important local entry points
-- common mistakes specific to that area
-
-State the required outcome and safe operating permissions where they differ from the parent. Permit local checks with disposable data within an authorized implementation task. Retain explicit boundaries for shared data, external writes, destructive actions, and deployment.
-
 ## Anti-Patterns
 
 - Creating nested files for every conventional source directory.
 - Copying the root file into each child directory.
-- Encoding generic framework advice without repository evidence.
-- Assuming nearest-file precedence is universal across runtimes.
 - Documenting a proposed architecture as though it already exists.
 - Keeping nested files after their local distinction disappears.
-- Requiring repository-wide reading or repeated file checks for every task.
-- Prescribing fixed test sequences where focused checks and project requirements are sufficient.
-- Repeating generic coding advice instead of defining the completion endpoint.
