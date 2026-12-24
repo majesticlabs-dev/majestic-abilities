@@ -55,7 +55,7 @@ terraform {
 
 OpenTofu's built-in state encryption (not available in Terraform). This applies to every key provider below.
 
-**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then replace `fallback` with `enforced = true`. Back up state and keys. Passphrase >= 16 characters.
+**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then remove the `unencrypted` method and replace `fallback` with `enforced = true`. Back up state and keys. PBKDF2 passphrase >= 16 characters.
 
 ### PBKDF2 Key Provider
 
