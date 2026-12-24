@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-data",
-  "version": "5.0.1",
-  "description": "Design, test, and operate data pipelines, contracts, quality controls, dbt projects, and source assessments.",
+  "version": "6.0.0",
+  "description": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
   "author": {
     "name": "Majestic Labs"
   },

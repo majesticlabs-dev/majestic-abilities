@@ -102,3 +102,36 @@ For replaceable datasets:
 4. Retain the previous version long enough for rollback.
 
 Do not expose a table or directory while it is only partially replaced.
+
+## dbt
+
+### Incremental Models
+
+An incremental model needs more than `is_incremental()`:
+
+- reliable source change signal
+- explicit `unique_key` when rows are updated or deduplicated; append-only and partition-replacement strategies may not need one
+- adapter-supported strategy
+- deterministic update precedence
+- overlap for late changes where needed
+- delete behavior
+- full-refresh and backfill process
+- tests that run the model across multiple states
+
+The exact overlap expression and merge strategy are warehouse-specific. Inspect adapter documentation and compiled SQL.
+
+Reference: <https://docs.getdbt.com/best-practices/materializations/4-incremental-models>
+
+### Snapshots
+
+Use snapshots when source records mutate and consumers need tracked history. Define:
+
+- stable unique key
+- timestamp or check strategy
+- hard-delete behavior through `hard_deletes` (`ignore` is the default; `invalidate` or `new_record` track deletions)
+- timezone semantics
+- expected history growth
+
+Do not use snapshots as a substitute for a reliable source change contract without understanding their query and storage cost.
+
+Reference: <https://docs.getdbt.com/docs/build/snapshots>

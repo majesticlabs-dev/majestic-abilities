@@ -98,63 +98,9 @@ WHERE row_priority = 1;
 
 If the final ordering columns can still tie, the selected record remains nondeterministic.
 
-## Grain and Join Fanout
+## Concurrent Index Builds
 
-Measure cardinality before and after joins:
-
-```sql
-SELECT customer_id, count(*)
-FROM customers
-GROUP BY customer_id
-HAVING count(*) > 1;
-```
-
-State the expected grain in model documentation. Pre-aggregate many-side tables when a join would multiply facts unintentionally.
-
-## NULL-Safe Comparisons and Conditional Aggregation
-
-```sql
-SELECT *
-FROM current_rows AS current
-JOIN previous_rows AS previous USING (id)
-WHERE current.value IS DISTINCT FROM previous.value;
-```
-
-```sql
-SELECT
-    count(*) AS total,
-    count(*) FILTER (WHERE status = 'accepted') AS accepted,
-    count(*) FILTER (WHERE status = 'rejected') AS rejected
-FROM load_results;
-```
-
-Use `COALESCE` only when the replacement has correct domain meaning.
-
-## Time-Series Generation
-
-PostgreSQL provides `generate_series` for calendar and gap analysis:
-
-```sql
-SELECT day::date
-FROM generate_series(
-    $1::date,
-    $2::date,
-    interval '1 day'
-) AS generated(day);
-```
-
-Join generated periods to observed data to distinguish missing periods from zero-valued periods.
-
-## Indexes
-
-Design indexes from measured query predicates and ordering. Useful PostgreSQL options include:
-
-- multicolumn indexes matching cursor order
-- partial indexes for a stable selective predicate
-- expression indexes for repeated expressions
-- `INCLUDE` columns for covering access patterns
-
-Example queue predicate:
+Build an index on a live table without blocking writes:
 
 ```sql
 CREATE INDEX CONCURRENTLY index_events_unprocessed
