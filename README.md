@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 124 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 15 capability categories. It contains 119 catalog skills, seven cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,7 +186,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 124 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 135 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 119 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 128 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
 
@@ -196,7 +196,7 @@ For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https:/
 | [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
 | [DevOps](plugins/devops/skills/) | `majestic-devops` | 8 | OpenTofu (including Cloudflare resources), Ansible, cloud-init, Hetzner, Kamal, secrets, storage, and infrastructure review |
 | [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 9 | Verification skill creation and updates, checked statecharts, plan writing and review, test review, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), scope control, PR descriptions, and code simplification |
-| [Founder](plugins/founder/skills/) | `majestic-founder` | 12 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
+| [Founder](plugins/founder/skills/) | `majestic-founder` | 7 | Company values, manual service pilots, plan review, founder fit, finance, technology impact, and launch readiness |
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
 | [Misc](plugins/misc/skills/) | `majestic-misc` | 5 | Communication, lessons learned, visual explanations, skill grading, and skill structure |
@@ -227,8 +227,6 @@ Cookbooks are user-invoked workflows that sequence catalog skills by name. Catal
 | --- | --- | --- | --- |
 | [`ai-search-visibility-foundation`](plugins/seo/skills/ai-search-visibility-foundation/) | SEO plugin | `majestic-seo` | Establish SEO, entity, crawler, structured-data, and AEO measurement foundations |
 | [`seo-operator`](plugins/seo/skills/seo-operator/) | SEO plugin | `majestic-seo` | Select and verify one bounded, evidence-led SEO action |
-| [`launch-decision`](plugins/founder/skills/launch-decision/) | Founder plugin | `majestic-founder`, `majestic-sales` | Assess launch audience, route to market, legal unknowns, and readiness |
-| [`growth-stage-decision`](plugins/founder/skills/growth-stage-decision/) | Founder plugin | `majestic-founder`, `majestic-product` | Decide the next growth stage through an evidence sprint |
 | [`product-engineering-handoff`](plugins/product/skills/product-engineering-handoff/) | Product plugin | `majestic-engineer`, `majestic-product` | Prepare an approved product direction for engineering |
 | [`first-customers`](plugins/sales/skills/first-customers/) | Sales plugin | `majestic-sales` | Plan initial customer acquisition, offers, and evidence tracking |
 | [`marketing-plan`](plugins/marketing/skills/marketing-plan/) | Marketing plugin | `majestic-marketing` | Coordinate content channels, growth experiments, and spending decisions |
@@ -243,14 +241,12 @@ Use the [engineering workflow guide](docs/engineering-workflow.md) to install th
 
 ## Explicit Invocation
 
-These 15 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
+These 13 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
 
 - [actionable-communication](plugins/misc/skills/actionable-communication/SKILL.md)
 - [ai-search-visibility-foundation](plugins/seo/skills/ai-search-visibility-foundation/SKILL.md)
 - [engineering-workflow](plugins/engineer/skills/engineering-workflow/SKILL.md)
 - [first-customers](plugins/sales/skills/first-customers/SKILL.md)
-- [growth-stage-decision](plugins/founder/skills/growth-stage-decision/SKILL.md)
-- [launch-decision](plugins/founder/skills/launch-decision/SKILL.md)
 - [marketing-plan](plugins/marketing/skills/marketing-plan/SKILL.md)
 - [plugin-release](.agents/skills/plugin-release/SKILL.md), repository only
 - [product-engineering-handoff](plugins/product/skills/product-engineering-handoff/SKILL.md)

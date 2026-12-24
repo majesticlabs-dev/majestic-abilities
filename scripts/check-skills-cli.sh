@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 135 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 135 abilities" >&2
+if ! grep -Fq 'Found 128 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 128 abilities" >&2
   exit 1
 fi
 
@@ -41,8 +41,6 @@ for skill in \
   manual-service-pilot \
   first-customers \
   marketing-plan \
-  launch-decision \
-  growth-stage-decision \
   plugin-release \
   product-engineering-handoff \
   rails-feature \
@@ -157,4 +155,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 135 abilities and installs cookbook dependencies"
+echo "OK: Skills CLI ${skills_cli_version} discovers 128 abilities and installs cookbook dependencies"
