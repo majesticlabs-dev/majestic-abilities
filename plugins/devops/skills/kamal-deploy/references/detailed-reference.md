@@ -12,6 +12,19 @@ RAILS_MASTER_KEY=$(op read "op://MyApp/production/master_key")
 DATABASE_URL=$(op read "op://MyApp/production/database_url")
 ```
 
+### With `kamal secrets fetch`
+
+One 1Password call for several secrets:
+
+```bash
+# .kamal/secrets
+SECRETS=$(kamal secrets fetch --adapter 1password --account ACCOUNT --from Vault/Item KAMAL_REGISTRY_PASSWORD RAILS_MASTER_KEY)
+KAMAL_REGISTRY_PASSWORD=$(kamal secrets extract KAMAL_REGISTRY_PASSWORD $SECRETS)
+RAILS_MASTER_KEY=$(kamal secrets extract RAILS_MASTER_KEY $SECRETS)
+```
+
+With destinations (`-d staging`), Kamal reads `.kamal/secrets-common` and `.kamal/secrets.staging`, not `.kamal/secrets`. Put shared secrets in `.kamal/secrets-common`.
+
 ### With Environment Variables
 
 ```bash
@@ -101,16 +114,17 @@ builder:
 
 ```yaml
 builder:
-  multiarch: true
+  arch:
+    - amd64
+    - arm64
 ```
 
 ### Remote Builder
 
 ```yaml
 builder:
-  remote:
-    arch: amd64
-    host: ssh://builder@build-server
+  arch: amd64
+  remote: ssh://builder@build-server
 ```
 
 ### Build Arguments

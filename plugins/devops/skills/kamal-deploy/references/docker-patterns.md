@@ -50,8 +50,10 @@ USER 1000:1000
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
 
-EXPOSE 3000
-CMD ["./bin/rails", "server"]
+# Thruster listens on 80, kamal-proxy's default app_port. Requires gem "thruster".
+# Without it, keep port 3000 and set proxy app_port: 3000.
+EXPOSE 80
+CMD ["./bin/thrust", "./bin/rails", "server"]
 ```
 
 ### Key Patterns

@@ -19,25 +19,10 @@ terraform {
     key            = "prod/network/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "terraform-state-locks"
+    use_lockfile   = true # OpenTofu 1.10+
 
     # Optional: assume role for cross-account
     role_arn = "arn:aws:iam::123456789012:role/TerraformStateAccess"
-  }
-}
-```
-
-**Setup DynamoDB for locking:**
-
-```hcl
-resource "aws_dynamodb_table" "terraform_locks" {
-  name         = "terraform-state-locks"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-
-  attribute {
-    name = "LockID"
-    type = "S"
   }
 }
 ```
@@ -68,7 +53,9 @@ terraform {
 
 ## OpenTofu State Encryption
 
-OpenTofu's built-in state encryption (not available in Terraform):
+OpenTofu's built-in state encryption (not available in Terraform). This applies to every key provider below.
+
+**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then remove the `unencrypted` method and replace `fallback` with `enforced = true`. Back up state and keys. PBKDF2 passphrase >= 16 characters.
 
 ### PBKDF2 Key Provider
 
@@ -194,7 +181,7 @@ tofu import 'aws_iam_user.users["alice"]' alice
 tofu import module.vpc.aws_vpc.main vpc-12345678
 ```
 
-### Import Blocks (OpenTofu 1.5+)
+### Import Blocks
 
 ```hcl
 import {
@@ -299,15 +286,6 @@ State contains sensitive values. Always:
         "s3:DeleteObject"
       ],
       "Resource": "arn:aws:s3:::company-terraform-state/*"
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "dynamodb:GetItem",
-        "dynamodb:PutItem",
-        "dynamodb:DeleteItem"
-      ],
-      "Resource": "arn:aws:dynamodb:*:*:table/terraform-state-locks"
     }
   ]
 }

@@ -61,12 +61,14 @@ terraform {
     key            = "prod/network/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "terraform-locks"
+    use_lockfile   = true
   }
 }
 ```
 
 ### OpenTofu State Encryption (Unique Feature)
+
+**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then remove the `unencrypted` method and replace `fallback` with `enforced = true`. Back up state and keys. Passphrase >= 16 characters.
 
 ```hcl
 terraform {
@@ -110,10 +112,6 @@ tofu state rm aws_instance.imported
 # Import existing resource
 tofu import aws_instance.web i-1234567890abcdef0
 ```
-
-See [Provider Configuration](provider-config.md) for AWS provider setup, authentication methods, and multi-provider patterns.
-
-See [Environment Strategies](environment-strategies.md) for workspaces and directory-based environment management.
 
 ## CLI Workflow
 
@@ -195,13 +193,3 @@ resource "aws_security_group" "main" {
   }
 }
 ```
-
-## References
-
-For detailed patterns and examples:
-- [references/hcl-patterns.md](hcl-patterns.md) - Advanced HCL patterns
-- [references/project-scaffolding.md](project-scaffolding.md) - Directory structure, .gitignore, next_steps output, security-first variables
-- [references/post-provisioning.md](post-provisioning.md) - bin/setup-server scripts for post-infra, pre-deployment setup
-- [references/state-management.md](state-management.md) - State operations and encryption
-- [references/provider-examples.md](provider-examples.md) - Multi-cloud provider configs
-- [references/makefile-automation.md](makefile-automation.md) - Makefile workflows for plan/apply/destroy

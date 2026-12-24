@@ -7,56 +7,6 @@ description: "Bootstrap virtual machines with cloud-init user data and first-boo
 
 Examples assume an Ubuntu or Debian host unless stated otherwise. Adapt package managers, service names, and SSH paths for the selected image.
 
-## Overview
-
-Cloud-init is the industry standard for cross-platform cloud instance initialization. It runs on first boot to configure users, packages, files, and services before the instance becomes available.
-
-## Core Format
-
-Cloud-init configs start with `#cloud-config`:
-
-```yaml
-#cloud-config
-package_update: true
-packages:
-  - nginx
-  - docker.io
-```
-
-## User Management
-
-### Create Deploy User
-
-```yaml
-#cloud-config
-users:
-  - name: deploy
-    groups: docker, sudo
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    shell: /bin/bash
-    ssh_authorized_keys:
-      - ssh-ed25519 AAAA... deploy@example.com
-```
-
-### Multiple Users
-
-```yaml
-#cloud-config
-users:
-  - default  # Keep cloud provider's default user
-  - name: deploy
-    groups: docker
-    sudo: ALL=(ALL) NOPASSWD:ALL
-    shell: /bin/bash
-    ssh_authorized_keys:
-      - ssh-ed25519 AAAA... key1
-  - name: monitoring
-    groups: adm
-    shell: /bin/bash
-    ssh_authorized_keys:
-      - ssh-ed25519 AAAA... monitoring-key
-```
-
 ## Package Installation
 
 ### Basic Packages
@@ -67,7 +17,7 @@ package_update: true
 package_upgrade: true
 packages:
   - docker.io
-  - docker-compose-plugin
+  - docker-compose-v2
   - nginx
   - certbot
   - python3-certbot-nginx
@@ -82,52 +32,37 @@ packages:
 apt:
   sources:
     docker:
-      source: "deb [arch=amd64] https://download.docker.com/linux/ubuntu $RELEASE stable"
+      source: "deb https://download.docker.com/linux/ubuntu $RELEASE stable"
       keyid: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
 
 packages:
   - docker-ce
   - docker-ce-cli
   - containerd.io
+  - docker-compose-plugin
 ```
 
 ## SSH Hardening
 
-### Declarative SSH Lockdown
-
-Prefer declarative `ssh_pwauth: false` over runcmd sed commands:
-
 ```yaml
 #cloud-config
-ssh_pwauth: false  # Disable password auth at cloud-init level
+ssh_pwauth: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-hardening.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      ClientAliveInterval 60
+      ClientAliveCountMax 10
 
 runcmd:
-  # Additional hardening via sshd_config
-  - sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
-  - systemctl restart sshd
+  # /run/sshd is absent until ssh.service first starts on socket-activated images
+  - mkdir -p /run/sshd && sshd -t && systemctl restart ssh
 ```
 
-### Full SSH Hardening
-
-```yaml
-#cloud-config
-ssh_pwauth: false  # Declarative - cleaner than sed
-
-runcmd:
-  # Disable root login (or use prohibit-password for key-only root)
-  - sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
-  - sed -i 's/^PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-
-  # Disable password authentication (backup for ssh_pwauth)
-  - sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
-
-  # Increase keepalive for stable connections
-  - sed -i 's/^#\?ClientAliveInterval.*/ClientAliveInterval 60/' /etc/ssh/sshd_config
-  - sed -i 's/^#\?ClientAliveCountMax.*/ClientAliveCountMax 10/' /etc/ssh/sshd_config
-
-  # Restart SSH
-  - systemctl restart sshd
-```
+Use `PermitRootLogin prohibit-password` to keep key-only root access.
 
 ## Docker Setup
 
@@ -138,7 +73,7 @@ runcmd:
 package_update: true
 packages:
   - docker.io
-  - docker-compose-plugin
+  - docker-compose-v2
 
 groups:
   - docker
@@ -203,6 +138,7 @@ write_files:
       PORT=3000
     owner: deploy:deploy
     permissions: '0600'
+    defer: true  # deploy does not exist yet when write_files first runs
 ```
 
 ### Verify Downloaded Scripts
@@ -218,6 +154,21 @@ runcmd:
     echo '<EXPECTED_SHA256>  /opt/setup.sh' | sha256sum -c -
     chmod 0755 /opt/setup.sh
     /opt/setup.sh
+```
+
+## Traps
+
+- Modules run in a fixed order: `write_files` runs before `users` and `packages`. A file owned by a user created here needs `defer: true`.
+- sshd keeps the first value it reads. Files in `/etc/ssh/sshd_config.d/` are included first, in name order, so editing `sshd_config` can be silently overridden. Write a `00-` drop-in.
+- On Ubuntu 24.04 the unit is `ssh.service`; `systemctl restart sshd` fails.
+
+## Validate
+
+```bash
+# Before provisioning
+cloud-init schema -c user-data.yaml --annotate
+# After boot, on the server
+cloud-init status --wait --long
 ```
 
 ## Detailed Reference

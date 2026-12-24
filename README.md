@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 173 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 171 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -186,14 +186,14 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 ## Browse the Catalog
 
-The catalog contains 173 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 184 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 171 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 182 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
 | [Cloudflare](plugins/cloudflare/skills/) | `majestic-cloudflare` | 11 | Cloudflare platform, Workers, Agents SDK, Durable Objects, security, infrastructure, and deployment |
 | [Core](plugins/core/skills/) | `majestic-core` | 6 | Root AGENTS.md creation, agent-ready repositories, nested guidance audits, [project wiki maintenance](plugins/core/skills/project-wiki/), context recovery, durable session handoffs, and daily project reviews |
 | [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
-| [DevOps](plugins/devops/skills/) | `majestic-devops` | 10 | OpenTofu, Ansible, cloud-init, Kamal, secrets, storage, and infrastructure review |
+| [DevOps](plugins/devops/skills/) | `majestic-devops` | 8 | OpenTofu (including Cloudflare resources), Ansible, cloud-init, Hetzner, Kamal, secrets, storage, and infrastructure review |
 | [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 9 | Verification skill creation and updates, checked statecharts, plan writing and review, test review, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), scope control, PR descriptions, and code simplification |
 | [Founder](plugins/founder/skills/) | `majestic-founder` | 12 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |

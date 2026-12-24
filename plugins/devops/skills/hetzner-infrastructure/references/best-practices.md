@@ -63,7 +63,7 @@ resource "hcloud_server" "app" {
   count = 3
 
   name              = "${var.project}-app-${count.index}"
-  server_type       = "cx22"
+  server_type       = "cx23"
   image             = "ubuntu-24.04"
   location          = "fsn1"
   placement_group_id = hcloud_placement_group.spread.id
@@ -85,7 +85,7 @@ resource "hcloud_server" "app" {
 ```hcl
 resource "hcloud_server" "app" {
   name        = "${var.project}-app"
-  server_type = "cx22"
+  server_type = "cx23"
   image       = "ubuntu-24.04"
   location    = "fsn1"
 

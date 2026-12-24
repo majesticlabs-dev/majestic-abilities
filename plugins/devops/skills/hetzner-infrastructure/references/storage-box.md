@@ -1,8 +1,8 @@
 # Hetzner Storage Box
 
-Hetzner Storage Boxes are external network storage (not Cloud API). Provisioned via Robot panel or API, mounted via CIFS/SMB, SFTP, or SCP. Common use: off-server backup destination for Litestream and docker-volume-backup.
+Hetzner Storage Boxes are external network storage, mounted via CIFS/SMB, SFTP, or SCP. Common use: off-server backup destination for Litestream and docker-volume-backup.
 
-**Not manageable via OpenTofu:** the hcloud provider only covers Hetzner Cloud. Storage Boxes are a separate Hetzner product ordered through Robot.
+Storage Boxes are managed in Hetzner Console/API and by OpenTofu with `hcloud_storage_box` (hcloud provider >= 1.57; enable `access_settings.samba_enabled` for CIFS).
 
 ## CIFS Mount via Ansible
 
@@ -129,14 +129,7 @@ accessories:
 
 ## Storage Box Tiers
 
-| Size | Price/mo | Use Case |
-|------|----------|----------|
-| 1 TB | ~3.81 EUR | Single app backups |
-| 5 TB | ~12.35 EUR | Multiple apps or long retention |
-| 10 TB | ~18.52 EUR | Large datasets + backups |
-| 20 TB | ~30.89 EUR | Full archive storage |
-
-Prices are approximate. Check Hetzner Robot for current pricing.
+See [Storage Box sizes and prices](https://www.hetzner.com/storage/storage-box/).
 
 ## Mount Options Reference
 
