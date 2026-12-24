@@ -1,9 +1,12 @@
 ---
 name: growth-experimentation
+disable-model-invocation: true
 description: Run controlled marketing experiments that produce keep, discard, or inconclusive decisions and a reusable evidence playbook.
 ---
 
 # Growth Experimentation
+
+Standard operating procedure for a marketing experiment. If the team has its own experiment process or template, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 

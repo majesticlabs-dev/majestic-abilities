@@ -1,13 +1,13 @@
 ---
 name: social-content
-description: Plan and draft professional LinkedIn posts and X threads using platform-aware formats and verified current constraints.
+description: Plan and draft LinkedIn posts and X threads, including from an existing article, talk or release, using verified current platform rules.
 ---
 
 # Social Content
 
 ## Boundary
 
-Own professional social distribution. Do not present ranking folklore, fixed posting times, or reach multipliers as facts, and do not fabricate personal stories or results.
+Own professional social distribution. Do not present ranking folklore, fixed posting times, or reach multipliers as facts, and do not fabricate personal stories or results. Deliver drafts. Do not post, comment, like, connect or message on LinkedIn through browser automation or an unauthorized tool or AI agent, which LinkedIn prohibits. On X, automate only through the official API and its automation rules.
 
 ## Required Inputs
 
@@ -19,12 +19,13 @@ Own professional social distribution. Do not present ranking folklore, fixed pos
 ## Workflow
 
 1. Verify current platform format, account, analytics, and policy constraints from official sources.
-2. Choose a content pillar and reader payoff linked to the stated goal.
-3. Select a single post or thread based on idea complexity, not a preferred length.
-4. Draft an explicit opening, evidence-backed body, and proportionate next action.
-5. For threads, make each post useful and preserve a coherent arc.
-6. Plan a sustainable cadence and substantive response behavior.
-7. Measure relevant actions such as qualified replies, saves, sends, clicks, or watch time without claiming hidden weights.
+2. When adapting a source asset, first list its thesis, evidence, quotations and limits, mark which elements stand alone and which need context, and trace every post to one element. Keep quotations and metrics exact, and preserve claim scope, attribution, and the source link.
+3. Choose a content pillar and reader payoff linked to the stated goal.
+4. Select a single post or thread based on idea complexity, not a preferred length.
+5. Draft an explicit opening, evidence-backed body, and proportionate next action.
+6. For threads, make each post useful and preserve a coherent arc.
+7. Plan a sustainable cadence and substantive response behavior.
+8. Measure relevant actions such as qualified replies, saves, sends, clicks, or watch time without claiming hidden weights.
 
 ## Output
 

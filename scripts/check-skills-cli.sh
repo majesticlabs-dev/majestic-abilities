@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 106 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 106 abilities" >&2
+if ! grep -Fq 'Found 101 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 101 abilities" >&2
   exit 1
 fi
 
@@ -128,7 +128,7 @@ fi
       test-reviewer implementation-planning \
       company-values manual-service-pilot first-customers marketing-plan \
       icp-definition outbound-prospecting \
-      editorial-planning social-content newsletter-editorial growth-experimentation \
+      social-content \
     --agent codex \
     --copy \
     --yes
@@ -144,10 +144,7 @@ for skill in \
   marketing-plan \
   icp-definition \
   outbound-prospecting \
-  editorial-planning \
   social-content \
-  newsletter-editorial \
-  growth-experimentation \
   implementation-planning; do
   if [ ! -f "$tmp_project/.agents/skills/$skill/SKILL.md" ]; then
     echo "FAIL: Skills CLI did not install $skill for Codex" >&2
@@ -155,4 +152,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 106 abilities and installs cookbook dependencies"
+echo "OK: Skills CLI ${skills_cli_version} discovers 101 abilities and installs cookbook dependencies"

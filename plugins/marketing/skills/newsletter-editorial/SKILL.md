@@ -1,9 +1,12 @@
 ---
 name: newsletter-editorial
+disable-model-invocation: true
 description: "Define a recurring newsletter's editorial format and draft an evidence-grounded edition with a repeatable structure and feedback loop."
 ---
 
 # Newsletter Editorial
+
+Standard operating procedure for a newsletter edition. If the team has its own editorial format or newsletter template, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 

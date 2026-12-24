@@ -1,7 +1,7 @@
 {
   "name": "majestic-marketing",
-  "version": "5.0.1",
-  "description": "Positioning, naming, content, campaigns, and growth experiments grounded in verified evidence.",
+  "version": "6.0.0",
+  "description": "Positioning, case studies, social content, paid search, YouTube packaging, marketing plans, and standard procedures for calendars, newsletters, and experiments.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -14,13 +14,13 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Marketing",
-    "shortDescription": "Evidence-grounded positioning, content, and growth skills.",
-    "longDescription": "Positioning, naming, content, campaigns, and growth experiments grounded in verified evidence.",
+    "shortDescription": "Evidence-grounded positioning, content, and campaign skills.",
+    "longDescription": "Positioning, case studies, social content, paid search, YouTube packaging, marketing plans, and standard procedures for calendars, newsletters, and experiments.",
     "developerName": "Majestic Labs",
     "category": "Marketing",
     "capabilities": ["Skills"],
     "defaultPrompt": [
-      "Turn this evidence into a growth experiment.",
+      "Draft LinkedIn posts from this launch article.",
       "Review this positioning against the audience."
     ]
   }
