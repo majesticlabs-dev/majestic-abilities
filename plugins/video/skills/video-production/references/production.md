@@ -32,7 +32,7 @@ In a still prompt specify the lens or shot scale, position, environment, materia
 
 ## A recorded Apple Silicon workflow
 
-The example used ImageGen for starting frames, [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) locally through [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx), the [Q8 weights](https://huggingface.co/dgrauet/ltx-2.3-mlx-q8) and [Gemma 3 12B 4-bit](https://huggingface.co/mlx-community/gemma-3-12b-it-4bit). The recorded checkout was `fb838fbdde30b8f93b6bdf27099528946181c524`. Choose an engine and settings that fit the available hardware and brief.
+The example used ImageGen for starting frames, [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) locally through [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx), the [Q8 weights](https://huggingface.co/dgrauet/ltx-2.3-mlx-q8) and [Gemma 3 12B 4-bit](https://huggingface.co/mlx-community/gemma-3-12b-it-4bit). The recorded checkout was `fb838fbdde30b8f93b6bdf27099528946181c524`. Choose an engine and settings that fit the available hardware and brief. LTX-2.5 is now the model Lightricks recommends, and the same tool runs its `dgrauet/ltx-2.5-mlx-q8` pack without a separate `--gemma` model. Retune prompts and seeds; settings recorded here do not carry over.
 
 Use `ltx-2-mlx generate --help` to verify the installed flags. On this checkout, timing follows `8k + 1` frames. A six-second usable take at 24 fps used 145 generated frames, with one trimmed. The operator take used the same reference as a softer final guide because the actor settles into the starting pose. With the approved start image, motion prompt, local model and text encoder directories in place, its command was equivalent to the following.
 
@@ -45,7 +45,7 @@ HF_HUB_OFFLINE=1 ltx-2-mlx generate --distilled \
   --frame-rate 24 --no-audio --seed 30927 -o operator-v2.mp4
 ```
 
-Check available memory before choosing resolution. That particular full-size take took about 20 minutes. Run a short timing or framing test if it can eliminate a bad composition. Record per-take elapsed time, seed, actual output frame count, weights revision and command. A rendered take is the reliable input for later revisions. Inspect the [model terms](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2) and any source restrictions before distribution. Carry applicable AI disclosures outside a text-free picture, such as in the accompanying page.
+Check available memory before choosing resolution. That particular full-size take took about 20 minutes. Run a short timing or framing test if it can eliminate a bad composition. Record per-take elapsed time, seed, actual output frame count, weights revision and command. A rendered take is the reliable input for later revisions. Inspect the model terms ([LTX-2.3](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2), [LTX-2.5](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x)) and any source restrictions before distribution. Carry applicable AI disclosures outside a text-free picture, such as in the accompanying page.
 
 ## Cut a seamless loop
 
