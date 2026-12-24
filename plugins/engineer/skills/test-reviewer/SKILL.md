@@ -29,17 +29,7 @@ description: "Review test coverage, assertions, isolation, and failure cases to 
 - Use the smallest boundary that proves the claim. If correctness depends on the database, service wiring, or browser interaction, a unit test with those parts mocked is not acceptance evidence
 - Require each new unit test to state a concrete benefit: specific boundary cases or combinations that are costly at acceptance level, materially faster feedback for logic under active development, or more deterministic reproduction of a known defect. "Better coverage" is not a benefit
 
-### 3. Analyze Test Coverage
-
-For each user workflow or behavior contract, check if tests exist for:
-- **Happy Path**: Normal successful execution flows
-- **Sad Path**: Error conditions, validation failures, edge cases
-- **Boundary Conditions**: Empty values, nil/null, maximum limits
-- **State Transitions**: Before/after states, side effects
-- **Authorization**: Permission checks (if applicable)
-- **Integration Points**: External service calls, database operations
-
-### 4. Evaluate Test Quality
+### 3. Evaluate Test Quality
 
 - **Assertion Quality**:
   - Are assertions specific and meaningful?
@@ -51,40 +41,14 @@ For each user workflow or behavior contract, check if tests exist for:
   - Are error messages helpful for debugging?
 - **Test Isolation**:
   - Do tests depend on execution order?
-  - Are external services properly mocked?
+  - Are only external systems substituted, with the unproven part stated?
   - Is test data properly set up and torn down?
-- **AAA Pattern**:
-  - Clear Arrange (setup) section
-  - Single Act (execution)
-  - Focused Assert (verification)
-- **Test Names**:
-  - Do names describe expected behavior?
-  - Would someone understand the test without reading code?
 
-### 5. Check Test Patterns
-
-- **Framework Compliance**:
-  - RSpec: Proper use of `describe`, `context`, `it`, `let`, `before`
-  - Minitest: Proper use of `setup`, `test`, fixtures
-  - Jest: Proper use of `describe`, `it`, `beforeEach`, mocks
-- **Project Conventions**:
-  - Do tests follow existing patterns in the codebase?
-  - Are shared examples/contexts used where appropriate?
-  - Is test data handled consistently (fixtures vs factories)?
-
-### 6. Identify Missing Scenarios
+### 4. Identify Missing Scenarios
 
 Recommend a missing test only when it would detect a failure that existing tests miss. State the test level and that failure for each recommendation. Prefer extending an acceptance test over adding a unit test that duplicates cases the acceptance tests already exercise reliably and cheaply.
 
-Look for common gaps:
-- **Nil/Empty Handling**: What happens with nil, empty strings, empty arrays?
-- **Error Cases**: Network failures, database errors, validation failures
-- **Concurrency**: Race conditions, parallel execution
-- **Edge Cases**: First/last items, exactly at limits, off-by-one
-- **Security**: Input sanitization, authorization bypasses
-- **Performance**: Large data sets, timeout scenarios
-
-### 7. Check for Test Anti-Patterns
+### 5. Check for Test Anti-Patterns
 
 - Skipped/pending tests without justification
 - Tests with `sleep` or hardcoded delays (flaky test smell)
@@ -107,17 +71,11 @@ Look for common gaps:
 - Acceptance expectations changed during a refactor or rewrite to match the new implementation without an independently established requirement change. Locator and setup changes are acceptable when the behavioral assertions stay the same
 - Implementation-coupled or temporary tests kept as protected assets. Recommend rewriting or removing them when acceptance or regression protection at the right level remains
 - Missing database state verification
-- **Frozen fixture assertions**: Exact collection comparisons (`assert_equal [a, b], scope` or `expect(scope).to eq([a, b])`) that break when unrelated fixtures are added. Recommend `assert_includes`/`expect(...).to include(...)` instead.
+- **Frozen fixture assertions**: Exact collection comparisons (`assert_equal [a, b], scope` or `expect(scope).to eq([a, b])`) that break when unrelated fixtures are added. Assert both sides instead: the expected records are included and a named record that must be filtered out is not (`assert_includes scope, a` and `refute_includes scope, excluded`). Keep the exact comparison when order or the full set is the contract.
 
 ## Test Quality Review Report
 
 Provide your findings in this structure:
-
-### Test Coverage Summary
-- **Implementation Files Reviewed**: [count]
-- **Test Files Reviewed**: [count]
-- **Coverage Gaps Identified**: [count]
-- **Quality Issues Found**: [count]
 
 ### Coverage Matrix
 | Workflow/Contract | Expected Outcome Source | Test Level | Failure Detected | Coverage Gaps |
@@ -153,16 +111,12 @@ Record coverage as present, missing, or unknown. This static review cannot estab
 
 1. [Scenario]: [failure it would detect] → [test level] → [file to add test]
 
-### Pattern Violations
-[Tests that don't follow project conventions or best practices]
-
 ### Recommendations
 1. [Prioritized actionable recommendations]
 2. [Include specific test examples where helpful]
 3. [Reference project patterns to follow]
 
 ### Overall Assessment
-- **Test Suite Health**: [Excellent/Good/Needs Work/Critical Gaps]
 - **Confidence Level**: [High/Medium/Low] - Can we ship with current tests?
 - **Priority Actions**: [Top 3 things to fix before merging]
 

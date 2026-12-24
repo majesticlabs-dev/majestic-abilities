@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 191 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 191 abilities" >&2
+if ! grep -Fq 'Found 184 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 184 abilities" >&2
   exit 1
 fi
 
@@ -28,10 +28,7 @@ for skill in \
   engineering-workflow \
   benchmark-optimization \
   create-verification-skill \
-  maintain-verification-skill \
   statechart \
-  codebase-investigation \
-  technical-writing \
   scannable \
   session-recall \
   project-wiki \
@@ -59,9 +56,9 @@ done
 
 install_skills=(
   plugin-release session-handoff sort-hat
-  engineering-workflow code-review implementation-planning test-reviewer writing-pr
-  create-verification-skill maintain-verification-skill statechart
-  codebase-investigation technical-writing scannable session-recall daily-project-review video-production
+  engineering-workflow implementation-planning test-reviewer writing-pr
+  create-verification-skill statechart
+  scannable session-recall daily-project-review video-production
   og-images benchmark-optimization project-wiki
 )
 
@@ -99,8 +96,6 @@ import subprocess
 import sys
 
 skills = Path(sys.argv[1]) / ".agents/skills"
-assert (skills / "code-review/references/threat-model.md").is_file()
-assert (skills / "create-verification-skill/references/formal-verification.md").is_file()
 example = skills / "statechart/references/finite-state-example.py"
 for args, expected_exit, states, transitions in [
     ([], 0, 4, 3),
@@ -120,36 +115,13 @@ for args, expected_exit, states, transitions in [
         assert "Violates: PaymentRequiresApproval" in result["mermaid"]
     else:
         assert result["shortest_safety_traces"] == {}
-print("OK: installed formal reference and statechart example, including expected violation")
+print("OK: installed statechart example, including expected violation")
 PY
 
 if [ ! -f "$tmp_project/.agents/skills/engineering-workflow/agents/openai.yaml" ]; then
   echo "FAIL: Skills CLI did not copy the engineering-workflow invocation policy" >&2
   exit 1
 fi
-
-(
-  cd "$tmp_project"
-  cleanup_helper="$tmp_project/.agents/skills/create-verification-skill/scripts/cleanup_project_creator.py"
-  python3 "$cleanup_helper" --project-root "$tmp_project" \
-    --skill-dir "$tmp_project/.agents/skills/create-verification-skill" --dry-run
-  python3 "$cleanup_helper" --project-root "$tmp_project" \
-    --skill-dir "$tmp_project/.agents/skills/create-verification-skill"
-  npx --yes "skills@${skills_cli_version}" list --agent codex > "$tmp_home/installed-after-cleanup.txt"
-)
-
-if grep -Fq './.agents/skills/create-verification-skill' "$tmp_home/installed-after-cleanup.txt"; then
-  echo "FAIL: Skills CLI still discovers the removed project creator"
-  cat "$tmp_home/installed-after-cleanup.txt"
-  exit 1
-fi
-for skill in engineering-workflow codebase-investigation implementation-planning \
-  code-review test-reviewer writing-pr maintain-verification-skill technical-writing; do
-  if ! grep -Fq "./.agents/skills/$skill" "$tmp_home/installed-after-cleanup.txt"; then
-    echo "FAIL: Skills CLI lost runtime skill $skill after creator cleanup"
-    exit 1
-  fi
-done
 
 (
   cd "$tmp_project"
@@ -189,4 +161,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 191 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 184 abilities and installs cookbook dependencies"

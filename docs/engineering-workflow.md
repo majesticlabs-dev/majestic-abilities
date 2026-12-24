@@ -6,13 +6,12 @@ Run this from the target project root:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace \
-  --skill engineering-workflow codebase-investigation implementation-planning \
-  code-review test-reviewer writing-pr maintain-verification-skill \
-  technical-writing create-verification-skill \
+  --skill engineering-workflow implementation-planning test-reviewer \
+  writing-pr create-verification-skill \
   --copy --yes
 ```
 
-This installs the workflow, its declared dependencies, and the verifier creation tool. The generated `verifier` uses the project's existing commands and interaction tools. It does not require an additional skill pack or the creator at runtime. Removing the creator after setup is optional and requires an explicit request.
+This installs the workflow and its declared dependencies, including `create-verification-skill`, which creates and updates the project verifier. The generated `verifier` uses the project's existing commands and interaction tools and needs no other skill at runtime. Keep `create-verification-skill` installed so the workflow can correct a stale verifier.
 
 ## Create the verifier
 
@@ -25,7 +24,7 @@ Capture evidence that shows correct behavior and matches the task's intent.
 Validate it on a representative workflow with disposable data.
 ```
 
-The creator reads the project's guidance, contracts, entrypoints, test tools, and installed skills. It creates `verifier/SKILL.md` in the project's skill directory, usually `.agents/skills/verifier/SKILL.md`, with frontmatter `name: verifier`.
+The creator reads the project's guidance, contracts, entrypoints, test tools, and installed skills. It creates `verifier/SKILL.md` in the project's skill directory, usually `.claude/skills/verifier/SKILL.md` for Claude Code or `.agents/skills/verifier/SKILL.md` for Codex, with frontmatter `name: verifier`.
 
 The verifier selects proof for each engineering task instead of running every project check by default. It records the expected behavior, identifies the build, interacts with the affected interface, compares results, and saves reviewable evidence. Additional checks required by repository policy still apply.
 
@@ -42,7 +41,7 @@ that each expected row appears once. Retain the command transcript and
 output file with a short expected-versus-observed report.
 ```
 
-The workflow investigates, implements, and verifies within the requested scope. When a check fails, it corrects the defect and repeats the affected proof. It does not change the expected behavior to match a defect. Use `maintain-verification-skill` when existing verifier instructions or drivers need correction.
+The workflow investigates, implements, and verifies within the requested scope. When a check fails, it corrects the defect and repeats the affected proof. It does not change the expected behavior to match a defect. Use `create-verification-skill` when existing verifier instructions or drivers need correction.
 
 The final evidence report links each material acceptance criterion to its expected result, observed result, status, and artifact. It identifies the revision and running build, records reproduction commands and cleanup, and separates verified, failed, blocked, and unrun paths. Local tests do not prove deployment or live-service behavior. A representative setup run validates that route, not the whole project.
 

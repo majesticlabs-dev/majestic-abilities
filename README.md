@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 180 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
+Majestic Abilities is a portable catalog of agent skills organized into 16 capability categories. It contains 173 catalog skills, nine cookbooks, and two repository-operating skills, and follows the [Agent Skills](https://agentskills.io/) format.
 
 You can install:
 
@@ -138,7 +138,7 @@ Install one skill into a project:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace \
-  --skill code-review \
+  --skill test-reviewer \
   --agent claude-code \
   --yes
 ```
@@ -147,7 +147,7 @@ Select several agents to install the same skill for each one:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace \
-  --skill code-review \
+  --skill test-reviewer \
   --agent claude-code codex pi cursor \
   --yes
 ```
@@ -179,14 +179,14 @@ npx skills list --agent claude-code
 npx skills list --global
 npx skills update --project --yes
 npx skills update --global --yes
-npx skills remove code-review --agent claude-code --yes
+npx skills remove test-reviewer --agent claude-code --yes
 ```
 
 The CLI normally recommends symlinks so several agents can share one canonical installation. Add `--copy` when the project requires materialized files.
 
 ## Browse the Catalog
 
-The catalog contains 180 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 191 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
+The catalog contains 173 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 184 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -194,7 +194,7 @@ The catalog contains 180 skills plus nine cookbooks. Two repository-operating sk
 | [Core](plugins/core/skills/) | `majestic-core` | 6 | Root AGENTS.md creation, agent-ready repositories, nested guidance audits, [project wiki maintenance](plugins/core/skills/project-wiki/), context recovery, durable session handoffs, and daily project reviews |
 | [Data](plugins/data/skills/) | `majestic-data` | 8 | Pipelines, contracts, quality controls, source assessment, and dbt |
 | [DevOps](plugins/devops/skills/) | `majestic-devops` | 10 | OpenTofu, Ansible, cloud-init, Kamal, secrets, storage, and infrastructure review |
-| [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 16 | Verification skill creation and upkeep, checked statecharts, codebase investigation, planning, review, testing, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), complexity, logging, and code simplification |
+| [Engineer](plugins/engineer/skills/) | `majestic-engineer` | 9 | Verification skill creation and updates, checked statecharts, plan writing and review, test review, [benchmark optimization](plugins/engineer/skills/benchmark-optimization/), scope control, PR descriptions, and code simplification |
 | [Founder](plugins/founder/skills/) | `majestic-founder` | 12 | Company values, manual service pilots, strategy, priorities, founder fit, finance, fundraising, go-to-market, and launch readiness |
 | [Frontend](plugins/frontend/skills/) | `majestic-frontend` | 5 | Visual direction, performance, accessibility, validation, and screenshots |
 | [Marketing](plugins/marketing/skills/) | `majestic-marketing` | 13 | Positioning, naming, research, content, campaigns, and growth experiments |
@@ -232,7 +232,7 @@ Cookbooks are user-invoked workflows that sequence catalog skills by name. Catal
 | [`first-customers`](plugins/sales/skills/first-customers/) | Sales plugin | `majestic-sales` | Plan initial customer acquisition, offers, and evidence tracking |
 | [`marketing-plan`](plugins/marketing/skills/marketing-plan/) | Marketing plugin | `majestic-marketing` | Coordinate content channels, growth experiments, and spending decisions |
 | [`rails-feature`](plugins/rails/skills/rails-feature/) | Rails plugin | `majestic-engineer`, `majestic-rails` | Build and review a Rails feature end to end |
-| [`engineering-workflow`](plugins/engineer/skills/engineering-workflow/) | Engineer plugin | `majestic-engineer`, `majestic-writing` | Coordinate scoped engineering work from investigation through implementation, review, verification, and handoff |
+| [`engineering-workflow`](plugins/engineer/skills/engineering-workflow/) | Engineer plugin | `majestic-engineer` | Coordinate scoped engineering work from investigation through implementation, review, verification, and handoff |
 
 Each cookbook lives in the plugin that owns its primary user trigger and output. Supporting skills can come from other plugins. Cookbook frontmatter declares dependencies in the repository-defined string-valued `metadata.requires` key. Each cookbook's installation command includes the same dependency set because installers do not resolve dependencies.
 

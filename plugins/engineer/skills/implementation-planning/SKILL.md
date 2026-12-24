@@ -1,6 +1,6 @@
 ---
 name: implementation-planning
-description: "Plan repository changes before implementation: scope, sequence, risks, and verification."
+description: "Write or review an implementation plan or handoff spec: scope, sequence, risks, and verification."
 ---
 
 # Implementation Planning
@@ -9,7 +9,7 @@ Turn an approved goal into the smallest executable technical plan supported by t
 
 ## Boundary
 
-Use this skill to author a plan. Use `plan-review` when an existing plan should be challenged for readiness, missing flows, or unnecessary scope.
+Author a plan, or review an existing plan, PRD, or feature specification for handoff. For a review, follow Review an Existing Plan and do not rewrite the document unless asked.
 
 Do not implement the plan unless the user explicitly asks for implementation.
 
@@ -80,3 +80,14 @@ Before returning the plan, confirm that:
 - risky paths have verification
 - no unnecessary abstraction or speculative scope was introduced
 - a different engineer could execute the plan without inventing major decisions
+
+## Review an Existing Plan
+
+Read the document and the code it depends on. When a PRD and its plan are both supplied, review them together. Report:
+
+1. **Verdict:** `READY`, `NEEDS REVISION`, or `BLOCKED`. Any blocker rules out `READY`; do not average it into a score. Use `NEEDS REVISION` when the author can resolve the blockers from the repository or spec, and `BLOCKED` when one needs a decision or owner the author does not have.
+2. **Blockers:** information the next phase needs, decisions disguised as steps, contradictions with the original request, untestable acceptance criteria, consumers not accounted for, or a consequential decision with no owner. Cite the section and state the edit that resolves it.
+3. **Smaller path:** the existing flow or smaller change that already meets the goal, if one exists.
+4. **Non-blocking gaps:** wording and polish, kept separate.
+
+Do not flag explicit deferrals with owners, options analysis, or named spikes with a decision question.
