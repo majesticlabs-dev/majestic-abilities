@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "Create a project-local verifier skill that runs the software through its user interfaces and produces evidence of correct, intended behavior."
+description: "Create or update a project-local verifier skill that runs the software through its user interfaces and produces evidence of correct, intended behavior."
 ---
 
 # Create Verification Skill
@@ -26,9 +26,13 @@ A request to create the verifier authorizes its local files and safe, disposable
 
 ## 2. Write the project skill
 
-Use the project's existing local skill directory, or `.agents/skills/verifier/SKILL.md` when none is configured. Set frontmatter `name: verifier`. Its description must tell the agent to use it to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
+1. Identify the target clients. Default to `.claude/skills/verifier/SKILL.md` for Claude Code and `.agents/skills/verifier/SKILL.md` for Codex. Use a configured project skill root only if the target client discovers it.
+2. Inspect both locations and any configured root before writing. Preserve existing checks and resources. If two independent verifiers exist, leave both intact until you know which one to maintain.
+3. Keep one source directory. If a target client cannot see it, create a directory symlink at that client's missing `verifier/` path. For example, `.claude/skills/verifier` can point to `../../.agents/skills/verifier`. Leave occupied paths intact.
 
-Inspect an existing verifier before editing it. Preserve supported checks and resources unless the requested change authorizes their replacement. Do not rename the catalog's `create-verification-skill`; `verifier` is the name of its generated project skill.
+Set frontmatter `name: verifier`. Its description must tell the agent to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
+
+In Claude Code, check for a recipe at `.claude/skills/verify/` or `.claude/skills/run-*/` and reuse its launch steps instead of rediscovering them.
 
 Include the project-specific instructions needed to perform this loop:
 
@@ -40,6 +44,17 @@ Include the project-specific instructions needed to perform this loop:
 6. **Report and clean up.** Retain the review evidence before cleaning up only the resources created by the run. Report verified, failed, blocked, and unrun paths separately, with remaining limits.
 
 Write exact commands, paths, data setup, and capture methods supported by the project. Do not invent a universal skill execution command. Add an owned helper only when an existing tool cannot reliably perform a required action or retain its evidence. Do not require a new script, registry, approval record, or skill dependency for an instruction-only verifier.
+
+### Update an existing verifier
+
+Run its instructions against the current build first and classify each failure:
+
+- `verifier-stale`: a path, command, port, fixture, or expectation no longer matches the project contract
+- `driver-failure`: an owned helper cannot perform a still-valid action
+- `product-regression`: the product violates the documented expectation
+- `environment-blocked`: a safe runtime or prerequisite is unavailable
+
+Correct only the first two. Report a regression with its expected and observed result. Changed output alone does not justify a changed expectation; that needs an explicit contract or the user's decision. Rerun every changed path.
 
 ## 3. Make evidence reviewable
 
@@ -57,7 +72,7 @@ For UI work, require screenshots and/or video from the actual run. Inspect the c
 
 Use one short report that links each acceptance criterion to its expected result, observed result, status, and artifact. Include reproduction commands, build identity, external substitutes, cleanup, and relevant limits. Save evidence outside the checkout or in the project's designated ignored artifact location. Remove secrets and private data before sharing. Do not claim deployment or live-service behavior from local test evidence.
 
-For state-machine or concurrency risks, use the optional [formal-verification guidance](references/formal-verification.md) when a concrete proof gap warrants it. Select a method supported by the project; a finite-state Python model can explore bounded transitions without additional packages. Record code-to-model correspondence, assumptions, checked properties, checker results, and counterexamples, and demonstrate that the check can fail. Separate subsystem checks only when their contracts are independent. Model checking establishes properties of the model within its stated scope; it does not replace runtime proof of the implementation.
+For state-machine or concurrency risks that examples cannot cover, model the bounded transitions and check them exhaustively. A model result supplements runtime proof and does not replace it.
 
 ## 4. Keep additions optional
 
@@ -65,11 +80,17 @@ Inspect or install additional skills only when requested or when a specific proo
 
 Disclose new dependencies and external side effects before actions that need additional authority. Preserve existing authorization. Keep assessment findings separate from evidence produced by running the software.
 
-Do not remove this creator, other skills, or lock entries by default. If the user requests creator cleanup, do it only after validation and only for the named project-local installation. The bundled `scripts/cleanup_project_creator.py` supports a dry run for that optional operation. Never remove the catalog source or a shared installation.
+Keep the creator installed for workflow maintenance. Remove it only at the user's request. A generated verifier still runs without the creator, but the workflow needs it reinstalled to make repairs.
+
+1. Confirm the target project, agent, and source against `skills-lock.json` and the installed files. Stop if ownership is unclear, local edits would be lost, or another client depends on a path that would be removed.
+2. Limit Skills CLI removal to the requested agent. For a Claude Code project install, run `npx skills remove create-verification-skill --agent claude-code` from the project root.
+3. Check that the generated verifier, other installations, and their lock entries remain intact.
 
 ## 5. Validate and deliver
 
-Validate the generated frontmatter and referenced commands, paths, and prerequisites. Then use the generated instructions on a representative disposable workflow: identify the build, perform the interaction, compare the result, capture and inspect evidence, and verify cleanup. Check that an unmet expectation or absent evidence would produce a failed or blocked result, not a success claim.
+After creation or maintenance, validate the frontmatter, commands, paths, and prerequisites. In a fresh project session for each target client, confirm its skill list includes the intended local `verifier`. Report any client you could not check as unverified.
+
+Use the generated instructions on a representative disposable workflow. Identify the build, perform the interaction, compare the result, capture and inspect evidence, and verify cleanup. Check that an unmet expectation or absent evidence would produce a failed or blocked result.
 
 Report skill validation separately from product verification. A working verifier may expose a product defect. A missing environment, driver, expectation, or artifact leaves the affected proof blocked. Do not describe instructions that have not run as runtime-validated, or one representative run as full project coverage.
 

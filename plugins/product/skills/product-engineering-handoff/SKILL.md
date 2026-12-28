@@ -3,7 +3,7 @@ name: product-engineering-handoff
 disable-model-invocation: true
 description: "Turn an approved product direction into an evidence-grounded PRD, repository-specific implementation plan, and reviewed engineering handoff without implementing it."
 metadata:
-  requires: "product-requirements,implementation-planning,plan-review"
+  requires: "product-requirements,implementation-planning"
 ---
 
 # Product Engineering Handoff
@@ -46,7 +46,7 @@ Do not leave material design choices for the implementer to discover.
 
 ## Phase 4: Review The Handoff
 
-Invoke the `plan-review` skill against both the PRD and implementation plan.
+Review both the PRD and implementation plan with the review section of the `implementation-planning` skill.
 
 The review must check:
 
@@ -75,7 +75,7 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill product-engineering-handoff \
-  product-requirements implementation-planning plan-review
+  product-requirements implementation-planning
 ```
 
 ## Hard Gates
@@ -84,6 +84,6 @@ npx skills add majesticlabs-dev/majestic-marketplace --skill product-engineering
 - Do not mark the handoff ready while core behavior, scope, permissions, or acceptance criteria remain unresolved.
 - Every behavioral requirement must map to an acceptance check and at least one implementation or verification step.
 - The implementation plan must be grounded in the real repository and name supported verification commands or checks.
-- `plan-review` must find no blocking readiness issue before the final verdict can be `READY`.
+- The review must find no blocking readiness issue before the final verdict can be `READY`.
 
 Back these gates with the consuming team's document approval or issue workflow. This cookbook does not implement code or create a mechanical CI gate by itself.

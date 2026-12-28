@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 191 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 191 abilities" >&2
+if ! grep -Fq 'Found 184 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 184 abilities" >&2
   exit 1
 fi
 
@@ -28,10 +28,7 @@ for skill in \
   engineering-workflow \
   benchmark-optimization \
   create-verification-skill \
-  maintain-verification-skill \
   statechart \
-  codebase-investigation \
-  technical-writing \
   scannable \
   session-recall \
   project-wiki \
@@ -57,19 +54,25 @@ for skill in \
   fi
 done
 
+workflow_skills=(engineering-workflow implementation-planning test-reviewer writing-pr create-verification-skill)
 install_skills=(
   plugin-release session-handoff sort-hat
-  engineering-workflow code-review implementation-planning test-reviewer writing-pr
-  create-verification-skill maintain-verification-skill statechart
-  codebase-investigation technical-writing scannable session-recall daily-project-review video-production
+  "${workflow_skills[@]}" statechart
+  scannable session-recall daily-project-review video-production
   og-images benchmark-optimization project-wiki
 )
 
 (
   cd "$tmp_project"
+  # Reproduce a shared project override left behind by an Engineer 5.x install.
+  mkdir -p "$tmp_home/legacy/skills/code-review"
+  printf '%s\n' '---' 'name: code-review' 'description: Legacy project reviewer.' '---' \
+    > "$tmp_home/legacy/skills/code-review/SKILL.md"
+  npx --yes "skills@${skills_cli_version}" add "$tmp_home/legacy" \
+    --skill code-review --agent claude-code codex --yes >/dev/null
   npx --yes "skills@${skills_cli_version}" add "$source_ref" \
     --skill "${install_skills[@]}" \
-    --agent codex \
+    --agent codex claude-code \
     --copy \
     --yes >/dev/null
 )
@@ -80,6 +83,34 @@ for skill in "${install_skills[@]}"; do
     exit 1
   fi
 done
+
+(
+  cd "$tmp_project"
+  for skill in "${workflow_skills[@]}" code-review; do
+    if [ ! -f ".claude/skills/$skill/SKILL.md" ]; then
+      echo "FAIL: Skills CLI did not install $skill for Claude Code" >&2
+      exit 1
+    fi
+  done
+  for procedure in complexity-review structured-logging multi-agent-architecture; do
+    if [ ! -s ".agents/skills/engineering-workflow/references/$procedure.md" ]; then
+      echo "FAIL: engineering-workflow is missing $procedure" >&2
+      exit 1
+    fi
+  done
+
+  # Test migration and optional creator removal without disturbing the Codex copies.
+  cp skills-lock.json "$tmp_home/before-removal.json"
+  for skill in code-review create-verification-skill; do
+    npx --yes "skills@${skills_cli_version}" remove "$skill" --agent claude-code --yes >/dev/null
+    if [ -e ".claude/skills/$skill" ] || [ -L ".claude/skills/$skill" ] || [ ! -f ".agents/skills/$skill/SKILL.md" ]; then
+      echo "FAIL: expected to remove $skill only for Claude Code" >&2
+      exit 1
+    fi
+  done
+  cmp "$tmp_home/before-removal.json" skills-lock.json
+  echo "OK: installed workflow procedures and preserved other agents during scoped removal"
+)
 
 # Check that the optional crop helper ships without requiring ImageMagick here.
 sh -n "$tmp_project/.agents/skills/og-images/scripts/preview.sh"
@@ -99,8 +130,6 @@ import subprocess
 import sys
 
 skills = Path(sys.argv[1]) / ".agents/skills"
-assert (skills / "code-review/references/threat-model.md").is_file()
-assert (skills / "create-verification-skill/references/formal-verification.md").is_file()
 example = skills / "statechart/references/finite-state-example.py"
 for args, expected_exit, states, transitions in [
     ([], 0, 4, 3),
@@ -120,36 +149,13 @@ for args, expected_exit, states, transitions in [
         assert "Violates: PaymentRequiresApproval" in result["mermaid"]
     else:
         assert result["shortest_safety_traces"] == {}
-print("OK: installed formal reference and statechart example, including expected violation")
+print("OK: installed statechart example, including expected violation")
 PY
 
 if [ ! -f "$tmp_project/.agents/skills/engineering-workflow/agents/openai.yaml" ]; then
   echo "FAIL: Skills CLI did not copy the engineering-workflow invocation policy" >&2
   exit 1
 fi
-
-(
-  cd "$tmp_project"
-  cleanup_helper="$tmp_project/.agents/skills/create-verification-skill/scripts/cleanup_project_creator.py"
-  python3 "$cleanup_helper" --project-root "$tmp_project" \
-    --skill-dir "$tmp_project/.agents/skills/create-verification-skill" --dry-run
-  python3 "$cleanup_helper" --project-root "$tmp_project" \
-    --skill-dir "$tmp_project/.agents/skills/create-verification-skill"
-  npx --yes "skills@${skills_cli_version}" list --agent codex > "$tmp_home/installed-after-cleanup.txt"
-)
-
-if grep -Fq './.agents/skills/create-verification-skill' "$tmp_home/installed-after-cleanup.txt"; then
-  echo "FAIL: Skills CLI still discovers the removed project creator"
-  cat "$tmp_home/installed-after-cleanup.txt"
-  exit 1
-fi
-for skill in engineering-workflow codebase-investigation implementation-planning \
-  code-review test-reviewer writing-pr maintain-verification-skill technical-writing; do
-  if ! grep -Fq "./.agents/skills/$skill" "$tmp_home/installed-after-cleanup.txt"; then
-    echo "FAIL: Skills CLI lost runtime skill $skill after creator cleanup"
-    exit 1
-  fi
-done
 
 (
   cd "$tmp_project"
@@ -189,4 +195,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 191 abilities, installs cookbook dependencies, and retains engineering-workflow runtime skills after creator cleanup"
+echo "OK: Skills CLI ${skills_cli_version} discovers 184 abilities and installs cookbook dependencies"

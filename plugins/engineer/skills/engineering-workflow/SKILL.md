@@ -3,7 +3,7 @@ name: engineering-workflow
 disable-model-invocation: true
 description: "Coordinate scoped engineering work from investigation through implementation, review, verification, and handoff."
 metadata:
-  requires: "codebase-investigation,implementation-planning,code-review,test-reviewer,writing-pr,maintain-verification-skill,technical-writing"
+  requires: "implementation-planning,test-reviewer,writing-pr,create-verification-skill"
 ---
 
 # Engineering Workflow
@@ -48,7 +48,13 @@ For multi-step work, record the required steps and the evidence that closes each
 
 ## 2. Build the evidence base
 
-Inspect the smallest relevant set of guidance, source, callers, consumers, tests, configuration, commands, and runtime boundaries. Use the `codebase-investigation` skill when the request needs a focused explanation of current behavior, historical rationale, or change impact. Keep current executable behavior separate from historical records, supported inference, hypotheses, and unknowns.
+Inspect the smallest relevant set of guidance, source, callers, consumers, tests, configuration, commands, and runtime boundaries. For an investigation, trace the entry point to the observable result. Cite a decision record, commit, or discussion for historical rationale. Label inferred intent and distinguish source inspection from observed runtime behavior.
+
+Load a standard operating procedure only when the request calls for it. Follow the project's own conventions where they apply.
+
+- [Complexity review](references/complexity-review.md) for repeated scans, rendering costs, or N+1 queries.
+- [Structured logging](references/structured-logging.md) for event fields, correlation across services and jobs, or redaction.
+- [Multi-agent architecture](references/multi-agent-architecture.md) for designing a persistent product with multiple agents. This does not authorize session delegation.
 
 For a plan or material implementation choice, invoke `implementation-planning` when repository inspection, caller usage, risk tracing, or verification design is needed. Keep the plan proportional to the request. Use a disposable local experiment only when a material choice cannot be resolved from source and the experiment can run within the existing authority. A plan or experiment does not authorize implementation or production readiness.
 
@@ -77,25 +83,29 @@ Use the accepted behavior and the repository's current design as the contract. P
 
 ### Documentation work
 
-Invoke `technical-writing` when technical documentation is part of the requested deliverable. Verify commands, symbols, versions, examples, and expected results against current sources. Use disposable or explicitly read-only state for runnable examples. Do not change product code or configuration to make documentation pass.
+When technical documentation is part of the requested deliverable, verify commands, symbols, versions, examples, and expected results against current sources. Use disposable or explicitly read-only state for runnable examples. Do not change product code or configuration to make documentation pass.
 
 ### Project-specific verification
 
-Load `verifier/SKILL.md` from the project's local skill directory when present. Select checks from the current task's acceptance criteria and changed interfaces. Run the actual UI, CLI, API, or other user path against the intended build in disposable state. Existing end-to-end tests can provide this interaction when they exercise the affected boundary. Require actual results, not just loaded instructions or a delegate's acknowledgment.
+Load the project's `verifier/SKILL.md` when present. If the client does not list it, check the configured project roots, `.claude/skills/verifier/`, and `.agents/skills/verifier/` before concluding it is absent. Report discovery problems and use any applicable checks you can run directly.
+
+Select checks from the current task's acceptance criteria and changed interfaces. Run the actual UI, CLI, API, or other user path against the intended build in disposable state. Existing end-to-end tests can provide this interaction when they exercise the affected boundary. Require actual results, not just loaded instructions or a delegate's acknowledgment.
 
 Link each material acceptance criterion to its expected result, observed result, and reviewable artifact. For UI work, capture and inspect screenshots and/or video of the relevant states and interactions. For other interfaces, retain commands, responses, exit status, and resulting state as appropriate. A green build or health response alone does not prove the user path.
 
 Correct failures within the implementation task's authority, then rerun the failed path and affected checks. Preserve the intended behavior when the product fails. Report product failures, stale verification instructions, broken drivers, environment blockers, and unrun paths separately. Never weaken an expectation to make the result pass.
 
-Invoke `maintain-verification-skill` only when existing verifier instructions or owned drivers need correction. Verifier setup is a separate task: when no verifier is present, use sufficient existing project checks and report missing proof. Create one when the user requests that scope. Optional skills, skill packs, and formal methods are not prerequisites for executing available checks, and missing optional tools must not block them.
+Invoke `create-verification-skill` to correct an existing verifier only when its instructions or owned drivers are stale. Verifier setup is a separate task: when no verifier is present, use sufficient existing project checks and report missing proof. Create one when the user requests that scope. Optional skills, skill packs, and formal methods are not prerequisites for executing available checks, and missing optional tools must not block them.
 
-Confirm that the process, binary, or served asset used for proof includes the change. Preserve evidence before cleaning up resources created by the run. Do not use shared or production state for local proof. The workflow and generated verifier must run without the creator remaining installed.
+Confirm that the process, binary, or served asset used for proof includes the change. Preserve evidence before cleaning up resources created by the run. Do not use shared or production state for local proof. The generated verifier must run without `create-verification-skill` installed; that skill is needed only to create or update a verifier.
 
 ## 4. Review and verify
 
 Run the narrowest existing project checks that prove the requested behavior, plus checks required by repository policy. Use disposable data and an isolated or proven read-only environment.
 
-Invoke `code-review` when the user asks for a code review or the change has concrete risk that warrants a separate review. Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
+For a requested review or a change with concrete risk, review the diff inline, use an available host reviewer, or delegate when authorized. Confirm the comparison base and trace changed behavior through its callers. Rank findings by impact and give the location, trigger, consequence, and smallest correction for each. Separate unverified risks from demonstrated defects.
+
+Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
 
 Use a reviewer who did not write the change when independent review is requested or needed. Require each delegate's actual result before treating its work as complete. The main agent inspects the resulting change set, resolves material defects, and verifies any corrections.
 
@@ -132,6 +142,5 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill engineering-workflow \
-  codebase-investigation implementation-planning code-review test-reviewer \
-  writing-pr maintain-verification-skill technical-writing
+  implementation-planning test-reviewer writing-pr create-verification-skill
 ```

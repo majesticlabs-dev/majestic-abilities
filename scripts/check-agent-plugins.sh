@@ -382,8 +382,8 @@ for plugin_dir in plugin_dirs:
                 fail(f"cannot resolve symlink {path}: {error}")
 
 standalone_count = len(plugin_skill_files) - len(plugin_cookbook_files)
-if standalone_count != 180:
-    fail(f"expected 180 standalone plugin skills, found {standalone_count}")
+if standalone_count != 173:
+    fail(f"expected 173 standalone plugin skills, found {standalone_count}")
 if len(plugin_cookbook_files) != 9:
     fail(f"expected 9 plugin-hosted cookbooks, found {len(plugin_cookbook_files)}")
 for obsolete_directory in (root / "cookbooks", root / "skills"):
@@ -416,4 +416,3 @@ PY
 
 python3 scripts/check-skill-collisions.py
 python3 -m unittest discover -s scripts -p 'test_skill_collisions.py'
-python3 -m unittest discover -s scripts -p 'test_verification_creator_cleanup.py'
