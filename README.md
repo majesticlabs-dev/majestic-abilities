@@ -17,6 +17,7 @@ You can install:
 - [Install the Pi package](#install-the-pi-package)
 - [Install with the Skills CLI](#install-with-the-skills-cli)
 - [Browse the catalog](#browse-the-catalog)
+- [Upgrade existing installations](docs/catalog-upgrade.md)
 - [Cookbooks](#cookbooks)
 - [Engineering workflow guide](#engineering-workflow-guide)
 - [Explicit Invocation](#explicit-invocation)
@@ -188,7 +189,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 The catalog contains 160 skills plus nine cookbooks. Two repository-operating skills bring the Skills CLI inventory to 171 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
-For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
+For Cloudflare, see the [migration guide](docs/catalog-upgrade.md#cloudflare) and [Cloudflare's own skills](https://github.com/cloudflare/skills).
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -239,7 +240,7 @@ Each cookbook lives in the plugin that owns its primary user trigger and output.
 
 ## Engineering workflow guide
 
-Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, create a project verifier, and run engineering tasks.
+Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, [upgrade a 5.x Skills CLI project](docs/engineering-workflow.md#upgrade-from-engineer-5x), create a project verifier, and request specialized reviews.
 
 ## Explicit Invocation
 
