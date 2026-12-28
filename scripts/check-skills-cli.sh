@@ -52,19 +52,25 @@ for skill in \
   fi
 done
 
+workflow_skills=(engineering-workflow implementation-planning test-reviewer writing-pr create-verification-skill)
 install_skills=(
   plugin-release session-handoff sort-hat
-  engineering-workflow implementation-planning test-reviewer writing-pr
-  create-verification-skill statechart
+  "${workflow_skills[@]}" statechart
   scannable session-recall daily-project-review video-production
   og-images benchmark-optimization project-wiki
 )
 
 (
   cd "$tmp_project"
+  # Reproduce a shared project override left behind by an Engineer 5.x install.
+  mkdir -p "$tmp_home/legacy/skills/code-review"
+  printf '%s\n' '---' 'name: code-review' 'description: Legacy project reviewer.' '---' \
+    > "$tmp_home/legacy/skills/code-review/SKILL.md"
+  npx --yes "skills@${skills_cli_version}" add "$tmp_home/legacy" \
+    --skill code-review --agent claude-code codex --yes >/dev/null
   npx --yes "skills@${skills_cli_version}" add "$source_ref" \
     --skill "${install_skills[@]}" \
-    --agent codex \
+    --agent codex claude-code \
     --copy \
     --yes >/dev/null
 )
@@ -75,6 +81,34 @@ for skill in "${install_skills[@]}"; do
     exit 1
   fi
 done
+
+(
+  cd "$tmp_project"
+  for skill in "${workflow_skills[@]}" code-review; do
+    if [ ! -f ".claude/skills/$skill/SKILL.md" ]; then
+      echo "FAIL: Skills CLI did not install $skill for Claude Code" >&2
+      exit 1
+    fi
+  done
+  for procedure in complexity-review structured-logging multi-agent-architecture; do
+    if [ ! -s ".agents/skills/engineering-workflow/references/$procedure.md" ]; then
+      echo "FAIL: engineering-workflow is missing $procedure" >&2
+      exit 1
+    fi
+  done
+
+  # Test migration and optional creator removal without disturbing the Codex copies.
+  cp skills-lock.json "$tmp_home/before-removal.json"
+  for skill in code-review create-verification-skill; do
+    npx --yes "skills@${skills_cli_version}" remove "$skill" --agent claude-code --yes >/dev/null
+    if [ -e ".claude/skills/$skill" ] || [ -L ".claude/skills/$skill" ] || [ ! -f ".agents/skills/$skill/SKILL.md" ]; then
+      echo "FAIL: expected to remove $skill only for Claude Code" >&2
+      exit 1
+    fi
+  done
+  cmp "$tmp_home/before-removal.json" skills-lock.json
+  echo "OK: installed workflow procedures and preserved other agents during scoped removal"
+)
 
 # Check that the optional crop helper ships without requiring ImageMagick here.
 sh -n "$tmp_project/.agents/skills/og-images/scripts/preview.sh"

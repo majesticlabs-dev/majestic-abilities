@@ -91,6 +91,7 @@ resource "hcloud_server" "app" {
       - docker.io
       - docker-compose-v2
 
+    groups: [docker]
     users:
       - name: deploy
         groups: docker, sudo

@@ -58,6 +58,14 @@ class CatalogTests(unittest.TestCase):
         path.write_text("---\nname: check\nname: other\ndescription: Check files.\n---\n")
         self.assertTrue(any("duplicate key" in e for e in self.errors()))
 
+    def test_linked_worktree_is_separate_but_stray_skills_still_fail(self):
+        self.skill("plugins/core/skills/check", "Check files.")
+        self.skill(".worktrees/review/plugins/core/skills/check", "Check files.")
+        (self.root / ".worktrees/review/.git").write_text("gitdir: ../../.git/worktrees/review\n")
+        self.assertEqual([], self.errors())
+        self.skill(".worktrees/stray", "Stray skill.")
+        self.assertTrue(any(".worktrees/stray" in e for e in self.errors()))
+
     def test_unknown_location_is_rejected(self):
         self.skill("other/check", "Check files.")
         self.assertTrue(any("outside a recognized" in e for e in self.errors()))

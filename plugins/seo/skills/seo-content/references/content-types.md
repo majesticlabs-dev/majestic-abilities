@@ -65,7 +65,7 @@ Best for "what is" queries.
 
 Shape:
 
-1. 40-60 word definition
+1. Concise definition in the reader’s terms
 2. plain-English explanation
 3. example
 4. why it matters
