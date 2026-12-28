@@ -41,3 +41,12 @@ The [Rails feature cookbook](../plugins/rails/skills/rails-feature/SKILL.md#inst
 | `simplicity-reviewer`, `rails-refactorer` | Use Engineer's `code-simplifier` for behavior-preserving simplification. |
 | `dhh-rails-style`, `layered-rails`, `ruby-coder`, `rails-lint` | Follow the application's architecture, style guide, and configured lint commands. |
 | Other framework and gem-specific guides | Use the documentation for the version in the application's lockfile. There is no direct replacement for every former skill. |
+
+## Product
+
+| Former skill | Current entry point |
+| --- | --- |
+| `feature-brief` | Ask `product-requirements` for a one-page brief when the direction is undecided. Use the engineering handoff only after approval. |
+| `product-validation` | Use `brainstorm-product` for a discovery sprint and evidence-based verdict. |
+| `north-star-metric`, `lifecycle-retention`, `pricing-strategy` | Call `product-planning` by name for the [metric, retention, or pricing procedure](../plugins/product/skills/product-planning/references/decisions.md). |
+| `product-decision-alignment`, `stakeholder-conversation-roleplay` | Call `product-planning` for decision alignment or a stakeholder rehearsal. |

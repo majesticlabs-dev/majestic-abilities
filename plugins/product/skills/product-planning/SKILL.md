@@ -1,9 +1,12 @@
 ---
 name: product-planning
+disable-model-invocation: true
 description: Prioritize product opportunities and build an evidence-based Now, Next, Later roadmap with tradeoffs, confidence, and a not-doing list.
 ---
 
 # Product Planning
+
+Standard operating procedure for prioritization and roadmap communication. If the team has its own prioritization method or roadmap format, follow it. Use the steps below only where it is silent.
 
 ## Boundary
 
@@ -25,7 +28,7 @@ Own prioritization and roadmap communication. Do not turn a score into an automa
 5. Make the priority decision with strategic fit, risk, sequencing, and optionality alongside score.
 6. Group selected work into outcome themes.
 7. Place work in Now, Next, or Later as confidence horizons, not promised dates.
-8. Publish audience-appropriate views, dependencies, a not-doing list, and review triggers.
+8. Draft audience-appropriate views, dependencies, a not-doing list, and review triggers. Confirm authorization before sharing.
 
 ## Output
 
@@ -45,3 +48,5 @@ Own prioritization and roadmap communication. Do not turn a score into an automa
 ## Reference
 
 Use [planning-methods.md](references/planning-methods.md) for scoring and roadmap worksheets.
+
+For a single planning question, use just the relevant [decision procedure](references/decisions.md) for metrics, retention, pricing, alignment, or rehearsal. Skip the roadmap when it is outside the request.

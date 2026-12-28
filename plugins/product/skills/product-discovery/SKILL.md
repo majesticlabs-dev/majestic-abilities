@@ -7,7 +7,7 @@ description: Plan and synthesize customer interviews, map product assumptions, a
 
 ## Boundary
 
-Own discovery research, synthesis, and assumption framing. Stop at prioritized assumptions and evidence gaps; `product-validation` owns executable demand tests and the proceed, sharpen, or pause verdict. Do not treat interviews as market proof, lead participants, or jump from feature requests to requirements.
+Own discovery research, synthesis, and assumption framing. Stop at prioritized assumptions and evidence gaps. Demand tests and proceed or pause verdicts are out of scope. Do not treat interviews as market proof, lead participants, or jump from feature requests to requirements.
 
 ## Required Inputs
 

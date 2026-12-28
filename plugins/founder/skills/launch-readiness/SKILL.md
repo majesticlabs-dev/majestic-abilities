@@ -5,7 +5,7 @@ description: "Check an existing launch plan's ownership, fulfillment, support, s
 
 # Launch Readiness
 
-Use this skill for a blunt preflight decision on an existing launch plan. Do not create thirty-day schedules, acquisition campaigns, forecasts, copy decks, entity-selection advice, or legal templates. Use `product-validation` before this review when demand itself is still the unresolved question. Use `launch-legal-checklist` for a general-information inventory of legal unknowns; neither skill replaces qualified counsel.
+Use this skill for a blunt preflight decision on an existing launch plan. Do not create thirty-day schedules, acquisition campaigns, forecasts, copy decks, entity-selection advice, or legal templates. If demand is unresolved, identify the target segment and require evidence of a concrete commitment before treating demand as proven. Use `launch-legal-checklist` for a general-information inventory of legal unknowns; neither skill replaces qualified counsel.
 
 ## Required Inputs
 
