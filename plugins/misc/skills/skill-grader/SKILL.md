@@ -1,6 +1,6 @@
 ---
 name: skill-grader
-description: "Evaluate skill executions from transcripts and outputs; identify unsupported claims and evidence-backed skill changes."
+description: "Grade a skill run against its criteria, or audit whether a skill helped across sessions, from transcripts and outputs. Use when checking a skill run, reviewing eval transcripts, or deciding what to change in a skill."
 ---
 
 # Skill Grader
@@ -127,7 +127,7 @@ otherwise continue
 
 ## Outputs
 
-Exact top-level schemas:
+Emit one JSON object. Choose one permitted `terminal_status` from the alternatives shown, replace the example counts, and include empty arrays when there are no records.
 
 ```json
 {"mode":"execution_grade","terminal_status":"COMPLETE|NOT_GRADED","boundary":{},"expectations":[],"summary":{"passed":0,"failed":0,"unverifiable":0,"total":0,"pass_rate":null,"verified_rate":null},"claims":[],"evaluation_feedback":[],"limitations":[]}
@@ -137,4 +137,12 @@ Exact top-level schemas:
 {"mode":"effectiveness_audit","terminal_status":"COMPLETE|INCONCLUSIVE|NOT_GRADED","sample":{"conversations_analyzed":0,"time_range":"","selection_method":"","included":[],"excluded":[],"limitations":[]},"conversations":[],"results":{"passed":0,"failed":0,"unverifiable":0,"not_graded":0,"total":0},"effectiveness":[],"findings":[],"proposals":[]}
 ```
 
-Effectiveness=`verified_improvement|verified_harm|verified_no_effect|inconclusive|not_observed`, with evidence+rationale. Preserve legacy `evidence` arrays.
+- Put criterion records in `expectations` and material claim records in `claims`. Use `boundary` for the execution evidence scope.
+- For audits, report sample selection and limits in `sample`. Each `conversations` item includes `id`, `boundary`, `expectations`, `summary`, `verdict`, `claims`, `skill_sets`, `assessments`, and `evaluation_feedback`. Reconcile the conversation count with `sample.conversations_analyzed` and `results.total`.
+- Each `effectiveness` entry names the skill, verdict, evidence, and rationale. Use `verified_improvement`, `verified_harm`, `verified_no_effect`, `inconclusive`, or `not_observed`. Lack of evidence is insufficient to verify no effect.
+
+## Export to Anthropic skill-creator
+
+Only export a single execution when requested. Follow the target version's [grading.json schema](https://github.com/anthropics/skills/blob/main/skills/skill-creator/references/schemas.md#gradingjson). It expects expectation `text`, boolean `passed` and string `evidence`, plus a reconciled summary. Include only observed metrics and timing. Keep the native grade intact.
+
+An unverifiable criterion or claim has no faithful boolean value. Report the missing evidence and withhold a complete boolean export until resolved. Never silently drop criteria, count unknowns as failures, or change the denominator. For one pass and one unknown, the native grade has total 2, pass rate 0.5 and verified rate 0.5.

@@ -1,29 +1,23 @@
 {
   "name": "majestic-misc",
-  "version": "5.0.2",
-  "description": "Portable capabilities for actionable communication, lessons learned, visual explanations, execution grading, and skill design.",
+  "version": "6.0.0",
+  "description": "Portable capabilities for grading skill executions and designing Agent Skills.",
   "author": {
     "name": "Majestic Labs"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": [
-    "skills",
-    "communication",
-    "meta"
-  ],
+  "keywords": ["skills", "evaluation", "meta"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Misc",
-    "shortDescription": "Communication, lessons learned, and skill-design skills.",
-    "longDescription": "Portable capabilities for actionable communication, lessons learned, visual explanations, execution grading, and skill design.",
+    "shortDescription": "Skill grading and skill design.",
+    "longDescription": "Portable capabilities for grading skill executions and designing Agent Skills.",
     "developerName": "Majestic Labs",
     "category": "Productivity",
     "capabilities": ["Skills"],
     "defaultPrompt": [
-      "Extract lessons from this completed work.",
       "Improve this skill structure.",
-      "Make this answer more actionable.",
-      "Show this architecture as a diagram."
+      "Grade this skill run from its transcript."
     ]
   }
 }

@@ -98,3 +98,11 @@ Install [`marketing-plan` with `social-content`](../plugins/marketing/skills/mar
 | --- | --- |
 | `premortem` | Ask `devils-advocate` for a [premortem](../plugins/reasoning/skills/devils-advocate/SKILL.md#premortem-mode) on a chosen plan. |
 | `decision-retrospective` | Call `retrospective` for a [decision review](../plugins/reasoning/skills/retrospective/SKILL.md#decision-review) using the record available at the time. |
+
+## Misc
+
+| Former skill | Current entry point |
+| --- | --- |
+| `lessons-learned` | Ask Reasoning's `retrospective` for [completed work](../plugins/reasoning/skills/retrospective/SKILL.md#completed-work) and provide outcome evidence. |
+| `actionable-communication` | Put the desired response style in project instructions or the request. Ask for the result first, ordered actions, prerequisites, and verification. |
+| `show-me` | Ask directly for a diagram, call tree, or focused diff. Specify the question and require unknown relationships to be marked. |

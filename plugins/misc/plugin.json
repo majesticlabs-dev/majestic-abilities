@@ -1,15 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-misc",
-  "version": "5.0.2",
-  "description": "Portable capabilities for actionable communication, lessons learned, visual explanations, execution grading, and skill design.",
+  "version": "6.0.0",
+  "description": "Portable capabilities for grading skill executions and designing Agent Skills.",
   "author": {
     "name": "Majestic Labs"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": [
-    "skills",
-    "communication",
-    "meta"
-  ]
+  "keywords": ["skills", "evaluation", "meta"]
 }
