@@ -181,13 +181,13 @@
     {
       "name": "majestic-writing",
       "source": "./plugins/writing",
-      "description": "Draft, revise, and audit prose and technical documentation: voice capture, brand voice, copy editing, direct response, and Minto structure.",
-      "version": "5.1.1",
+      "description": "Write and revise prose: voice design and capture, editing and review, headlines, and scannable formatting that keeps the wording.",
+      "version": "6.0.0",
       "category": "writing",
       "keywords": [
         "writing",
         "editing",
-        "copy"
+        "voice"
       ]
     }
   ]

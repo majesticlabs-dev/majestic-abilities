@@ -73,3 +73,11 @@ Reinstall [`seo-operator` and its seven dependencies](../plugins/seo/skills/seo-
 | `keyword-strategist`, `structure-architect`, `buyer-journey-mapper` | Ask `seo-audit` to [map the task to canonical pages and internal links](../plugins/seo/skills/seo-audit/references/page-reviews.md). |
 | `eeat-analyzer`, `behavioral-seo`, `snippet-hunter`, `geo-content-optimizer` | Review evidence and behavior with `seo-audit`. Use `seo-content` for a rewrite. |
 | `analyst-positioning`, `review-management`, `press-release-aeo` | Use the optional page review for independent claims, reviews, and announcement sources. Outreach and publication remain separate. |
+
+## Writing
+
+| Former skill | Current entry point |
+| --- | --- |
+| `brand-voice`, `style-forensics`, `style-writer` | Choose design, report only, or apply in `voice-dna-kit`. Capture an existing voice from representative samples. |
+| `copy-editor` | Ask `prose-reviser` for findings only to leave the source unchanged. |
+| `minto-pyramid`, `technical-writing`, `content-writer`, `direct-response-copy` | Ask `prose-reviser` for [format-specific checks](../plugins/writing/skills/prose-reviser/references/editorial-checks.md) on a draft. For new writing, provide a brief directly or apply an existing voice profile. |
