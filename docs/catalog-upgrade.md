@@ -81,3 +81,13 @@ Reinstall [`seo-operator` and its seven dependencies](../plugins/seo/skills/seo-
 | `brand-voice`, `style-forensics`, `style-writer` | Choose design, report only, or apply in `voice-dna-kit`. Capture an existing voice from representative samples. |
 | `copy-editor` | Ask `prose-reviser` for findings only to leave the source unchanged. |
 | `minto-pyramid`, `technical-writing`, `content-writer`, `direct-response-copy` | Ask `prose-reviser` for [format-specific checks](../plugins/writing/skills/prose-reviser/references/editorial-checks.md) on a draft. For new writing, provide a brief directly or apply an existing voice profile. |
+
+## Marketing
+
+Install [`marketing-plan` with `social-content`](../plugins/marketing/skills/marketing-plan/SKILL.md#installation). Call `editorial-planning`, `newsletter-editorial`, or `growth-experimentation` by name for a separate procedure. The cookbook and social skill only prepare plans and drafts.
+
+| Former skill | Current entry point |
+| --- | --- |
+| `market-research`, `brand-naming`, `offer-design` | Ask `brand-positioning` for the relevant [research, naming, or offer procedure](../plugins/marketing/skills/brand-positioning/references/positioning-decisions.md). |
+| `content-repurposing` | Give `social-content` the source asset and requested platform. |
+| `community-participation` | Use the community route and [rule check](../plugins/sales/skills/first-customers/references/rule-verification.md) in Sales' `first-customers` cookbook. |

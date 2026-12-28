@@ -1,13 +1,16 @@
 ---
 name: growth-experimentation
-description: Run controlled marketing experiments that produce keep, discard, or inconclusive decisions and a reusable evidence playbook.
+disable-model-invocation: true
+description: Design a controlled marketing experiment or evaluate supplied results against a predefined decision rule.
 ---
 
 # Growth Experimentation
 
+Standard operating procedure for a marketing experiment. If the team has its own experiment process or template, follow it. Use the steps below only where it is silent.
+
 ## Boundary
 
-Own the learning loop, not external platform configuration. Do not call a winner from inadequate evidence or test deceptive claims, hidden material terms, false urgency, forced continuity, exploitative targeting, discriminatory treatment, or unnecessary personal-data collection.
+Return a plan or analyze supplied results. Do not launch, configure, or spend. Do not call a winner from inadequate evidence or test deceptive claims, hidden material terms, false urgency, forced continuity, exploitative targeting, discriminatory treatment, or unnecessary personal-data collection.
 
 ## Required Inputs
 
@@ -20,10 +23,10 @@ Own the learning loop, not external platform configuration. Do not call a winner
 
 1. Write: if X changes for Y, Z should change because R.
 2. Choose one primary variable and document unavoidable differences.
-3. Define control, variants, assignment, measurement, sample, duration, and contamination risks.
-4. Set a minimum meaningful effect and decision rules appropriate to volume and stakes.
-5. Run without opportunistic peeking or changing the outcome definition.
-6. Classify as keep, discard, or inconclusive and explain uncertainty.
+3. Specify control, variants, assignment method and unit, primary outcome, denominator, observation window, and contamination risks.
+4. Before launch, fix the minimum meaningful effect, required sample based on the baseline, stopping rule, guardrails, and decision criteria. Record unresolved inputs.
+5. For supplied results, check assignment, missing data, exposure, and deviations from the plan. Do not stop early for a promising interim result.
+6. Apply the agreed rule and explain uncertainty. Report keep, discard, or inconclusive. Treat underpowered or compromised comparisons as inconclusive and uncontrolled trends as descriptive. Leave the verdict pending for plans.
 7. Promote durable findings into a playbook with scope, caveats, and a retest trigger.
 
 ## Output
