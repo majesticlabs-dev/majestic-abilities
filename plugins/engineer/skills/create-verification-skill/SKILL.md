@@ -26,11 +26,13 @@ A request to create the verifier authorizes its local files and safe, disposable
 
 ## 2. Write the project skill
 
-Use the project's existing local skill directory, or, when none is configured, `.claude/skills/verifier/SKILL.md` for Claude Code and `.agents/skills/verifier/SKILL.md` for Codex and other clients that read it. When the project uses both, keep one `verifier/` directory and symlink the other to it. Set frontmatter `name: verifier`. Its description must tell the agent to use it to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
+1. Identify the target clients. Default to `.claude/skills/verifier/SKILL.md` for Claude Code and `.agents/skills/verifier/SKILL.md` for Codex. Use a configured project skill root only if the target client discovers it.
+2. Inspect both locations and any configured root before writing. Preserve existing checks and resources. If two independent verifiers exist, leave both intact until you know which one to maintain.
+3. Keep one source directory. If a target client cannot see it, create a directory symlink at that client's missing `verifier/` path. For example, `.claude/skills/verifier` can point to `../../.agents/skills/verifier`. Leave occupied paths intact.
+
+Set frontmatter `name: verifier`. Its description must tell the agent to verify changed behavior and capture evidence before reporting engineering work complete. Keep it usable without this creator or a fixed harness.
 
 In Claude Code, check for a recipe at `.claude/skills/verify/` or `.claude/skills/run-*/` and reuse its launch steps instead of rediscovering them.
-
-Inspect an existing verifier before editing it. Preserve supported checks and resources unless the requested change authorizes their replacement. Do not rename the catalog's `create-verification-skill`; `verifier` is the name of its generated project skill.
 
 Include the project-specific instructions needed to perform this loop:
 
@@ -78,11 +80,17 @@ Inspect or install additional skills only when requested or when a specific proo
 
 Disclose new dependencies and external side effects before actions that need additional authority. Preserve existing authorization. Keep assessment findings separate from evidence produced by running the software.
 
-Do not remove this creator, other skills, or lock entries unless the user asks. For a project installation made with the skills CLI, use `npx skills remove create-verification-skill`.
+Keep the creator installed for workflow maintenance. Remove it only at the user's request. A generated verifier still runs without the creator, but the workflow needs it reinstalled to make repairs.
+
+1. Confirm the target project, agent, and source against `skills-lock.json` and the installed files. Stop if ownership is unclear, local edits would be lost, or another client depends on a path that would be removed.
+2. Limit Skills CLI removal to the requested agent. For a Claude Code project install, run `npx skills remove create-verification-skill --agent claude-code` from the project root.
+3. Check that the generated verifier, other installations, and their lock entries remain intact.
 
 ## 5. Validate and deliver
 
-Validate the generated frontmatter and referenced commands, paths, and prerequisites. Then use the generated instructions on a representative disposable workflow: identify the build, perform the interaction, compare the result, capture and inspect evidence, and verify cleanup. Check that an unmet expectation or absent evidence would produce a failed or blocked result, not a success claim.
+After creation or maintenance, validate the frontmatter, commands, paths, and prerequisites. In a fresh project session for each target client, confirm its skill list includes the intended local `verifier`. Report any client you could not check as unverified.
+
+Use the generated instructions on a representative disposable workflow. Identify the build, perform the interaction, compare the result, capture and inspect evidence, and verify cleanup. Check that an unmet expectation or absent evidence would produce a failed or blocked result.
 
 Report skill validation separately from product verification. A working verifier may expose a product defect. A missing environment, driver, expectation, or artifact leaves the affected proof blocked. Do not describe instructions that have not run as runtime-validated, or one representative run as full project coverage.
 

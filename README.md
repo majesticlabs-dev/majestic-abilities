@@ -238,7 +238,7 @@ Each cookbook lives in the plugin that owns its primary user trigger and output.
 
 ## Engineering workflow guide
 
-Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, create a project verifier, and run engineering tasks.
+Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, [upgrade a 5.x Skills CLI project](docs/engineering-workflow.md#upgrade-from-engineer-5x), create a project verifier, and request specialized reviews.
 
 ## Explicit Invocation
 

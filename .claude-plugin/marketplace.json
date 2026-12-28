@@ -60,7 +60,7 @@
       "name": "majestic-engineer",
       "source": "./plugins/engineer",
       "description": "Coordinate engineering workflows, create and update project verification skills, and plan, review tests, simplify, model, and benchmark software changes.",
-      "version": "6.0.0",
+      "version": "6.0.1",
       "category": "engineer",
       "keywords": [
         "engineering",
