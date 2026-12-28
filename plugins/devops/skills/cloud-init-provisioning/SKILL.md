@@ -5,7 +5,7 @@ description: "Bootstrap virtual machines with cloud-init user data and first-boo
 
 # Cloud-Init Provisioning
 
-Examples assume an Ubuntu or Debian host unless stated otherwise. Adapt package managers, service names, and SSH paths for the selected image.
+Package examples target Ubuntu 24.04. Adapt package managers, service names, and SSH paths for the selected image.
 
 ## Package Installation
 
@@ -43,6 +43,8 @@ packages:
 ```
 
 ## SSH Hardening
+
+Confirm a working non-root account with an authorized key and sudo access before disabling root login. When provisioning, include that account in the same [cloud-config](https://docs.cloud-init.io/en/latest/reference/modules.html#users-and-groups).
 
 ```yaml
 #cloud-config
