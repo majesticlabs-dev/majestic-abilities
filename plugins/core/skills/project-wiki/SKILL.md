@@ -1,6 +1,6 @@
 ---
 name: project-wiki
-description: "Create, update, query, or audit a project wiki of decisions, how-to guides, and recurring pitfalls grounded in repository sources."
+description: "Derive design principles from project decisions, or create, update, query, and audit a project wiki of decisions, how-to guides, and recurring pitfalls grounded in repository sources."
 ---
 
 # Project Wiki
@@ -20,6 +20,16 @@ If setup is requested and no location exists, start with `docs/wiki/index.md`. G
 3. **Update the closest topic.** Use a stable title and link the evidence next to the claim. For a decision, include its date, rationale, consequences, and what it supersedes. For a procedure, include prerequisites, steps, and the observable result. For a pitfall, pair the symptom with the verified cause, remedy, and check.
 4. **Keep navigation current.** Update the index and affected cross-links. Follow the existing history convention. In a new wiki, append a dated summary with a topic link to `log.md` for each substantive update. Preserve prior decisions as history when practice changes.
 5. **Verify the written result.** Follow links from the index through the changed page to its sources. Check examples against the current project and run its documentation checks when available. Report the changed paths and any unverified claims.
+
+## Derive design principles
+
+Use this when asked which tradeoffs should guide future decisions. Return the principles in the answer unless the user requests a wiki update.
+
+1. **Trace a real choice.** Link the decision and its rationale. Identify the alternative the team gave up and why. Repeated code patterns alone establish a convention. Label an inferred rule `Proposed` and use `Adopted` only when a project source explicitly supports the rule.
+2. **Write a rule that changes a choice.** State when it applies, what to favor, what cost to accept, and why. Name an exception or a case outside its scope. Drop slogans that favor every option.
+3. **Check the boundary.** Apply the rule to a different decision and look for a counterexample. Label hypothetical cases. Narrow the rule or surface a conflict when the evidence disagrees. Record what would cause the team to revise or retire it.
+
+For example, a team that chose explicit row errors over a faster invoice import might propose “Account for every submitted row, even when validation takes longer.” A preview may sample rows if it clearly reports that scope. The final import must account for the whole file.
 
 ## Answer a question
 

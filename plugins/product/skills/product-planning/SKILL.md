@@ -1,16 +1,18 @@
 ---
 name: product-planning
 disable-model-invocation: true
-description: Prioritize product opportunities and build an evidence-based Now, Next, Later roadmap with tradeoffs, confidence, and a not-doing list.
+description: Map project goals to measurable subsystem outcomes, prioritize product opportunities, or build an evidence-based Now, Next, Later roadmap with tradeoffs, confidence, and a not-doing list.
 ---
 
 # Product Planning
 
-Standard operating procedure for prioritization and roadmap communication. If the team has its own prioritization method or roadmap format, follow it. Use the steps below only where it is silent.
+Standard operating procedure for setting goals, prioritizing opportunities, and communicating a roadmap. Follow the team's own methods and templates where available.
 
 ## Boundary
 
-Own prioritization and roadmap communication. Do not turn a score into an automatic verdict or make unsupported delivery promises.
+For a single planning question, use just the relevant [decision procedure](references/decisions.md) for project and subsystem goals, metrics, retention, pricing, alignment, or rehearsal. Skip the roadmap inputs and deliverables below when they fall outside the request.
+
+For prioritization and roadmap communication, do not turn a score into an automatic verdict or make unsupported delivery promises.
 
 ## Required Inputs
 
@@ -48,5 +50,3 @@ Own prioritization and roadmap communication. Do not turn a score into an automa
 ## Reference
 
 Use [planning-methods.md](references/planning-methods.md) for scoring and roadmap worksheets.
-
-For a single planning question, use just the relevant [decision procedure](references/decisions.md) for metrics, retention, pricing, alignment, or rehearsal. Skip the roadmap when it is outside the request.

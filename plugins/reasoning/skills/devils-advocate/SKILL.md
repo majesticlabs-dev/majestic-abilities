@@ -1,6 +1,6 @@
 ---
 name: devils-advocate
-description: "Pressure-test an open decision, grill the user about tradeoffs, or run a premortem to find failure modes and safeguards for a chosen plan before execution."
+description: "Pressure-test an open decision with critique or empirical research, grill the user about tradeoffs, or run a premortem to find failure modes and safeguards for a chosen plan before execution."
 ---
 
 # Devil's Advocate
@@ -9,6 +9,7 @@ Test the strongest version of a proposal and identify what would change the reco
 
 ## Boundary
 
+- For a request to investigate whether a proposal works before committing to it, use [Empirical investigation](references/empirical-investigation.md) on its own.
 - For an open choice with meaningful cost or lock-in, compare options using the workflow below.
 - For a chosen plan with safeguards still open, go directly to [Premortem Mode](#premortem-mode). Preserve settled decisions.
 - Skip mechanical work, completed outcomes, and checks of whether finished analysis follows from its evidence.
@@ -83,7 +84,7 @@ Classify each objection as:
 - **Plausible:** credible but not yet verified
 - **Speculative:** possible but too weak to drive the decision
 
-State what evidence would confirm or refute every material plausible objection.
+State what evidence would confirm or refute every material plausible objection. When an accessible observation could change the choice, use [Empirical investigation](references/empirical-investigation.md) to resolve that claim within the user's scope. Put the findings in the resolution and keep a single pressure-test verdict.
 
 ### 5. Resolve the objections
 
