@@ -102,9 +102,9 @@ Pool size is per worker process, and the total across processes must fit under t
 | Mode | Connections per process |
 |------|-------------------------|
 | `threads: N` | `N + 2` (execution, plus polling and heartbeat) |
-| `fibers: N` | `3` to `5` regardless of N, since queries release connections between operations |
+| `fibers: N` | Start with 3 to 5 queue connections per process on Rails 7.2+ and measure pool waits. On Rails 7.1 usage can scale with the number of fibers. |
 
-6 processes running 50 slots each need roughly 312 connections in thread mode and roughly 18 in fiber mode. Treat these as estimates: long transactions and libraries that pin a connection push actual usage back toward the thread numbers.
+For Rails 7.2+, [Solid Queue’s sizing guidance](https://github.com/rails/solid_queue#configuration) gives a starting point of 312 queue connections for six 50-thread workers and 18 to 30 for six 50-fiber workers. Treat these as estimates: long transactions and libraries that pin a connection push actual usage back toward the thread numbers.
 
 ### Caveats
 
@@ -188,7 +188,6 @@ For a single server, add `plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]` to 
 class ExternalApiJob < ApplicationJob
   retry_on Net::OpenTimeout, wait: :polynomially_longer, attempts: 5
   discard_on ActiveJob::DeserializationError
-
 end
 ```
 
@@ -204,7 +203,7 @@ class ApplicationJob < ActiveJob::Base
 end
 ```
 
-The default is `false` through Rails 8.1; `load_defaults 8.2` turns it on. It is required when the queue has its own database.
+Check the application defaults and adapter. With a separate queue database, enqueue work that depends on a write only after it commits, using [Active Job deferral or an after-commit callback](https://guides.rubyonrails.org/active_job_basics.html#transactional-integrity-on-jobs). Test both commit and rollback.
 
 - Serialize tenant/actor context at enqueue and restore it in `perform`; `Current` is empty inside jobs.
 - Long iterations: `include ActiveJob::Continuable` and use `step` blocks with cursors (Rails 8.1+).
@@ -220,7 +219,7 @@ The default is `false` through Rails 8.1; `load_defaults 8.2` turns it on. It is
 | Threads for I/O-bound jobs | One kernel thread and one connection per in-flight request | Use `fibers:` for LLM, HTTP, and broadcast queues |
 | Fibers for CPU or long-transaction jobs | Blocks the reactor or pins a connection for the whole run | Keep a `threads:` worker for those queues |
 | `fibers:` without `isolation_level = :fiber` | Worker refuses to boot | Set it in `config/application.rb` and add the `async` gem |
-| Sizing the fiber pool at `fibers + 2` | Wastes connections | Start at 3 to 5 per worker process |
+| Sizing the fiber pool at `fibers + 2` | May overallocate on Rails 7.2+ | Measure pool waits under representative load |
 
 ## Output Format
 

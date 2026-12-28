@@ -81,6 +81,7 @@ resource "digitalocean_droplet" "app" {
     packages:
       - docker.io
       - docker-compose-v2
+    groups: [docker]
     users:
       - name: deploy
         groups: docker
@@ -97,11 +98,12 @@ resource "digitalocean_droplet" "app" {
 ### Template File
 
 ```yaml
-# templates/cloud-init.yaml
 #cloud-config
+# templates/cloud-init.yaml
 package_update: true
 packages:
   - docker.io
+groups: [docker]
 users:
   - name: ${username}
     groups: docker
@@ -221,6 +223,8 @@ cat /var/log/cloud-init-output.log
 ```
 
 ### Re-Run Cloud-Init for Testing
+
+Use a disposable VM only. This clears logs, reboots the machine and repeats first-boot actions, which can regenerate SSH host keys.
 
 ```bash
 sudo cloud-init clean --logs --reboot

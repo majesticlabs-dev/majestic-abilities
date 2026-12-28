@@ -1,6 +1,6 @@
 ---
 name: opentofu-iac
-description: "Build and maintain OpenTofu infrastructure, providers, state, plans, and modules."
+description: "Build and maintain OpenTofu infrastructure, including DigitalOcean and Cloudflare resources, provider configuration, plans, modules, and state."
 ---
 
 # OpenTofu Infrastructure as Code
@@ -53,7 +53,7 @@ OpenTofu is a community-driven, open-source fork of Terraform under MPL-2.0 lice
 ## OpenTofu-specific
 
 - **State and plan encryption:** built into OpenTofu. Existing unencrypted state needs an `unencrypted` method as `fallback` for the first apply; see [state-management.md](references/state-management.md).
-- **S3 locking:** use `use_lockfile = true` (OpenTofu 1.10+) instead of a DynamoDB table. To migrate, set both, run `tofu init -reconfigure`, apply once, then remove `dynamodb_table` and run `tofu init -reconfigure` again.
+- **S3 locking:** use `use_lockfile = true` (OpenTofu 1.10+) instead of a DynamoDB table. For a [staged migration](https://opentofu.org/docs/language/settings/backends/s3/), enable both locks and run `tofu init -reconfigure` on every workstation and CI runner. Confirm all writers use the S3 lock before removing `dynamodb_table`. Reinitialize each client after the change.
 - **Lockfile:** commit `.terraform.lock.hcl` so provider versions and checksums are reviewed.
 
 ## Detailed Reference
@@ -63,5 +63,5 @@ OpenTofu is a community-driven, open-source fork of Terraform under MPL-2.0 lice
 - [post-provisioning.md](references/post-provisioning.md) - bin/setup-server scripts for post-infra, pre-deployment setup
 - [state-management.md](references/state-management.md) - State operations and encryption
 - [makefile-automation.md](references/makefile-automation.md) - Makefile workflows for plan/apply/destroy
-
-For Cloudflare resources load [cloudflare.md](references/cloudflare.md).
+- [cloudflare.md](references/cloudflare.md) - Cloudflare provider migration and plan review
+- [digitalocean.md](references/digitalocean.md) - DigitalOcean provisioning and cutover procedure
