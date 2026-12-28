@@ -1,13 +1,13 @@
 ---
 name: agent-ready-repository
-description: "Create or trim root AGENTS.md guidance, turn recurring review feedback into tested repository rules, or fix commands and boundaries that coding agents repeatedly misuse."
+description: "Create, trim, or split AGENTS.md guidance at the root or in nested directories, turn recurring review feedback into tested repository rules, or fix commands and boundaries that coding agents repeatedly misuse."
 ---
 
 # Agent-Ready Repository
 
 Treat repeated agent failures as repository feedback. Fix missing context and deterministic enforcement before adding more generic instructions.
 
-Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
+Use **Create Root Guidance** when the repository has no root `AGENTS.md`. To split or audit nested files under an existing root, follow [nested-guidance.md](references/nested-guidance.md). Use the relevant parts of **Repair Workflow** for recurring mistakes, review rules, or requested cleanup of existing guidance.
 
 ## Principles
 
@@ -19,7 +19,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use th
 
 ## Create Root Guidance
 
-1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. If a runtime reads a different file, such as `CLAUDE.md`, link or import `AGENTS.md` from it instead of duplicating content.
+1. **Check runtime discovery.** Identify the target clients and usual launch directories. Check [which instruction files load](references/nested-guidance.md#runtime-discovery) before adding files or imports. Preserve working setups.
 2. **Collect repository facts.** Read the README, dependency manifests, task runners, CI configuration, and existing docs. Record only facts the repository supports:
    - purpose and main entry points
    - setup, test, lint, build, and run commands
@@ -29,7 +29,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. Use th
 3. **Verify commands.** Run safe local commands where practical. Mark detected but unrun commands as unverified.
 4. **Record the testing policy.** Map each kind of behavior to the project's test command at its acceptance boundary. Add a testing policy, such as the acceptance-first template in [patterns.md](references/patterns.md), only when the user or team adopts it. Do not install a policy by default.
 5. **Write the smallest root file.** Include repository-wide commands, invariants, and gates. Link long rationale and runbooks instead of copying them. Do not add generic coding advice, framework tutorials, or rules for problems the repository does not have.
-6. **Plan nested guidance separately.** Use `agents-md-hierarchy` when areas need different commands or rules.
+6. **Plan nested guidance separately.** When areas need different commands or rules, follow [nested-guidance.md](references/nested-guidance.md).
 
 Report the facts used, verified and unverified commands, adopted policies, and open questions.
 
@@ -62,14 +62,14 @@ Check:
 - ownership of generated files and migrations
 - links from guidance to canonical implementation or validation
 
-Use `agents-md-hierarchy` when the repository specifically needs nested guidance.
+Check [runtime discovery](references/nested-guidance.md#runtime-discovery) for the reported launch directory. Follow the nested workflow there only when an area needs different rules.
 
 ### 3. Choose the Smallest Durable Fix
 
 | Failure | Prefer |
 | --- | --- |
 | wrong command | documented wrapper command plus clear error |
-| missing local rule | nearest scoped `AGENTS.md` entry |
+| missing local rule | most specific instruction file the target client loads for that task |
 | recurring review feedback that requires judgment | scoped rule with a supported alternative and a [three-case review check](references/patterns.md#test-a-review-rule) |
 | import boundary violation | structural test or linter rule |
 | stale generated output | generator check or source-clean validator |

@@ -106,3 +106,7 @@ Install [`marketing-plan` with `social-content`](../plugins/marketing/skills/mar
 | `lessons-learned` | Ask Reasoning's `retrospective` for [completed work](../plugins/reasoning/skills/retrospective/SKILL.md#completed-work) and provide outcome evidence. |
 | `actionable-communication` | Put the desired response style in project instructions or the request. Ask for the result first, ordered actions, prerequisites, and verification. |
 | `show-me` | Ask directly for a diagram, call tree, or focused diff. Specify the question and require unknown relationships to be marked. |
+
+## Core
+
+Ask `agent-ready-repository` to audit or split scoped instructions. The former `agents-md-hierarchy` workflow ships as its [nested guidance procedure](../plugins/core/skills/agent-ready-repository/references/nested-guidance.md).
