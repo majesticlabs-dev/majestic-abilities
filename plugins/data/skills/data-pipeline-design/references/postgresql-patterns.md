@@ -14,28 +14,27 @@ ORDER BY source_updated_at, id
 LIMIT $3;
 ```
 
-This does not capture records that arrive late with an older timestamp. Add a measured overlap window and idempotent upsert when the source permits late corrections.
+Require a non-null, unique ordering tuple for each page. A second change to the same ID at the same timestamp needs a separate change sequence. This cursor misses records that arrive late with an older timestamp. Add a measured overlap window and idempotent upsert when the source permits late corrections.
 
 ## Upsert
 
-Use a real unique constraint as the conflict target:
+Use a unique constraint on `id` and a non-null, increasing `source_revision` per key. Reject conflicting payloads at the same revision upstream.
 
 ```sql
 INSERT INTO target_records AS target (
     id,
-    source_updated_at,
+    source_revision,
     payload
 )
 VALUES ($1, $2, $3)
 ON CONFLICT (id) DO UPDATE
-SET source_updated_at = EXCLUDED.source_updated_at,
+SET source_revision = EXCLUDED.source_revision,
     payload = EXCLUDED.payload
-WHERE target.source_updated_at IS NULL
-   OR EXCLUDED.source_updated_at >= target.source_updated_at
-RETURNING id, source_updated_at;
+WHERE EXCLUDED.source_revision > target.source_revision
+RETURNING id, source_revision;
 ```
 
-Define precedence explicitly. Do not overwrite newer target state with an older retry.
+A stale update or exact replay returns no row. If inserting a batch, reduce it to one winner per key first. Retain delete versions to guard against older retries.
 
 Reference: <https://www.postgresql.org/docs/current/sql-insert.html>
 
@@ -87,7 +86,7 @@ WITH ranked AS (
         source_records.*,
         row_number() OVER (
             PARTITION BY business_key
-            ORDER BY source_updated_at DESC, ingestion_id DESC
+            ORDER BY source_revision DESC NULLS LAST
         ) AS row_priority
     FROM source_records
 )
@@ -96,65 +95,11 @@ FROM ranked
 WHERE row_priority = 1;
 ```
 
-If the final ordering columns can still tie, the selected record remains nondeterministic.
+Require a unique, non-null revision per business key. Quarantine unresolved ties. Arrival order alone cannot establish which source version wins.
 
-## Grain and Join Fanout
+## Concurrent Index Builds
 
-Measure cardinality before and after joins:
-
-```sql
-SELECT customer_id, count(*)
-FROM customers
-GROUP BY customer_id
-HAVING count(*) > 1;
-```
-
-State the expected grain in model documentation. Pre-aggregate many-side tables when a join would multiply facts unintentionally.
-
-## NULL-Safe Comparisons and Conditional Aggregation
-
-```sql
-SELECT *
-FROM current_rows AS current
-JOIN previous_rows AS previous USING (id)
-WHERE current.value IS DISTINCT FROM previous.value;
-```
-
-```sql
-SELECT
-    count(*) AS total,
-    count(*) FILTER (WHERE status = 'accepted') AS accepted,
-    count(*) FILTER (WHERE status = 'rejected') AS rejected
-FROM load_results;
-```
-
-Use `COALESCE` only when the replacement has correct domain meaning.
-
-## Time-Series Generation
-
-PostgreSQL provides `generate_series` for calendar and gap analysis:
-
-```sql
-SELECT day::date
-FROM generate_series(
-    $1::date,
-    $2::date,
-    interval '1 day'
-) AS generated(day);
-```
-
-Join generated periods to observed data to distinguish missing periods from zero-valued periods.
-
-## Indexes
-
-Design indexes from measured query predicates and ordering. Useful PostgreSQL options include:
-
-- multicolumn indexes matching cursor order
-- partial indexes for a stable selective predicate
-- expression indexes for repeated expressions
-- `INCLUDE` columns for covering access patterns
-
-Example queue predicate:
+Build an index on a live table without blocking writes:
 
 ```sql
 CREATE INDEX CONCURRENTLY index_events_unprocessed

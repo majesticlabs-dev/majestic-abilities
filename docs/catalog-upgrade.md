@@ -110,3 +110,12 @@ Install [`marketing-plan` with `social-content`](../plugins/marketing/skills/mar
 ## Core
 
 Ask `agent-ready-repository` to audit or split scoped instructions. The former `agents-md-hierarchy` workflow ships as its [nested guidance procedure](../plugins/core/skills/agent-ready-repository/references/nested-guidance.md).
+
+## Data
+
+| Former skill | Current entry point |
+| --- | --- |
+| `data-source-assessment`, `data-pipeline-testing` | Ask `data-pipeline-design` for a source assessment or multi-run test plan. |
+| `dbt-development` | Use the [dbt procedure](../plugins/data/skills/data-pipeline-design/references/incremental-loads.md#dbt) for incremental models and snapshots. Follow project conventions for general dbt development. |
+| `csv-wrangling` | Ask `data-pipeline-design` for [CSV recovery](../plugins/data/skills/data-pipeline-design/references/csv-recovery.md) before ingestion. |
+| `data-quality`, `anomaly-detection` | Use `data-validation` for quality gates and alerts or ask for an [anomaly review](../plugins/data/skills/data-validation/references/anomaly-review.md). |

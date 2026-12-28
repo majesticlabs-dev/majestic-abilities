@@ -408,8 +408,8 @@ for cookbook, dependencies in cookbook_dependencies.items():
         fail(f"{cookbook} cannot require explicit-only skill {name!r}")
 
 standalone_count = len(plugin_skill_files) - len(cookbook_dependencies)
-if standalone_count != 87:
-    fail(f"expected 87 standalone plugin skills, found {standalone_count}")
+if standalone_count != 81:
+    fail(f"expected 81 standalone plugin skills, found {standalone_count}")
 if len(cookbook_dependencies) != 7:
     fail(f"expected 7 plugin-hosted cookbooks, found {len(cookbook_dependencies)}")
 for obsolete_directory in (root / "cookbooks", root / "skills"):

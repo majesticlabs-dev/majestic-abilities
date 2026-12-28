@@ -1,17 +1,11 @@
 ---
 name: data-validation
-description: Design executable data contracts across records, DataFrames, warehouse models, and pipeline boundaries, including schema evolution, quarantine, and failure policy.
+description: "Define executable data contracts, schema evolution, quarantine rules, quality gates and alerts, or investigate statistical anomalies and drift in records, DataFrames and warehouse models."
 ---
 
 # Data Validation
 
 Turn data expectations into executable checks with explicit failure behavior. Validation should protect a boundary, not merely produce a report.
-
-## Boundary
-
-- Use `data-quality` to define ongoing trust indicators, service levels, and alert ownership.
-- Use `data-source-assessment` when the source contract is still unknown.
-- Use `data-pipeline-testing` to test transformation code and replay behavior.
 
 ## Inputs
 
@@ -82,11 +76,13 @@ For every check, choose:
 
 State severity, owner, evidence retained, and replay behavior. Never silently drop invalid records.
 
+For drift or unusual observations, follow the [anomaly review](references/anomaly-review.md). Keep flags separate from deterministic failures. Preserve the original records.
+
 ### 5. Control coercion
 
 Document accepted conversions such as string to date or integer widening. Reject ambiguous conversions such as locale-unknown dates or lossy numeric casts.
 
-Report original value, attempted conversion, and error. Validation and normalization must not collapse into invisible mutation.
+Report a redacted example, attempted conversion and error. Validation and normalization must not collapse into invisible mutation.
 
 ### 6. Handle schema evolution
 
@@ -121,6 +117,42 @@ Cap samples without hiding total failure counts.
 
 Test valid, invalid, null, boundary, malformed, and schema-change cases. Verify quarantine, batch blocking, and replay behavior, not just rule predicates.
 
+### 9. Operate the checks
+
+Derive thresholds from:
+
+- explicit business requirements
+- observed normal ranges
+- seasonality and calendar effects
+- downstream tolerance
+- historical incidents
+
+Document warning, blocking, and unknown states. Do not hard-code conventional values such as 95 percent completeness without justification.
+
+Every alert must define:
+
+- condition and evaluation window
+- severity
+- affected consumers
+- owner and escalation path
+- deduplication or suppression
+- investigation link or evidence
+- recovery and backfill expectation
+
+Prefer a small actionable alert set over a noisy comprehensive dashboard.
+
+Do not let a composite score average away a failed critical invariant. Report:
+
+- critical checks individually
+- status by dimension, such as completeness, uniqueness, validity, and timeliness
+- trends and exceptions
+- unknown or unevaluable checks
+- overall status based on explicit gating logic
+
+A missing partition or zero denominator can make a rate unknown. Check delivery separately. Define whether an unevaluable critical rule holds publication or requires an explicit exception. Never count unknowns as passes.
+
+For incidents, identify affected partitions and consumers, contain the bad publication, and verify corrected output against control totals before an authorized replay. Record the owner, recovery evidence and prevention step.
+
 ## Output
 
 ```markdown
@@ -144,6 +176,9 @@ Test valid, invalid, null, boundary, malformed, and schema-change cases. Verify 
 
 ## Validator Tests
 - ...
+
+## Thresholds, Alerts, and Gates
+- ...
 ```
 
 ## Quality Gate
@@ -154,3 +189,4 @@ Test valid, invalid, null, boundary, malformed, and schema-change cases. Verify 
 - Coercions are deliberate and non-lossy.
 - Schema evolution covers semantic changes.
 - Error evidence is actionable and privacy-safe.
+- Thresholds have a stated reason, and alerts name an owner and affected consumers.
