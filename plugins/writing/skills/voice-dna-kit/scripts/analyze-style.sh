@@ -15,35 +15,42 @@ import sys
 
 WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*", re.UNICODE)
 ABBREVIATIONS = ("e.g.", "i.e.", "Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "vs.", "U.S.", "U.K.")
-WRAPPED_ITEM_RE = re.compile(r"^([ \t]*(?:[-*+]|\d+[.)])[ \t].*\S)[ \t]*\n[ \t]+(?!(?:[-*+]|\d+[.)]|#{1,6})[ \t]|[>|])(?=\S)", re.M)
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 TABLE_RE = re.compile(r"^[^\n]*\|[^\n]*\n[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$(?:\n[^\n]*\|[^\n]*)*", re.M)
 SENTINEL = "∯"
 
 
 def clean_markdown(text):
-    text = re.sub(r"```.*?```", " ", text, flags=re.S)
-    text = re.sub(r"`[^`]*`", " CODE ", text)
-    text = re.sub(r"\A---\s*\n.*?\n---\s*(?:\n|\Z)", "", text, flags=re.S)
-    text = TABLE_RE.sub("", text)
-    wrapped = 1
-    while wrapped:
-        text, wrapped = WRAPPED_ITEM_RE.subn(r"\1 ", text)
+    text = re.sub(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", "", text, flags=re.S)
     lines = []
+    fence = ""
+    for line in text.splitlines():
+        marker = FENCE_RE.match(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ""
+        elif marker:
+            fence = marker[1]
+            lines.append("")
+        else:
+            lines.append(line)
+
+    text = TABLE_RE.sub("", "\n".join(lines))
+    prose = []
     for line in text.splitlines():
         stripped = line.strip()
-        if stripped.startswith(("#", ">", "|")):
+        if not stripped or stripped.startswith(("#", ">", "|")):
+            prose.append("")
             continue
-        if not stripped:
-            lines.append("")
-            continue
-        line = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", line)
-        line = re.sub(r"https?://\S+", "", line)
+        # A list item starts its own block. Soft wraps stay in the same block.
         line, is_item = re.subn(r"^\s*(?:[-*+]|\d+[.)])\s+", "", line)
-        line = line.rstrip()
-        if is_item and not line.endswith((".", "!", "?")):
-            line += "."
-        lines.append(line)
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+        if is_item:
+            prose.append("")
+        line = re.sub(r"(`+)[^`]+\1", " ", line)
+        line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        line = re.sub(r"https?://\S+", "", line)
+        prose.append(line.strip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(prose)).strip()
 
 
 def split_sentences(text):
@@ -77,7 +84,7 @@ prose = "\n\n".join(part for part in cleaned if part)
 all_words = words(prose)
 word_count = len(all_words)
 paragraphs = [part.strip() for part in re.split(r"\n\s*\n", prose) if WORD_RE.search(part)]
-sentences = split_sentences(prose)
+sentences = [sentence for block in paragraphs for sentence in split_sentences(block)]
 sentence_lengths = [len(words(sentence)) for sentence in sentences]
 paragraph_lengths = [len(words(paragraph)) for paragraph in paragraphs]
 lower_words = [word.lower().replace("’", "'") for word in all_words]

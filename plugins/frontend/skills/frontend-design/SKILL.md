@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "Design or restyle frontend interfaces, including visual direction, interaction states, and accessibility."
+description: "Design or restyle frontend interfaces, including visual direction, interaction states, and accessibility. Use for cleanup requests like 'deslop this UI' or 'remove visual clutter'."
 ---
 
 # Frontend Design
@@ -34,6 +34,10 @@ An interface is correct when all of these hold:
 
 ## Workflow
 
+For cleanup, follow the [UI cleanup checklist](references/visual-critique.md#clean-up-an-existing-ui). Keep the project's visual direction, reuse its tokens and components, and apply the quality gate to the affected elements. For a review-only request, return findings without editing.
+
+For a new design or restyle, follow the steps below.
+
 ### 1. Establish context
 
 Determine purpose, audience, constraints (framework, performance budget, accessibility target), and any brand anchors. Load `ux-brief.md` when goals, states, responsive behavior, or acceptance criteria are unclear. Ask only for information that blocks correct execution.
@@ -64,7 +68,9 @@ For pinned sections, scroll-triggered sequences, or scroll-controlled media, [ve
 
 ## Output Shape
 
-Deliver an art direction brief followed by the code:
+For cleanup, summarize what changed, which behavior you preserved, and what you verified.
+
+For a new design or restyle, put the art direction brief before the code.
 
 1. **Brief:** direction and tone, type pairing concept, palette logic, motion grammar, material choice, signature element
 2. **Code:** complete and runnable at the requested scope, with implementation complexity matched to the aesthetic vision
