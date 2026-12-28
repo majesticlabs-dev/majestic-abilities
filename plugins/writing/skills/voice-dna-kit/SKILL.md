@@ -59,7 +59,7 @@ For exact duplicate detection, normalize a comparison copy without changing the 
 
 ### 3. Measure before interpreting
 
-Resolve [analyze-style.sh](scripts/analyze-style.sh) relative to this file and run it against the cleaned samples. Save its output as the initial `style-dna.md`.
+Resolve [analyze-style.sh](scripts/analyze-style.sh) relative to this file and run it against the cleaned samples. Use its output as the initial `style-dna.md`. Save it only for a requested kit. The script counts each list item as a prose block. Run it separately per sample to compare registers, since multiple file arguments produce a pooled result.
 
 Review the measurements manually. Sentence splitting and rhetorical-device detection are imperfect, so correct obvious parsing errors and attach examples to every important conclusion.
 
@@ -206,7 +206,7 @@ One edit creates a candidate preference, not a universal rule. Promote it into t
 
 ## Apply a profile
 
-Require a voice guide or `voice-dna.md`. Run [analyze-style.sh](scripts/analyze-style.sh) on the draft or supplied text.
+Use a supplied voice guide or `voice-dna.md`. If a measured comparison is needed, run [analyze-style.sh](scripts/analyze-style.sh) on the draft or supplied text. Mark unavailable measurements explicitly.
 
 - **Draft:** write for meaning first. Return the draft, the register used, and remaining deviations.
 - **Check:** do not rewrite. Return the register used and the deviations.
@@ -231,6 +231,6 @@ Do not calculate a single "voice accuracy" score. A weighted average creates fal
 
 ## Report only
 
-When the user asks only for analysis, deliver `style-dna.md` alone: core metrics, sentence distribution, punctuation and paragraph profile, tone signals, signature devices with examples, structure, confidence. Label any metric the script does not print as estimated. Do not infer personality, demographics, identity, or intent.
+When the user asks only for analysis, return just the report. Save it as `style-dna.md` only if a file was requested. Include core metrics, sentence distribution, punctuation and paragraph profile, tone signals, signature devices with examples, structure, confidence. Label any metric the script does not print as estimated. Do not infer personality, demographics, identity, or intent.
 
 Clean the samples as in Capture workflow step 2 and measure them with [analyze-style.sh](scripts/analyze-style.sh). For multiple samples, compare like with like and classify each feature as stable (recurs across representative samples), contextual dial (channel-bound), outlier, or provisional. Require two examples before calling a device recurring.

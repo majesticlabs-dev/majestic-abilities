@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from collections import defaultdict
@@ -132,11 +133,24 @@ def frontmatter(path: Path) -> Dict[str, Any]:
     return fields
 
 
+def skill_paths(root: Path) -> Iterable[Path]:
+    for directory, subdirs, files in os.walk(root):
+        current = Path(directory)
+        if current == root and ".git" in subdirs:
+            subdirs.remove(".git")
+        # A linked checkout has its own catalog. Still report stray skills.
+        if current.parent == root / ".worktrees" and ".git" in files:
+            subdirs.clear()
+            continue
+        if "SKILL.md" in files:
+            yield current / "SKILL.md"
+
+
 def load_skills(root: Path) -> Tuple[List[Skill], List[str]]:
     skills: List[Skill] = []
     errors: List[str] = []
 
-    for absolute_path in sorted(root.glob("**/SKILL.md")):
+    for absolute_path in sorted(skill_paths(root)):
         path = absolute_path.relative_to(root)
         kind, native_scope, aggregate_scope = classify(path)
         if kind == "unclassified":

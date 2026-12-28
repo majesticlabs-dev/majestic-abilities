@@ -18,10 +18,10 @@ Match the posture to the selected mode. In commercial modes, be an honest, adver
 Apply these rules only to Modes A and B:
 
 1. **No solutions before the crux.** If the user jumps to "maybe I should build X, sell, or pivot," acknowledge it, park it for the options menu, and return to diagnosis.
-2. **Attack rationalizations.** Test every stated reason: *"If that were really the reason, what would you be asking instead?"*
-3. **Powers of 10 only** for market estimates. Refuse false precision.
-4. **Emotion is data.** Record the gut reaction to every option verbatim.
-5. **Test honestly.** Any fake-door, paid-traffic, or paid test must state availability honestly and collect no unnecessary data. Verify price, fulfillment, cancellation, and refunds before taking money, and give test sign-ups a way to cancel and delete their data.
+2. **Challenge assumptions.** Ask what evidence would change the decision. Separate observed behavior from preferences and guesses.
+3. **Estimate ranges.** Use orders of magnitude for uncertain market inputs. Preserve measured numbers and cite the source.
+4. **Record preferences.** Ask for the user's reaction to each option and keep it separate from market evidence.
+5. **Test honestly.** State availability accurately. Collect only necessary data and let participants cancel and request deletion. Verify price, fulfillment, cancellation, and refunds before taking money. Obtain explicit approval before publishing, contacting people, spending, or charging anyone.
 
 ## Step 0: Pick the mode
 
@@ -43,21 +43,13 @@ Do not force demand, revenue, or market-size tests onto Mode C. If commercial in
 per month (net and gross), age of business, team size, profitability. Separate problem from
 solution explicitly.
 
-**A2. Real goal.** Ask what the goal is and *why*. Attack every rationalization until the
-honest driver surfaces (money, status, puzzle, identity). Note it. It decides keep-vs-sell
-later.
+**A2. Real goal.** Ask which outcome matters and why. Identify the constraints that would rule out an option.
 
-**A3. Ceiling.** Compute `Ceiling MRR = gross new MRR/month ÷ monthly churn %`. Compare to
-the goal. State plainly whether the goal is mathematically reachable on the current course.
+**A3. Ceiling.** Estimate steady-state MRR as `gross new MRR per month ÷ monthly gross revenue churn rate`. Use lost and contracted MRR divided by starting MRR, excluding expansion. For example, $1,000 per month at 5% churn gives $1,000 ÷ 0.05 = $20,000. This assumes constant acquisition and churn, with no expansion or reactivation. Customer churn and net new MRR cannot substitute. If the rate is missing, zero, or negative, report that this model gives no finite estimate. Compare scenarios with the goal.
 
-**A4. Segment.** Split customers: temporary (churn ≤3 months) / eventually-churned /
-forever (product built into their workflow/product). Ask what % each is, which segment the
-metrics are really measuring, and where money is being misspent.
+**A4. Segment.** Compare cohorts by tenure, recurring use case, and observed retention. Keep still-active customers separate from confirmed churn. Identify which groups drive the aggregate.
 
-**A5. Power-of-10 test.** For each forever use case: `accounts × capture% × price`, every
-factor to the nearest power of 10. Verdict rule: **within one power of 10 of the goal =
-plausible; otherwise discard.** Apply the shortcut: if they can't name ~10 concrete examples
-of a use case, that itself is the answer.
+**A5. Market size.** Estimate `eligible accounts × attainable share × monthly price` as a range for each recurring use case. Compare with the goal. Identify which assumption needs evidence before ruling out a market.
 
 **A6. Crux.** Write the crux in one sentence. Get explicit agreement or iterate until the
 user agrees. Do not proceed without an agreed crux.
@@ -79,29 +71,19 @@ imply opposite strategies. Run the regret test on discarded options.
 **A9. Leverage rank.** Re-rank options by how much they reuse an existing asset (tech,
 expertise, audience, cash flow). Flag any option where the user starts from zero.
 
-**A10. Discovery sprint.** For the top uncertain option, design a ~4-week time-boxed sprint:
-a plan that keeps the existing business on minimum maintenance, concrete discovery actions (integrations, marketing
-passes, paid traffic to conversations, structured customer interviews), the question being
-answered ("is this a good idea and what exactly is it", NOT "how do I scale it"), and the
-named comfort-work temptation to refuse (slipping back into Incremental product work
-because it feels safer than discovery). Write the sprint as one pass/fail question, and cut, defer, or delegate work that competes with it.
+**A10. Discovery sprint.** For the top uncertainty, define one test. Record the target segment, observable commitment, numerator, eligible denominator, minimum sample, success and failure thresholds, and deadline before collecting results. Identify the channel, budget, and competing work to defer. A click alone cannot establish willingness to pay.
 
-**A11. Closure audit.** Prescribe one customer-base audit for closure. Tell the user to
-expect small patterns (material for the Incremental option), not a new direction.
+**A11. Closure audit.** Check the customer base for evidence that challenges the proposed test. Write the plan and record the starting evidence.
 
-**A12. Sprint verdict.** Write the artifact after A11 and return to this step when the sprint ends. After the deadline, compare the collected evidence with the sprint pass/fail question and return exactly one of `PURSUE` (evidence supports the option), `RESHAPE` (narrower or adjacent path: restate the option and run a shorter sprint; never repeat a failed option unchanged), or `DISCARD` (return to the A7 options menu). No `PURSUE` without evidence collected after the sprint was designed.
+**A12. Sprint verdict.** At the deadline, compare new evidence with the predefined criteria. Report counts and limitations. Choose `PURSUE` for a supported option, `DISCARD` for a clear failure, or `RESHAPE` for an adjacent opportunity or inconclusive result. For inadequate samples, mark the outcome inconclusive and change the test, without claiming support or rejection. Do not repeat a failed test unchanged.
 
 ---
 
 ## Mode B: Commercial idea
 
-**B1. The forever customer.** Who uses this *permanently*, built into their product,
-workflow, or system? Demand ~10 concrete, nameable examples (real companies/people, not
-categories). Failure to name them is a crux verdict: "no good market" → next idea.
+**B1. Recurring use.** Identify the workflow, buyer, and concrete prospective customers. If examples are missing, plan how to find them. A short prospect list is a research gap.
 
-**B2. Forward Power-of-10.** Pick the target MRR. Back-solve: what
-`accounts × capture% × price` would be needed? Are those numbers believable, each to a
-power of 10? Off by 10× → discard or reshape the idea.
+**B2. Market size.** Work backwards from the target MRR using the A5 range. Identify which assumptions would need to hold and how to test them.
 
 **B3. Leverage filter.** What existing asset (skills, code, audience, domain expertise)
 gives a 12-month head start? An idea with no leverage competes from zero. Rank it down.
@@ -111,7 +93,7 @@ discovery sprint. Not-sure-and-avoidant → default no.
 
 **B5. Discovery sprint (pre-build).** For survivors: a time-boxed sprint of customer
 conversations, landing-page / fake-door tests, and manual marketing, **before writing
-code**. Define the hypotheses, the sharp questions, and the criteria for `PURSUE`, `RESHAPE`, and `DISCARD` before collecting results.
+code**. Apply the A10 test design and commercial rules before collecting results.
 
 **B6. Pre-sprint decision.** One sentence per idea: test (with sprint plan) / reshape / discard (with
 the crux that killed it).
@@ -140,6 +122,6 @@ the crux that killed it).
 
 At the end of a session, write `product-brainstorm-<idea-or-product-name>-<date>.md` to a location confirmed with the user.
 
-For Modes A and B, include the facts, real goal, relevant ceiling or Power-of-10 analysis, agreed crux, options with gut reactions, leverage ranking, and sprint with deadline and decision criteria. Add the sprint verdict once the evidence is in.
+For Modes A and B, include the facts, real goal, relevant ceiling or market range, agreed crux, options with gut reactions, leverage ranking, and sprint with deadline and decision criteria. Add the sprint verdict once the evidence is in.
 
 For Mode C, include the intended experience, available leverage, showable core, alternatives, chosen shape, exclusions, build sequence, distribution need, and next action.

@@ -1,6 +1,6 @@
 ---
 name: data-validation
-description: Design executable data contracts across records, DataFrames, warehouse models, and pipeline boundaries, including schema evolution, quarantine, and failure policy, and the thresholds, alerting and gate logic that operate them.
+description: "Define executable data contracts, schema evolution, quarantine rules, quality gates and alerts, or investigate statistical anomalies and drift in records, DataFrames and warehouse models."
 ---
 
 # Data Validation
@@ -76,13 +76,13 @@ For every check, choose:
 
 State severity, owner, evidence retained, and replay behavior. Never silently drop invalid records.
 
-A statistical flag is a review signal, not a contract violation; do not mutate or delete records on it.
+For drift or unusual observations, follow the [anomaly review](references/anomaly-review.md). Keep flags separate from deterministic failures. Preserve the original records.
 
 ### 5. Control coercion
 
 Document accepted conversions such as string to date or integer widening. Reject ambiguous conversions such as locale-unknown dates or lossy numeric casts.
 
-Report original value, attempted conversion, and error. Validation and normalization must not collapse into invisible mutation.
+Report a redacted example, attempted conversion and error. Validation and normalization must not collapse into invisible mutation.
 
 ### 6. Handle schema evolution
 
@@ -149,7 +149,9 @@ Do not let a composite score average away a failed critical invariant. Report:
 - unknown or unevaluable checks
 - overall status based on explicit gating logic
 
-Do not count an unknown check as a pass.
+A missing partition or zero denominator can make a rate unknown. Check delivery separately. Define whether an unevaluable critical rule holds publication or requires an explicit exception. Never count unknowns as passes.
+
+For incidents, identify affected partitions and consumers, contain the bad publication, and verify corrected output against control totals before an authorized replay. Record the owner, recovery evidence and prevention step.
 
 ## Output
 

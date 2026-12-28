@@ -14,28 +14,27 @@ ORDER BY source_updated_at, id
 LIMIT $3;
 ```
 
-This does not capture records that arrive late with an older timestamp. Add a measured overlap window and idempotent upsert when the source permits late corrections.
+Require a non-null, unique ordering tuple for each page. A second change to the same ID at the same timestamp needs a separate change sequence. This cursor misses records that arrive late with an older timestamp. Add a measured overlap window and idempotent upsert when the source permits late corrections.
 
 ## Upsert
 
-Use a real unique constraint as the conflict target:
+Use a unique constraint on `id` and a non-null, increasing `source_revision` per key. Reject conflicting payloads at the same revision upstream.
 
 ```sql
 INSERT INTO target_records AS target (
     id,
-    source_updated_at,
+    source_revision,
     payload
 )
 VALUES ($1, $2, $3)
 ON CONFLICT (id) DO UPDATE
-SET source_updated_at = EXCLUDED.source_updated_at,
+SET source_revision = EXCLUDED.source_revision,
     payload = EXCLUDED.payload
-WHERE target.source_updated_at IS NULL
-   OR EXCLUDED.source_updated_at >= target.source_updated_at
-RETURNING id, source_updated_at;
+WHERE EXCLUDED.source_revision > target.source_revision
+RETURNING id, source_revision;
 ```
 
-Define precedence explicitly. Do not overwrite newer target state with an older retry.
+A stale update or exact replay returns no row. If inserting a batch, reduce it to one winner per key first. Retain delete versions to guard against older retries.
 
 Reference: <https://www.postgresql.org/docs/current/sql-insert.html>
 
@@ -87,7 +86,7 @@ WITH ranked AS (
         source_records.*,
         row_number() OVER (
             PARTITION BY business_key
-            ORDER BY source_updated_at DESC, ingestion_id DESC
+            ORDER BY source_revision DESC NULLS LAST
         ) AS row_priority
     FROM source_records
 )
@@ -96,7 +95,7 @@ FROM ranked
 WHERE row_priority = 1;
 ```
 
-If the final ordering columns can still tie, the selected record remains nondeterministic.
+Require a unique, non-null revision per business key. Quarantine unresolved ties. Arrival order alone cannot establish which source version wins.
 
 ## Concurrent Index Builds
 

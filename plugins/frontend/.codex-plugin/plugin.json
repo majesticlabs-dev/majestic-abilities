@@ -1,7 +1,7 @@
 {
   "name": "majestic-frontend",
   "version": "6.0.0",
-  "description": "Design and visually verify user interfaces, and document UI changes with before-and-after screenshots or video.",
+  "description": "Design and verify interfaces, review accessibility and performance, and document UI changes with screenshots or video.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Majestic Frontend",
     "shortDescription": "Interface design, visual verification, and PR screenshots.",
-    "longDescription": "Design and visually verify user interfaces, and document UI changes with before-and-after screenshots or video.",
+    "longDescription": "Design and verify interfaces, review accessibility and performance, and document UI changes with screenshots or video.",
     "developerName": "Majestic Labs",
     "category": "Developer Tools",
     "capabilities": ["Skills"],

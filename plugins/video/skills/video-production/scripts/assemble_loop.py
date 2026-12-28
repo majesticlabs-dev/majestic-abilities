@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Join constant-rate SDR shots with eased dissolves and a continuous wrap on take one."""
+"""Join constant-rate SDR shots with eased dissolves and a continuous wrap on take one.
+The silent master is re-encoded without automatic global metadata copying.
+Check source permissions and provenance requirements before use.
+"""
 
 import argparse
 from fractions import Fraction

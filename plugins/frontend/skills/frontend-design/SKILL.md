@@ -1,19 +1,11 @@
 ---
 name: frontend-design
-description: "Design, restyle, or visually verify frontend interfaces, including visual direction, interaction states, and accessibility."
+description: "Design, restyle, or visually verify interfaces. Review UI code, accessibility, and Core Web Vitals. Use for cleanup requests like 'deslop this UI' or 'remove visual clutter'."
 ---
 
 # Frontend Design
 
-Produce interfaces that read as authored by a designer with a point of view, not averaged from template patterns.
-
-An interface is correct when all of these hold:
-
-- one distinct visual direction with a named signature element
-- tokens drive styling, not one-off values
-- every interactive element implements its full state set
-- failure and recovery paths are designed, not defaulted
-- WCAG AA intent is met by default
+Start with the user’s task and the existing design system. Preserve working behavior, design the relevant interaction and recovery states, and target WCAG 2.2 AA unless the project sets a stricter requirement.
 
 ## References
 
@@ -34,7 +26,11 @@ An interface is correct when all of these hold:
 
 ## Workflow
 
-When the user only wants a rendered change verified, go straight to [visual-critique.md](references/visual-critique.md) and return its verdict. The steps, output shape, and quality gate below are for building or restyling.
+For verification only, [inspect the rendered change](references/visual-critique.md) and return a verdict per goal. For a [UI code review](references/web-interface-standards.md#review-ui-code) or [performance audit](references/web-interface-standards.md#measure-performance), run only the requested procedure. Leave files unchanged for review-only requests.
+
+For cleanup, follow the [UI cleanup checklist](references/visual-critique.md#clean-up-an-existing-ui). Keep the project's visual direction, reuse its tokens and components, and apply the quality gate to the affected elements.
+
+For a new design or restyle, follow the steps below.
 
 ### 1. Establish context
 
@@ -42,13 +38,13 @@ Determine purpose, audience, constraints (framework, performance budget, accessi
 
 ### 2. Commit to an art direction
 
-When the user has approved a design for implementation, preserve its direction and identify which views and states it specifies. Otherwise load `art-direction.md`, pick one direction, and avoid repeating the previous build's choices. Do not blend directions. Name the signature element before writing code.
+Preserve the approved design and the project's established patterns. Identify the views and states they specify. When creating a new direction, use `art-direction.md` and name the signature element before writing code.
 
 When the project lacks a suitable pattern or asset, use `design-resources.md` to choose an example that fits the direction and the existing stack.
 
 ### 3. Define tokens
 
-Load `design-tokens.md` and fill every role before any layout work. Unfilled roles mean skipped decisions.
+Reuse the project's tokens. For a new system, define the roles in `design-tokens.md` before layout.
 
 ### 4. Implement
 
@@ -66,7 +62,9 @@ For pinned sections, scroll-triggered sequences, or scroll-controlled media, [ve
 
 ## Output Shape
 
-Deliver an art direction brief followed by the code:
+For cleanup, summarize what changed, which behavior you preserved, and what you verified.
+
+For a new design or restyle, put the art direction brief before the code.
 
 1. **Brief:** direction and tone, type pairing concept, palette logic, motion grammar, material choice, signature element
 2. **Code:** complete and runnable at the requested scope, with implementation complexity matched to the aesthetic vision
@@ -74,18 +72,18 @@ Deliver an art direction brief followed by the code:
 
 ## Quality Gate
 
-The output is invalid if any check fails:
+Check the affected elements against the brief and the project's conventions. Apply original art direction checks only when creating a new direction.
 
 - [ ] Signature element exists and carries a function
 - [ ] Tokens drive styling decisions
-- [ ] Typography is deliberate, not a system default
+- [ ] Typography fits the project and stays legible
 - [ ] Palette is limited, intentional, and contrast-safe
-- [ ] Layout follows the approved mockup where supplied. Original layouts use consistent grid logic with at least one intentional break.
+- [ ] Layout follows the approved mockup where supplied. Original layouts use a consistent grid with deliberate exceptions where helpful.
 - [ ] Motion communicates structure or feedback and honors `prefers-reduced-motion`
 - [ ] All interaction states implemented
 - [ ] Failure and recovery states designed on brand
 - [ ] Keyboard access and visible focus integrated into the aesthetic
-- [ ] Responsive rhythm and narrative preserved across at least three breakpoints
+- [ ] Responsive rhythm and narrative preserved at the supported widths and between breakpoints
 - [ ] Copy is authored and contextual, with no filler
 - [ ] Narrative consistency holds across typography, motion, layout, and copy
 - [ ] No anti-patterns from `art-direction.md` are present

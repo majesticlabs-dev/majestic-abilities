@@ -2,7 +2,7 @@
   "name": "majestic-data",
   "displayName": "Majestic Data",
   "version": "6.0.0",
-  "description": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
+  "description": "Assess data sources, design and test pipelines and dbt models, and define executable data contracts and quality gates.",
   "author": {
     "name": "Majestic Labs"
   },

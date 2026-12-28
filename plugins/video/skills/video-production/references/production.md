@@ -30,11 +30,17 @@ In a still prompt specify the lens or shot scale, position, environment, materia
 
 > One continuous six-second documentary shot from behind a driller at dawn. The camera holds still. The black glove stays closed around the same short lever, with a relaxed wrist and bent elbow. The other arm remains naturally occluded by the torso. The operator lowers his head slightly toward the mast and settles. The vest moves with his breathing. The instrument cabinet, gauges, steel supports and lever pivot stay fixed. Grass moves softly in the distance.
 
+## Check rights and provenance
+
+Check source permissions and the terms for the exact weights before use and distribution. Lightricks links different licenses for [LTX-2.3](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2) and [LTX-2.5](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x). Section 6 of the 2.5 license requires preserving transparency features applied for regulatory compliance, including metadata, watermarks, provenance and latent disclosures. Check any labeling duties separately. A page notice cannot replace a required feature in the file.
+
+The loop script and [web encodes](web.md) re-encode the picture, omit audio and disable automatic copying of global metadata with [`-map_metadata -1`](https://ffmpeg.org/ffmpeg.html#Advanced-options). Use them only when the source permits these changes. If a feature must survive, use an approved workflow that preserves it and verify the master, each delivery file and the poster with the appropriate validator. A successful video probe alone cannot establish this. Keep private metadata out of public exports and hold distribution if compliance is uncertain.
+
 ## A recorded Apple Silicon workflow
 
-The example used ImageGen for starting frames, [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) locally through [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx), the [Q8 weights](https://huggingface.co/dgrauet/ltx-2.3-mlx-q8) and [Gemma 3 12B 4-bit](https://huggingface.co/mlx-community/gemma-3-12b-it-4bit). The recorded checkout was `fb838fbdde30b8f93b6bdf27099528946181c524`. Choose an engine and settings that fit the available hardware and brief. LTX-2.5 is now the model Lightricks recommends, and the same tool runs its `dgrauet/ltx-2.5-mlx-q8` pack without a separate `--gemma` model. Retune prompts and seeds; settings recorded here do not carry over.
+This take used ImageGen for starting frames, [LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) through [ltx-2-mlx at `fb838fbd`](https://github.com/dgrauet/ltx-2-mlx/tree/fb838fbdde30b8f93b6bdf27099528946181c524), the [Q8 weights](https://huggingface.co/dgrauet/ltx-2.3-mlx-q8) and a separate [Gemma 3 12B 4-bit](https://huggingface.co/mlx-community/gemma-3-12b-it-4bit) encoder.
 
-Use `ltx-2-mlx generate --help` to verify the installed flags. On this checkout, timing follows `8k + 1` frames. A six-second usable take at 24 fps used 145 generated frames, with one trimmed. The operator take used the same reference as a softer final guide because the actor settles into the starting pose. With the approved start image, motion prompt, local model and text encoder directories in place, its command was equivalent to the following.
+Verify the installed flags with `ltx-2-mlx generate --help`. This checkout uses `8k + 1` frames and rounds off-grid counts down. LTX-2.3 requires `-f`. For six usable seconds at 24 fps, generate 145 frames and trim one. The operator settles into the starting pose, so the same image serves as a softer final guide. With the approved image, prompt and both local model directories in place, the recorded command was equivalent to the following.
 
 ```sh
 HF_HUB_OFFLINE=1 ltx-2-mlx generate --distilled \
@@ -45,7 +51,16 @@ HF_HUB_OFFLINE=1 ltx-2-mlx generate --distilled \
   --frame-rate 24 --no-audio --seed 30927 -o operator-v2.mp4
 ```
 
-Check available memory before choosing resolution. That particular full-size take took about 20 minutes. Run a short timing or framing test if it can eliminate a bad composition. Record per-take elapsed time, seed, actual output frame count, weights revision and command. A rendered take is the reliable input for later revisions. Inspect the model terms ([LTX-2.3](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2), [LTX-2.5](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x)) and any source restrictions before distribution. Carry applicable AI disclosures outside a text-free picture, such as in the accompanying page.
+Check available memory before choosing resolution. That full-size take took about 20 minutes. Test framing with a short take first. Record elapsed time, seed, actual frame count, weights revision and command. Keep the rendered take for later edits.
+
+### Using LTX-2.5
+
+[Lightricks recommends LTX-2.5](https://github.com/Lightricks/LTX-2#full-model-list) for new work. The [recorded MLX checkout](https://github.com/dgrauet/ltx-2-mlx/blob/fb838fbdde30b8f93b6bdf27099528946181c524/README.md#ltx-25) detects it from the pack.
+
+1. Confirm [access](https://huggingface.co/docs/hub/models-gated) to the [gated Q8 pack](https://huggingface.co/dgrauet/ltx-2.5-mlx-q8). For the offline command above, have the complete pack and required assets available locally.
+2. Set `MODEL` to the 2.5 pack directory and remove `--gemma "$GEMMA"`. The pack includes its own Gemma 4 encoder.
+3. Keep `-f 145` for the same frame budget. Omitting `-f` lets 2.5 predict the length from the prompt.
+4. Choose a new output path and retune the prompt and seed. Check the actual duration, motion and continuity before cutting.
 
 ## Cut a seamless loop
 

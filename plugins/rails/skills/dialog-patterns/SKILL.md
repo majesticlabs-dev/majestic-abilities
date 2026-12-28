@@ -32,10 +32,11 @@ Modern browsers support the **Invoker Commands API** for declarative dialog cont
 ### Quick Reference
 
 ```erb
-<%= button_tag "Delete", commandfor: "delete-#{post.id}", command: "show-modal" %>
+<%= button_tag "Delete", type: "button", commandfor: "delete-#{post.id}", command: "show-modal" %>
 
-<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog">
-  <h3>Delete "<%= post.title %>"?</h3>
+<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog"
+        aria-labelledby="delete-title-<%= post.id %>">
+  <h3 id="delete-title-<%= post.id %>">Delete "<%= post.title %>"?</h3>
   <button commandfor="delete-<%= post.id %>" command="close">Cancel</button>
   <%= button_to "Delete", post, method: :delete %>
 </dialog>
@@ -105,45 +106,28 @@ Wrap modal content in matching turbo-frame with nested inner frame:
 ```erb
 <%# app/views/posts/new.html.erb %>
 <%= turbo_frame_tag :modal do %>
-  <%# Inner frame prevents flash during form validation %>
-  <%= turbo_frame_tag :modal_content do %>
-    <dialog data-controller="dialog" data-action="click->dialog#clickOutside">
-      <article>
-        <header>
-          <h2>New Post</h2>
-          <button data-action="dialog#close" aria-label="Close">&times;</button>
-        </header>
-
+  <dialog data-controller="dialog" data-action="click->dialog#clickOutside"
+          aria-labelledby="new-post-title">
+    <article>
+      <header>
+        <h2 id="new-post-title">New Post</h2>
+        <button type="button" data-action="dialog#close" aria-label="Close">&times;</button>
+      </header>
+      <%= turbo_frame_tag :modal_content do %>
         <%= render "form", post: @post %>
-      </article>
-    </dialog>
-  <% end %>
+      <% end %>
+    </article>
+  </dialog>
 <% end %>
 ```
 
 ### Step 4: Stimulus Controller
 
-Key behaviors: `showModal()` on connect, `replaceChildren()` on disconnect (prevents stale content), `clickOutside` for backdrop close.
-
-See [references/dialog-examples.md](references/dialog-examples.md) for full Stimulus controller, CSS styling, and Tailwind variant.
+Open the dialog with `showModal()` when it connects. On native `close`, clear the containing modal frame so Escape, backdrop clicks and the Close button all discard stale content. See the [controller and styles](references/dialog-examples.md).
 
 ## Why Nested Turbo Frames?
 
-The nested frame pattern (`modal` > `modal_content`) prevents content flashing:
-
-```erb
-<%= turbo_frame_tag :modal do %>
-  <%= turbo_frame_tag :modal_content do %>
-    <dialog>...</dialog>
-  <% end %>
-<% end %>
-```
-
-**Problem without nested frame:**
-When a form inside the modal has validation errors and re-renders, the outer frame briefly shows the old content before replacing it.
-
-**Solution with nested frame:**
-The inner frame handles form re-renders independently, keeping the modal structure stable.
+[Turbo replaces only the contents of the matching frame](https://turbo.hotwired.dev/handbook/frames). Keep `modal_content` **inside** the dialog. A 422 response containing that frame updates the errors and form while the original dialog stays open. The outer `modal` frame hosts the entire dialog and can be cleared after a successful save.
 
 ## Form Handling in Modals
 
@@ -214,7 +198,7 @@ Native `<dialog>` provides focus trapping, ESC close, background inert, and top 
 
 - Visible close button (not just ESC)
 - `aria-labelledby` / `aria-describedby` for descriptive context
-- Focus return to trigger element on close (store `document.activeElement` in `connect()`)
+- Focus return to the opener or a meaningful surviving control after a stream update
 
 See [references/dialog-examples.md](references/dialog-examples.md) for enhanced accessibility and focus return examples.
 

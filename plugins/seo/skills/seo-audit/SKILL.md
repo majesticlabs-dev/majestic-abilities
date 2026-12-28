@@ -142,7 +142,7 @@ Do not infer a universal demotion from missing fields. State which reader questi
 
 ### Phase 5: AI and Answer Readiness
 
-Check Search Console: Search generative AI control (excluded sites cannot appear in AI Overviews/AI Mode) and the Generative AI performance report. Pages need to be indexed and snippet-eligible. Google says llms.txt, chunking and AI-specific rewriting are unnecessary.
+Check Search Console: the [effective Search generative AI setting](https://support.google.com/webmasters/answer/16908024) for each property and the [Generative AI performance report](https://support.google.com/webmasters/answer/16984139). A missing report alone cannot establish exclusion. Pages need to be indexed and snippet-eligible. Google says llms.txt, chunking and AI-specific rewriting are unnecessary.
 
 Assess extractability as an observed content property, not a citation promise:
 
@@ -163,6 +163,8 @@ Use attributable observations:
 - [ ] Server or CDN logs, if used, distinguish verified fetches from response mentions or citations
 - [ ] Technical changes, seasonality, demand, and search changes are considered before a cause is proposed
 - [ ] Missing rows are `unknown` or `partial`, not zero
+
+For an editorial, reputation, or site-structure review, use only the relevant [page review procedure](references/page-reviews.md).
 
 ## Finding Contract
 
