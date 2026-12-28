@@ -1,14 +1,5 @@
 # Infrastructure Quality Checks
 
-## Maintainability
-
-- Names reveal environment, purpose, and ownership without duplicating provider terminology.
-- Variables and outputs have useful descriptions and stable types.
-- Formatting and native validation pass.
-- Provider and module versions use intentional constraints and a committed lockfile.
-- Repeated values are centralized only when that improves consistency.
-- Comments explain operational constraints, not obvious syntax.
-
 ## Simplicity
 
 Prefer the smallest structure that preserves:

@@ -81,6 +81,8 @@ resource "hcloud_server" "db" {
   }
 
   # No public IP for database
+  # No egress without public IPs: configure a NAT gateway server and hcloud_network_route,
+  # or keep public IPv4 behind a firewall during bootstrap.
   public_net {
     ipv4_enabled = false
     ipv6_enabled = false
@@ -168,6 +170,12 @@ resource "hcloud_load_balancer_service" "http" {
     port     = 3000
     interval = 10
     timeout  = 5
+    retries  = 3
+
+    http {
+      path         = "/up"
+      status_codes = ["200"]
+    }
   }
 }
 

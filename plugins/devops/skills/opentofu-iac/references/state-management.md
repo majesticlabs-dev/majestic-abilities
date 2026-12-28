@@ -19,25 +19,10 @@ terraform {
     key            = "prod/network/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "terraform-state-locks"
+    use_lockfile   = true # OpenTofu 1.10+
 
     # Optional: assume role for cross-account
     role_arn = "arn:aws:iam::123456789012:role/TerraformStateAccess"
-  }
-}
-```
-
-**Setup DynamoDB for locking:**
-
-```hcl
-resource "aws_dynamodb_table" "terraform_locks" {
-  name         = "terraform-state-locks"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-
-  attribute {
-    name = "LockID"
-    type = "S"
   }
 }
 ```
@@ -68,7 +53,24 @@ terraform {
 
 ## OpenTofu State Encryption
 
-OpenTofu's built-in state encryption (not available in Terraform):
+OpenTofu's built-in state encryption (not available in Terraform). This applies to every key provider below.
+
+For [existing unencrypted state](https://opentofu.org/docs/language/state/encryption/), back up the state and keys securely and verify the recovery procedure first. Use a PBKDF2 passphrase of at least 16 characters.
+
+1. Add the following method inside `encryption` and temporarily replace the example's `state` block. Keep the selected key provider and encrypted method. Here the encrypted method is named `default`.
+
+   ```hcl
+   method "unencrypted" "migrate" {}
+   state {
+     method = method.aes_gcm.default
+     fallback {
+       method = method.unencrypted.migrate
+     }
+   }
+   ```
+
+2. Review a fresh plan and apply it with approval to rewrite the state. Verify that the backend contains encrypted state.
+3. Remove the unencrypted method and fallback, set `enforced = true` as below, and verify that a new plan can read the state.
 
 ### PBKDF2 Key Provider
 
@@ -194,7 +196,7 @@ tofu import 'aws_iam_user.users["alice"]' alice
 tofu import module.vpc.aws_vpc.main vpc-12345678
 ```
 
-### Import Blocks (OpenTofu 1.5+)
+### Import Blocks
 
 ```hcl
 import {
@@ -299,15 +301,6 @@ State contains sensitive values. Always:
         "s3:DeleteObject"
       ],
       "Resource": "arn:aws:s3:::company-terraform-state/*"
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "dynamodb:GetItem",
-        "dynamodb:PutItem",
-        "dynamodb:DeleteItem"
-      ],
-      "Resource": "arn:aws:dynamodb:*:*:table/terraform-state-locks"
     }
   ]
 }

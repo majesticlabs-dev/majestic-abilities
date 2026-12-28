@@ -15,6 +15,8 @@ Use only the sections matching the detected providers. Verify exact resource sem
 - Firewalls attach through explicit server IDs or reviewed label selectors.
 - Location, network-zone, architecture, and server-type choices are compatible.
 - Volumes, load balancers, floating IPs, and placement groups have clear lifecycle ownership.
+- Cloud Firewalls do not filter private network traffic.
+- `cx22`-`cx52` are retired, and so are `cpx11`-`cpx51` in FSN, NBG, HEL, and SIN.
 
 ## Cloudflare
 

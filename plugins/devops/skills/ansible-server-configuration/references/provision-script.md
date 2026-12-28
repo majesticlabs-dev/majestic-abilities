@@ -1,4 +1,4 @@
-# Integration with Terraform
+# Integration with OpenTofu
 
 ## Provision Script Pattern
 
@@ -20,7 +20,7 @@ SERVER_IP="$(tofu output -raw server_ip)"
 
 case "$SERVER_IP" in
   ""|*[!0-9A-Fa-f:.]*)
-    echo "Invalid server IP from Terraform output: $SERVER_IP" >&2
+    echo "Invalid server IP from OpenTofu output: $SERVER_IP" >&2
     exit 1
     ;;
 esac
