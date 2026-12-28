@@ -39,9 +39,9 @@ Source: <https://www.nature.com/articles/s41598-024-81575-9>
 
 Preserve the subject and core fact while leaving open only a question the story genuinely answers.
 
-### Prediction ceiling
+### Prediction accuracy
 
-Linguistic features predicted the winning member of an A/B pair only about 54 percent of the time (chance is 50) in one large analysis. This weak ceiling supports generating materially different candidates and testing them when possible instead of claiming one formula will win.
+Linguistic features predicted the winning member of an A/B pair only about 54 percent of the time (chance is 50) in one large analysis. This result describes that model and dataset. Test materially different candidates when possible.
 
 Source: <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281682>
 

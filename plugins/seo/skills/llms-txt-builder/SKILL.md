@@ -35,7 +35,7 @@ Support: support@example.com
 - [Pricing](URL): Description
 ```
 
-Only the H1 is required. Each H2 section is a list of `[name](url): note` links. Link to Markdown versions where they exist. A file may live at a subpath (`/docs/llms.txt`) and covers URLs under it. An optional `Base URL:` line resolves relative links. See https://llmstxt.org/.
+Only the H1 is required. Each H2 section is a list of `[name](https://example.com/docs): note` links. Link to Markdown versions where they exist. A file may live at a subpath (`/docs/llms.txt`) and covers URLs under it. An optional `Base URL:` line resolves relative links. See https://llmstxt.org/.
 
 ## Best Practices
 

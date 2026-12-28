@@ -48,7 +48,13 @@ For multi-step work, record the required steps and the evidence that closes each
 
 ## 2. Build the evidence base
 
-Inspect the smallest relevant set of guidance, source, callers, consumers, tests, configuration, commands, and runtime boundaries. Keep current executable behavior separate from historical records, supported inference, hypotheses, and unknowns.
+Inspect the smallest relevant set of guidance, source, callers, consumers, tests, configuration, commands, and runtime boundaries. For an investigation, trace the entry point to the observable result. Cite a decision record, commit, or discussion for historical rationale. Label inferred intent and distinguish source inspection from observed runtime behavior.
+
+Load a standard operating procedure only when the request calls for it. Follow the project's own conventions where they apply.
+
+- [Complexity review](references/complexity-review.md) for repeated scans, rendering costs, or N+1 queries.
+- [Structured logging](references/structured-logging.md) for event fields, correlation across services and jobs, or redaction.
+- [Multi-agent architecture](references/multi-agent-architecture.md) for designing a persistent product with multiple agents. This does not authorize session delegation.
 
 For a plan or material implementation choice, invoke `implementation-planning` when repository inspection, caller usage, risk tracing, or verification design is needed. Keep the plan proportional to the request. Use a disposable local experiment only when a material choice cannot be resolved from source and the experiment can run within the existing authority. A plan or experiment does not authorize implementation or production readiness.
 
@@ -81,7 +87,9 @@ When technical documentation is part of the requested deliverable, verify comman
 
 ### Project-specific verification
 
-Load `verifier/SKILL.md` from the project's local skill directory when present. Select checks from the current task's acceptance criteria and changed interfaces. Run the actual UI, CLI, API, or other user path against the intended build in disposable state. Existing end-to-end tests can provide this interaction when they exercise the affected boundary. Require actual results, not just loaded instructions or a delegate's acknowledgment.
+Load the project's `verifier/SKILL.md` when present. If the client does not list it, check the configured project roots, `.claude/skills/verifier/`, and `.agents/skills/verifier/` before concluding it is absent. Report discovery problems and use any applicable checks you can run directly.
+
+Select checks from the current task's acceptance criteria and changed interfaces. Run the actual UI, CLI, API, or other user path against the intended build in disposable state. Existing end-to-end tests can provide this interaction when they exercise the affected boundary. Require actual results, not just loaded instructions or a delegate's acknowledgment.
 
 Link each material acceptance criterion to its expected result, observed result, and reviewable artifact. For UI work, capture and inspect screenshots and/or video of the relevant states and interactions. For other interfaces, retain commands, responses, exit status, and resulting state as appropriate. A green build or health response alone does not prove the user path.
 
@@ -95,7 +103,9 @@ Confirm that the process, binary, or served asset used for proof includes the ch
 
 Run the narrowest existing project checks that prove the requested behavior, plus checks required by repository policy. Use disposable data and an isolated or proven read-only environment.
 
-Use a code reviewer you can invoke yourself (for example `/code-review` in Claude Code), delegate to a reviewer subagent, or review the diff inline, when the user asks for a code review or the change has concrete risk that warrants a separate review. Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
+For a requested review or a change with concrete risk, review the diff inline, use an available host reviewer, or delegate when authorized. Confirm the comparison base and trace changed behavior through its callers. Rank findings by impact and give the location, trigger, consequence, and smallest correction for each. Separate unverified risks from demonstrated defects.
+
+Invoke `test-reviewer` when test coverage, assertions, isolation, or failure cases need a separate review. Keep each review within the requested files and behavior.
 
 Use a reviewer who did not write the change when independent review is requested or needed. Require each delegate's actual result before treating its work as complete. The main agent inspects the resulting change set, resolves material defects, and verifies any corrections.
 
