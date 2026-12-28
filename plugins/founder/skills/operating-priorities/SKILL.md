@@ -22,7 +22,7 @@ Collect before prescribing. Label estimates when evidence is incomplete.
 - Available outcome evidence for major activities
 - What the leader believes must happen this week and this month
 
-Hand off runway, unit economics, and hiring ROI analysis to `bootstrapped-finance`; longer-horizon company direction to `company-strategy`; pricing and packaging to `pricing-strategy`; demand validation to `product-validation`; growth-metric definition to `north-star-metric`; and launch shipping decisions to `launch-readiness`. Do not invent motives or fabricate opportunity costs.
+Hand off runway, unit economics, and hiring ROI analysis to `bootstrapped-finance`; longer-horizon company direction to `company-strategy`; and launch shipping decisions to `launch-readiness`. For pricing, demand, or growth uncertainties, name the customer segment, observed buying behavior, and measurable customer outcome needed to decide. Do not invent motives or fabricate opportunity costs.
 
 ## Workflow
 

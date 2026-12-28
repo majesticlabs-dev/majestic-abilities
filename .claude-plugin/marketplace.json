@@ -63,7 +63,7 @@
       "name": "majestic-founder",
       "source": "./plugins/founder",
       "description": "Founder decisions: company strategy, plan review, priorities, technology impact, bootstrapped finance, go-to-market, fundraising asks, and launch readiness.",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "founder",
       "keywords": [
         "founder",
@@ -75,7 +75,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
-      "version": "5.0.3",
+      "version": "5.0.4",
       "category": "frontend",
       "keywords": [
         "frontend",
