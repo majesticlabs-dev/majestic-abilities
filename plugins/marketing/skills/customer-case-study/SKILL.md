@@ -33,7 +33,7 @@ Own the approved customer-success narrative and its derivatives. Do not invent r
 
 1. **Permission and evidence register**
 2. **Full case study or requested primary format**
-3. **Approved derivative snippets**
+3. **Derivative drafts with approval status per channel**
 4. **Claims, attribution, and approval gaps**
 5. **Publication checklist**
 
@@ -44,4 +44,4 @@ Own the approved customer-success narrative and its derivatives. Do not invent r
 - Quotations remain exact and approval status is visible.
 - Customer identity and sensitive details follow explicit permission.
 - No asset is presented as publication-ready while required approval is missing.
-- A material connection is disclosed next to the testimonial. The testimonial reflects the customer's honest experience, and no incentive depends on positive wording (US: 16 CFR 255.1, 255.5; 465.5 for insiders).
+- Disclose material connections clearly beside the testimonial in each format. Preserve the customer's honest experience. Never condition an incentive on a particular sentiment. Check [US endorsement guidance](https://www.govinfo.gov/content/pkg/FR-2023-07-26/html/2023-14795.htm) and [review and insider rules](https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm) where applicable.

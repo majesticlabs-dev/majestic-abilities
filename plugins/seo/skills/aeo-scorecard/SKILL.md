@@ -89,7 +89,7 @@ Use current provider documentation before changing robots policies or interpreti
 
 `Google-Extended` is a robots control token. It has no separate HTTP user-agent. It governs Google's training and non-Search grounding uses and does not control Google Search inclusion or ranking. Do not tell users to find `Google-Extended` in GA4.
 
-Before interpreting Google AI data, record the property's Search generative AI control (Search Console > Settings > Search generative AI). Excluded sites get no AI Overview or AI Mode impressions ([help](https://support.google.com/webmasters/answer/16908024)).
+Before interpreting Google AI data, record the property's Search generative AI control (Search Console > Settings > Search generative AI). Check [inheritance, overrides, and propagation](https://support.google.com/webmasters/answer/16908024) for the exact property. A missing report can reflect too few impressions. Mark it unavailable and verify the control separately.
 
 For OpenAI, keep roles distinct: `OAI-SearchBot` supports search, `GPTBot` concerns training, and `ChatGPT-User` is user-initiated retrieval (robots.txt rules may not apply to it). Search, training, and user-fetch permissions are separate. No bot-provider connection is required for this standalone scorecard. If logs are unavailable, record access as unavailable rather than inferring it from answer results.
 

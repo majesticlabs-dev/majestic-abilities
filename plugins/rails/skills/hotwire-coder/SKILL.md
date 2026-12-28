@@ -19,7 +19,7 @@ description: "Hotwire and Stimulus features: Turbo Drive, Frames, Streams, morph
 ```ruby
 def create
   @post = Post.new(post_params)
-  @post.save ? redirect_to(@post, notice: "Created!") : render(:new, status: :unprocessable_entity)
+  @post.save ? redirect_to(@post, notice: "Created!", status: :see_other) : render(:new, status: :unprocessable_entity)
 end
 ```
 
@@ -66,7 +66,7 @@ end
 <div id="comments"><%= render @post.comments %></div>
 ```
 
-> **Note:** Action Cable provides at-most-once delivery, which can lose chunks on reconnection. For LLM streaming or features requiring message delivery guarantees, use AnyCable; its gem ships its own skill in anycable/anycable-rails.
+> **Note:** Action Cable provides at-most-once delivery, which can lose chunks on reconnection. For resumable streams, persist progress and replay missed events from a cursor or fetch the current snapshot on reconnect. Test a dropped connection and duplicate delivery.
 
 ## Turbo 8 Morphing
 
@@ -116,14 +116,14 @@ A redirect after a form inside a frame is loaded into that frame; if the target 
 <turbo-frame id="posts_page_<%= @page.number %>" target="_top">
   <%= render @posts %>
   <% if @page.next %>
-    <turbo-frame id="posts_page_<%= @page.next %>" src="<%= posts_path(page: @page.next) %>" loading="lazy">
+    <turbo-frame id="posts_page_<%= @page.next %>" target="_top" src="<%= posts_path(page: @page.next) %>" loading="lazy">
       <p>Loading more...</p>
     </turbo-frame>
   <% end %>
 </turbo-frame>
 ```
 
-Each response is a `<turbo-frame id="posts_page_N">` holding that page's posts plus the next lazy frame, `posts_page_N+1`. A single frame cannot infinite-scroll. `target="_top"` lets links inside a post open the full page instead of looking for the frame.
+Each response is a `<turbo-frame id="posts_page_N">` holding that page's posts plus the next lazy frame, `posts_page_N+1`. Set `target="_top"` on **each lazy frame** so links on later pages also open the full page. [Turbo keeps the requesting frame](https://turbo.hotwired.dev/handbook/frames) and replaces its contents, so attributes on the response wrapper do not carry over.
 
 ## Anti-Patterns
 

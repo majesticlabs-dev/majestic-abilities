@@ -9,9 +9,16 @@ Use one chain directory for all sessions that continue the same task:
     <timestamp>-<old-session-id>.md
 ```
 
-`HANDOFF.md` is the latest finalized transfer. Each finalized transfer must also have an immutable history copy with identical content. Use a UTC timestamp that is safe in filenames, for example `20260514T193012Z`.
+`HANDOFF.md` is the latest finalized transfer. At finalization, save an identical copy in history. Leave history unchanged when `to_session` is later filled in. Use a UTC timestamp that is safe in filenames, for example `20260514T193012Z`.
 
 A host can keep a Yellow-stage draft beside these files, but the draft must not replace `HANDOFF.md` until it passes the final quality gate.
+
+## Local storage
+
+1. Check the destination before writing. In a Git checkout, use `git ls-files -- <chain-dir>` to detect tracked files and `git check-ignore -q -- <path>` on each intended path separately. Ignore rules cannot protect files Git already tracks.
+2. For a new, unignored `.handoffs/` directory, create `.handoffs/.gitignore` containing `*`. Preserve any existing rules. If an existing store is unignored, put the new ignore file in a fresh chain directory to avoid hiding unrelated files.
+3. Verify the actual draft, temporary, history and final paths are ignored before any sensitive write. If the chain is tracked or cannot be kept local, use an authorized private location outside the checkout and report the path.
+4. For another machine, identify the handoff and any uncommitted work that must travel separately. A Git pull cannot transfer untracked files. Transfer only to an authorized destination.
 
 ## Canonical Template
 
@@ -135,7 +142,7 @@ For a finalized handoff:
 5. Atomically rename a validated temporary copy over `HANDOFF.md`.
 6. Re-read both files and confirm that their content is identical.
 
-If any step fails, keep the old `HANDOFF.md`, report the failure, and do not end the current session.
+If a step fails, stop the transfer and report the failure. Preserve the previous handoff until replacement. If the final comparison fails, identify which copy is valid before resuming.
 
 ## Resume Instruction
 

@@ -20,9 +20,9 @@ Ask the user for:
 4. **Existing Content** - Do you have a site/blog already?
 5. **Product and Competitors** - Needed only for buying-intent keywords or coverage gaps
 
-## The 6 Circles Method
+## Example topic cluster
 
-Generate 13 content ideas from a single seed keyword using nested topic clusters.
+Use the following cluster as a brainstorming example. Merge overlapping intents and omit weak topics. A candidate does not imply a new page.
 
 ### Structure
 
@@ -70,7 +70,7 @@ Use whatever search and research tools are available plus the user's Search Cons
 
 ## Research Protocol
 
-### Step 1: Seed Generation (50-100 keywords)
+### Step 1: Seed Generation
 
 ```markdown
 ## Seed Keywords for [Niche]
@@ -104,28 +104,16 @@ For each target keyword, analyze top 10 results:
 | Signal | What to Look For | Opportunity If... |
 |--------|------------------|-------------------|
 | **Content Depth** | Subquestions answered, evidence, examples | Top results miss what the searcher needs |
-| **Freshness** | Publication date, last update | Top results are 2+ years old |
+| **Freshness** | Publication date, last update | Material facts or instructions have changed |
 | **Format Match** | Does format match intent? | Results don't match searcher need |
 | **Authority Gap** | Domain strength of rankers | Small sites ranking (not all big brands) |
 | **Content Gaps** | Missing subtopics, unanswered questions | PAA questions not covered |
 
 ### Step 3: Prioritization Matrix
 
-Score each keyword 1-10 from recorded evidence; leave a cell `unknown` without it:
+Group equivalent queries by intent. Compare buyer fit, observed demand, unmet needs, and the evidence the site can contribute. Distinguish Search Console impressions for this property from market-wide search volume. Record market, period, and source for estimates. Leave missing data `unknown`.
 
-| Keyword | Demand | Competition | Intent Fit | Opportunity |
-|---------|--------|-------------|------------|-------------|
-| [keyword] | [1-10] | [1-10, lower=easier] | [1-10] | Demand - Competition |
-
-**Prioritize:** Opportunity score >3, Intent fit >6
-
-### Sweet Spot Targets
-
-| Site Stage | Monthly Search Volume | Competition Level |
-|------------|----------------------|-------------------|
-| New site (0-6 months) | 100-500 | Low |
-| Growing site (6-18 months) | 500-2,000 | Low-Medium |
-| Established site (18+ months) | 1,000-10,000 | Medium |
+Choose the existing page that best serves each intent. Propose a new page only for a distinct need. Rank opportunities by evidence and explain the tradeoff. If the team uses a scoring model, show inputs and uncertainty.
 
 ## Buying-intent modifiers
 
@@ -140,7 +128,7 @@ Do not report volume without a data source.
 
 ## Coverage gaps
 
-Use when the user has a site or names competitors. Inventory the sitemaps (yours and competitors'), map the pages into topic clusters, then list the gaps.
+Use when the user has a site or names competitors. Use available sitemaps and observed pages to map topic clusters. Missing from a sitemap does not prove absence or ranking. Mark partial inventories explicitly.
 
 | Topic | Your Content | Competitor A | Competitor B | Gap |
 |-------|--------------|--------------|--------------|-----|
@@ -149,10 +137,10 @@ Use when the user has a site or names competitors. Inventory the sitemaps (yours
 
 | Gap Type | Indicators | Priority |
 |----------|------------|----------|
-| Missing topic | Competitor ranks, you don't | High |
+| Missing topic | Verified reader need with no suitable page | Assess fit |
 | Shallow coverage | Your page leaves the reader's question unanswered | High |
-| Outdated | No update in 12+ months | Medium |
-| Missing format | They have video, you don't | Medium |
+| Outdated | A material claim has changed | Assess impact |
+| Missing format | Another format better demonstrates the task | Assess usefulness |
 
 Do not create a page per query variation; Google treats this as scaled content abuse when done to manipulate rankings or AI responses.
 
@@ -161,7 +149,7 @@ Do not create a page per query variation; Google treats this as scaled content a
 ```markdown
 # Keyword Research: [Niche/Topic]
 
-## 6 Circles Content Plan
+## Candidate topics by intent
 
 ### Primary Keyword: [keyword]
 - Monthly searches: [volume (source, date) or unknown]
@@ -187,11 +175,11 @@ Do not create a page per query variation; Google treats this as scaled content a
 
 | Priority | Topic | Keyword | Volume (source, date) | Difficulty | Opportunity |
 |----------|-------|---------|-----------------------|------------|-------------|
-| 1 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
-| 2 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
-| 3 | [topic] | [keyword] | [volume or unknown] | [1-10 or unknown] | [score or unknown] |
+| 1 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
+| 2 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
+| 3 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
 
-## Quick Wins (Low Competition, Decent Volume)
+## Candidate improvements with evidence
 - [keyword 1] - [rationale]
 - [keyword 2] - [rationale]
 - [keyword 3] - [rationale]
@@ -232,7 +220,7 @@ site:reddit.com "[niche]" + "vs"
 - **Complaints about existing solutions** → Angle differentiation
 - **Terminology and slang** → Keyword variations
 - **Recommended resources** → Competitor analysis
-- **Upvote patterns** → Topic demand signals
+- **Upvote patterns** → Community interest, never a search volume estimate
 
 ## What This Skill Does NOT Do
 

@@ -33,7 +33,7 @@ Do not turn a topic score into a forecast of reach, demand, or revenue.
 
 ## Phase 2: Add Only Relevant Channel Work
 
-If a professional social platform is a supported channel for the audience and goal, invoke the `social-content` skill. Pass the platform, account, audience, source material, proof, voice, capacity, desired action, and permission boundary. Verify current platform limits and policy constraints, and keep posts or threads as drafts unless publishing is separately authorized.
+If a professional social platform is a supported channel for the audience and goal, invoke the `social-content` skill. Pass the platform, account, audience, source material, proof, voice, capacity, desired action, and permission boundary. Verify current platform limits and policy constraints, and deliver drafts only. Leave posting and interactions to the account owner.
 
 If a recurring newsletter is an appropriate channel and an owned audience, editorial promise, sources, and sending owner exist, draft one edition around a single reader payoff: subject and preview options, sections, one primary action, verified links, sponsorship labelled, and a feedback loop. Keep it a draft. Do not invent a subscriber list, deliverability result, sending configuration, or compliance completion.
 
@@ -41,7 +41,7 @@ If either channel is not supported by evidence or capacity, record it as unselec
 
 ## Phase 3: Design The Learning Loop
 
-For the selected organic test and, when useful, the proposed paid test, define one decision, one primary variable per experiment, a control or comparison, instrumentation, primary metric, guardrails, contamination risks, cost, and decision rules. Use the user's measurement window, or mark timing unresolved in the plan. Low-volume results remain provisional, and no winner is declared from inadequate evidence. Fix the primary outcome, the needed sample (from baseline and minimum meaningful effect) and the stop date before launch, and do not stop early on a good-looking interim result. Classify each result keep, discard or inconclusive. Variants never use deception, false urgency, hidden terms or exploitative segmentation.
+For the selected organic test and, when useful, the proposed paid test, define one decision, one primary variable per experiment, a control or comparison, instrumentation, primary metric, guardrails, contamination risks, cost, and decision rules. Use the user's measurement window, or mark timing unresolved in the plan. Low-volume results remain provisional, and no winner is declared from inadequate evidence. Before launch, specify the assignment unit, primary outcome and denominator, minimum meaningful effect, sample needed from the baseline, observation window and stopping rule. Do not stop early for a promising interim result or infer causality from an uncontrolled comparison. Classify each result keep, discard or inconclusive. Variants never use deception, false urgency, hidden terms or exploitative segmentation.
 
 ## Phase 4: Make The Paid-Spend Decision
 

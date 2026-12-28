@@ -45,3 +45,5 @@ Own strategic market identity and message choices. Writing voice and finished ca
 ## Reference
 
 Use [positioning-claim-gates.md](references/positioning-claim-gates.md) for the value-currency, level-fit, price-story, opposite-test, and truth-gate rules when drafting or auditing claims.
+
+For a research brief, name shortlist, or offer review, use only the requested [supporting procedure](references/positioning-decisions.md).

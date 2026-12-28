@@ -2,7 +2,7 @@
 
 ## Post-Provisioning with Ansible
 
-Cloud-init runs at first boot. For ongoing configuration or re-running setup, use Ansible.
+The cloud-init example creates `deploy` and disables root login. Wait for first boot to finish and verify key access as `deploy` before running Ansible. For a different image, select its configured SSH user.
 
 ```hcl
 # outputs.tf
@@ -14,7 +14,7 @@ output "server_ip" {
 output "ansible_inventory" {
   value = <<-EOT
     [web]
-    ${hcloud_server.app.ipv4_address} ansible_user=root
+    ${hcloud_server.app.ipv4_address} ansible_user=deploy
   EOT
   description = "Ansible inventory content"
 }

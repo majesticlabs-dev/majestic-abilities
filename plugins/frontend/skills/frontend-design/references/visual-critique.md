@@ -1,6 +1,6 @@
 # Visual Critique
 
-Use this review after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
+Judge what users can see and do. Start with the current screen for cleanup or the first rendered pass for a new design.
 
 ## Evidence
 
@@ -29,6 +29,21 @@ Assess the interface in this order:
 7. **Resilience:** Does the design hold at small viewports, with keyboard input, visible focus, sufficient contrast, and reduced motion?
 
 Compare the result with strong professional work in the selected direction. Do not reward novelty that reduces comprehension or usability.
+
+## Clean up an existing UI
+
+Identify the user's next decision. Capture desktop and mobile views before editing. Keep anything the user needs to understand, complete, or recover from the task.
+
+| Check | Decision |
+| --- | --- |
+| Copy | Cut explanations that repeat a label or fact. Name the action on each button. Keep field requirements, consequences, and recovery instructions visible. |
+| Data | Replace invented metrics with verified figures or omit them. Keep counts and badges that affect a decision. When the selected Overdue tab stays visible, drop repeated “Overdue” badges from rows and keep “Disputed” warnings. |
+| Hierarchy | Remove nested cards, borders, or decorative icons where spacing and type already convey the grouping. Place controls beside what they change and give the primary action clear priority. |
+| States | Reserve space while results load. Show an empty state only once the result is known. Let users clear filters that hide all results. Explain how to recover from a failed request. |
+
+When removing UI, check for other consumers before deleting obsolete handlers, styles, or data requests. Leave unrelated screens alone.
+
+Compare the same data and states at the original desktop and mobile widths. Check wrapping and layout shifts during loading. Repeat the primary task by keyboard and check visible focus. For shareable views, reload the URL and confirm it restores the selected tab and filters. Report any checks you couldn't perform.
 
 ## Output
 

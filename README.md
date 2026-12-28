@@ -17,6 +17,7 @@ You can install:
 - [Install the Pi package](#install-the-pi-package)
 - [Install with the Skills CLI](#install-with-the-skills-cli)
 - [Browse the catalog](#browse-the-catalog)
+- [Upgrade existing installations](docs/catalog-upgrade.md)
 - [Cookbooks](#cookbooks)
 - [Engineering workflow guide](#engineering-workflow-guide)
 - [Explicit Invocation](#explicit-invocation)
@@ -34,7 +35,7 @@ You can install:
 | The same selected abilities across several agents | Skills CLI | The named abilities for each selected agent |
 | One local category in Cursor during development | Local symlink | All abilities in the linked category |
 
-Native plugins keep skill descriptions namespaced by category. Installing only the categories you use reduces the descriptions loaded into each session.
+Native plugins group skills by category. Install just the categories you use to keep the available skill list small.
 
 ## Install Native Category Plugins
 
@@ -188,7 +189,7 @@ The CLI normally recommends symlinks so several agents can share one canonical i
 
 The catalog contains 87 skills plus seven cookbooks. Two repository-operating skills bring the Skills CLI inventory to 96 abilities. Follow a category link to browse its skill directories, or run `npx skills add majesticlabs-dev/majestic-marketplace --list` to see the exact inventory.
 
-For Cloudflare, install Cloudflare's own skills from [cloudflare/skills](https://github.com/cloudflare/skills).
+For Cloudflare, see the [migration guide](docs/catalog-upgrade.md#cloudflare) and [Cloudflare's own skills](https://github.com/cloudflare/skills).
 
 | Category | Plugin | Skills | Focus |
 | --- | --- | ---: | --- |
@@ -221,7 +222,7 @@ The Skills CLI can discover these skills, but category plugins do not ship them 
 
 ## Cookbooks
 
-Cookbooks are user-invoked workflows that sequence catalog skills by name. Catalog skills remain self-contained and do not reference sibling skills.
+Cookbooks are user-invoked workflows that sequence catalog skills by name. They can require only skills available to the model. Catalog skills remain self-contained and do not reference sibling skills.
 
 | Cookbook | Location | Required categories | Purpose |
 | --- | --- | --- | --- |
@@ -237,11 +238,13 @@ Each cookbook lives in the plugin that owns its primary user trigger and output.
 
 ## Engineering workflow guide
 
-Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, create a project verifier, and run engineering tasks.
+Use the [engineering workflow guide](docs/engineering-workflow.md) to install the workflow, [upgrade a 5.x Skills CLI project](docs/engineering-workflow.md#upgrade-from-engineer-5x), create a project verifier, and request specialized reviews.
 
 ## Explicit Invocation
 
-These 15 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Skills with `disable-model-invocation` cannot be uploaded to claude.ai, because that field is outside the Agent Skills specification.
+These 15 skills require explicit invocation. Each sets `disable-model-invocation: true` for Claude Code and Pi, and `allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. The frontmatter switch is a [Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) and [Pi](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) extension. [Codex](https://developers.openai.com/codex/skills/) uses its own policy. Strict Agent Skills validators reject the extension. Check target support before distributing these skills to other clients.
+
+A standalone standard operating procedure produces a repeatable deliverable and defers to the team's own process. Invoke it by name. An optional procedure inside a skill ships with its parent and needs no separate install.
 
 - [ai-search-visibility-foundation](plugins/seo/skills/ai-search-visibility-foundation/SKILL.md)
 - [editorial-planning](plugins/marketing/skills/editorial-planning/SKILL.md), standard operating procedure
@@ -307,7 +310,7 @@ scripts/check-cookbooks.sh
 scripts/check-skills-cli.sh
 ```
 
-The checks validate plugin manifests, the exact public inventory, cookbook placement, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `benchmark-optimization`, `company-values`, `manual-service-pilot`, `og-images`, `project-wiki`, `scannable`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
+The checks validate plugin manifests, the exact public inventory, matching invocation policies, cookbook placement and dependency eligibility, referenced skill names, cookbook installation commands, default Skills CLI discovery, and installs of `rails-feature`, `first-customers`, `marketing-plan`, and `engineering-workflow` with their declared dependencies, plus `benchmark-optimization`, `company-values`, `manual-service-pilot`, `og-images`, `project-wiki`, `scannable`, and `video-production`. The Skills CLI smoke check requires Node.js and network access for its pinned CLI package. Pass a public repository source as its first argument to test the published source after release.
 
 ## License
 
