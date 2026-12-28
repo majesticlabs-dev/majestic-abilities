@@ -1,19 +1,8 @@
 # UI Implementation Constraints
 
-Specific, measurable rules for professional-grade interface implementation.
+Use these as design starting points. Follow the product's existing type scale, writing conventions, layout direction, and component system. Check actual content, zoom, and supported locales.
 
 ## Typography System
-
-### The Rule of Four
-
-Limit designs to **4 font sizes** maximum:
-
-| Level | iOS Standard | Usage |
-|-------|--------------|-------|
-| Titles/Actions | 17px | Primary headings, CTAs |
-| Subtitles/Body | 15px | Body text, subtitles |
-| Secondary Actions | 13px | Secondary buttons, links |
-| Metadata | 11px | Timestamps, captions |
 
 ### Vertical Rhythm
 
@@ -30,7 +19,7 @@ Limit designs to **4 font sizes** maximum:
 
 ### Readability Constraints
 
-- **Max line length**: 9 words or 50-60 characters
+- Try 50–70 characters for prose and adjust for the typeface and language
 - **Baseline alignment**: Align different font sizes to baseline, not vertical center
 
 ### Text Cases
@@ -47,7 +36,7 @@ Limit designs to **4 font sizes** maximum:
 
 ### HSB Color Model
 
-Work in HSB (Hue, Saturation, Brightness) instead of HEX for easier manipulation.
+Use the project’s token format. Hue, saturation, and brightness can help explore variants.
 
 **Creating Rich Darks:**
 ```
@@ -61,7 +50,7 @@ RIGHT: Increase saturation + decrease brightness
 
 ### WCAG Accessibility
 
-**Minimum contrast ratio: 4.5:1** (AA Rating) for all essential UI elements.
+[WCAG AA text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) requires 4.5:1 for normal text, including placeholders, and 3:1 for large text (18 pt regular or 14 pt bold and up), subject to the stated exceptions. Measure actual rendered colors, including transparency. [Required visual information](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) for active controls, states, and custom focus indicators needs 3:1 against adjacent colors.
 
 **When white text fails contrast:**
 - Flip it: Use darker text on lighter background version of that color
@@ -112,7 +101,7 @@ Most effective depth technique - suggests layers without relying on shadows.
 
 - Keep short and descriptive
 - Always visible (never hide on input)
-- **Top-aligned labels**: Fastest completion rates, best for mobile
+- Keep each label with its input when the form wraps. Try top-aligned labels in narrow layouts
 
 ### Placeholders
 
@@ -129,8 +118,8 @@ Design for ALL states:
 | Inactive | Default appearance |
 | Hover | Subtle highlight |
 | Focused | Colorful border |
-| Error | Red highlight + icon |
-| Validated | Green checkmark |
+| Error | Describe the problem and fix in text associated with the field |
+| Validated | Indicate success in text when confirmation is useful |
 
 ### Selection Controls
 
@@ -167,8 +156,7 @@ Example: 16px top/bottom, 32px left/right
 ```
 
 **Touch Targets:**
-- Minimum: 48×48dp (~9mm)
-- Prevents tap mistakes
+- Check [pointer target size and spacing](web-interface-standards.md#touch-targets) on all devices.
 
 **Placement:**
 - Right side = progression (Next, Submit)
@@ -177,7 +165,7 @@ Example: 16px top/bottom, 32px left/right
 ### Mobile Navigation
 
 - Use labels WITH icons in tab bars (icons alone are ambiguous)
-- Menu elements: minimum 44px for easy tapping
+- Aim for 44 × 44 CSS pixels for touch comfort
 
 ---
 
@@ -185,8 +173,7 @@ Example: 16px top/bottom, 32px left/right
 
 ### Readability
 
-- Minimum font size: 12pt
-- Avoid smaller text
+- Test dense rows with realistic data and enlarged text. Keep headers and values associated.
 
 ### Alignment
 

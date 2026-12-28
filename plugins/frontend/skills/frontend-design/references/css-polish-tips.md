@@ -4,45 +4,23 @@ Quick wins for accessibility, scroll behavior, and debugging.
 
 ## Accessibility Debugging
 
-Highlight problems during development:
+Use selectors to find candidates for inspection. They cannot determine an accessible name or the purpose of an image.
 
 ```css
-/* Images missing alt text */
-img:not([alt]) {
-  border: 5px solid red;
-}
-
-/* Empty alt (decorative) vs missing alt */
-img:not([alt]) { outline: 5px solid red; }      /* Missing - bad */
-img[alt=""] { outline: 5px solid orange; }      /* Empty - intentional decorative */
-
-/* Links without accessible text */
-a:not([aria-label]):empty {
-  outline: 3px solid red;
-}
-
-/* Buttons without accessible names */
-button:not([aria-label]):empty {
-  outline: 3px solid red;
-}
-
-/* Form inputs without labels */
-input:not([id]):not([aria-label]) {
-  outline: 3px solid red;
-}
+img:not([alt]) { outline: 3px solid red; }
+img[alt=""] { outline: 3px dashed orange; }
 ```
+
+Use the [WAI decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) in context. Empty alt text can be correct for decorative or redundant images. An informative image needs a useful equivalent. When an image alone labels a link or button, convey the action or destination. Inspect computed names for controls, including wrapping labels, SVG icons, and `aria-labelledby` references. Test the interaction by keyboard.
 
 ## Scroll Behavior
 
-Essential scroll polish for any site:
+Match the offset to the actual sticky header. Preserve native scroll chaining unless a specific nested surface needs containment.
 
 ```css
 html {
   /* Account for fixed headers on anchor jumps */
-  scroll-padding-top: var(--header-height, 80px);
-
-  /* Prevent scroll chaining (bounce at boundaries) */
-  overscroll-behavior: none;
+  scroll-padding-top: var(--header-height, 0px);
 
   /* Smooth anchor navigation */
   scroll-behavior: smooth;
@@ -61,13 +39,8 @@ html {
 ```css
 /* Better focus visibility */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus, currentColor);
   outline-offset: 2px;
-}
-
-/* Remove outline for mouse users */
-:focus:not(:focus-visible) {
-  outline: none;
 }
 
 /* Custom text selection */
@@ -79,22 +52,7 @@ html {
 
 ## Performance Hints
 
-```css
-/* Hint browser about expensive animations */
-.will-animate {
-  will-change: transform, opacity;
-}
-
-/* Contain layout recalculations */
-.card {
-  contain: layout style paint;
-}
-
-/* Hardware acceleration for smooth animations */
-.smooth-transform {
-  transform: translateZ(0);
-}
-```
+Use a trace to verify a bottleneck first. Apply `will-change` only around expensive transitions, then release it. Test containment for clipping of focus indicators and positioned children. Recheck memory and frame timing after the change.
 
 ## Defensive CSS
 
@@ -109,13 +67,6 @@ img {
 .text-content {
   overflow-wrap: break-word;
   word-break: break-word;
-}
-
-/* Flexbox gap fallback detection */
-@supports not (gap: 1rem) {
-  .flex-container > * + * {
-    margin-left: 1rem;
-  }
 }
 ```
 

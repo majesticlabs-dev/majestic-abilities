@@ -119,3 +119,13 @@ Ask `agent-ready-repository` to audit or split scoped instructions. The former `
 | `dbt-development` | Use the [dbt procedure](../plugins/data/skills/data-pipeline-design/references/incremental-loads.md#dbt) for incremental models and snapshots. Follow project conventions for general dbt development. |
 | `csv-wrangling` | Ask `data-pipeline-design` for [CSV recovery](../plugins/data/skills/data-pipeline-design/references/csv-recovery.md) before ingestion. |
 | `data-quality`, `anomaly-detection` | Use `data-validation` for quality gates and alerts or ask for an [anomaly review](../plugins/data/skills/data-validation/references/anomaly-review.md). |
+
+## Frontend
+
+Call `frontend-design` for the task below. Request review only to leave files unchanged.
+
+| Former skill | Current procedure |
+| --- | --- |
+| `visual-validator` | [Verify a rendered change](../plugins/frontend/skills/frontend-design/references/visual-critique.md) against the requested goals, mockup, and states. |
+| `ui-code-auditor` | [Review UI code](../plugins/frontend/skills/frontend-design/references/web-interface-standards.md#review-ui-code) in the requested scope. |
+| `frontend-performance` | [Measure performance](../plugins/frontend/skills/frontend-design/references/web-interface-standards.md#measure-performance) using traces and real-user data where available. |

@@ -1,6 +1,6 @@
 # Visual Critique
 
-Judge what users can see and do. Start with the current screen for cleanup or the first rendered pass for a new design.
+Use this procedure to verify a requested change or critique a rendered interface. For review only, report findings and skip the correction loop. Start with the current screen for cleanup or the first rendered pass for a new design.
 
 ## Evidence
 
@@ -8,13 +8,15 @@ Review representative desktop and mobile screenshots. Include important interact
 
 Record the product goal, audience, intended tone, and the role of each supplied reference. Use inspiration to judge quality and direction. Use an approved implementation mockup to check the views and states it specifies.
 
-When an independent reviewer is available, provide only the screenshots and review context. Withhold code, implementation history, prior feedback, and target scores so those details do not bias the review.
+Check each requested outcome against the render and any supplied design system. Look for evidence of regressions. Compare the same data, theme, viewport, and interaction state. Measure dimensions, colors, and contrast with tools. Mark missing measurements explicitly. Exercise keyboard navigation, zoom, and motion when relevant. A still image alone cannot verify behavior.
+
+Keep captures local unless sharing is authorized. Use representative data without private content.
 
 ## Compare an Approved Mockup
 
 1. Render the same viewport, content, and interaction state where possible. Identify any differences in the setup that limit comparison.
 2. Compare hierarchy, geometry, type, color, imagery, and controls side by side. For each material gap, record what the mockup shows, what the render shows, and the correction. For example, a primary action visible beside the title in the mockup wraps below it in the render at the same width.
-3. Reproduce that view after the fix and mark the gap resolved only when the new render confirms it. Recheck affected responsive states. For unspecified sizes, judge usability and hierarchy and identify the adaptation as a design decision.
+3. When fixes are in scope, reproduce that view after the fix and mark the gap resolved only when the new render confirms it. Recheck affected responsive states. For unspecified sizes, judge usability and hierarchy and identify the adaptation as a design decision.
 
 ## Review
 
@@ -54,9 +56,12 @@ Return:
 - no more than five gaps, ordered by user impact
 - one concrete correction for each gap
 - any critical functional, responsive, or accessibility problem
+- a verdict per requested goal with the supporting viewport, state, and observation
+
+Use `ACHIEVED` when all required evidence supports the goal, `PARTIALLY ACHIEVED` for a demonstrated mix of successes and failures, and `NOT ACHIEVED` for a demonstrated failure. Use `UNVERIFIED` when evidence is missing and name the check still needed.
 
 ## Correction Loop
 
-Fix the highest-impact gaps first, then render the affected viewports and states again. Use no more than two critique passes by default. Stop earlier when remaining changes are subjective, repetitive, or outside the requested scope.
+Only when edits are requested, fix the highest-impact gaps first, then render the affected viewports and states again. Use no more than two critique passes by default. Stop earlier when remaining changes are subjective, repetitive, or outside the requested scope.
 
-Finish by removing anything that does not improve comprehension, hierarchy, trust, or delight. Report only checks supported by rendered or interaction evidence.
+Report only checks supported by rendered or interaction evidence.

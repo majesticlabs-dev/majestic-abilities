@@ -1,18 +1,12 @@
 # Landing Page Visual Design
 
-Visual design principles for high-converting, award-worthy landing pages. Complements `landing-page-builder` skill (copy) with implementation guidance.
+Match the product's visual system and the visitor's primary task. Treat the layouts and effects below as options.
 
 ## Pre-Code Checklist
 
-Before writing any code, explicitly decide:
-
-1. **Aesthetic direction:** pick one from the catalog in `art-direction.md`
-2. **Font pairing:** one display font, one body font (see Typography Pairings below)
-3. **Color palette:** maximum 5 hex values (bg, text, muted, accent, accent-muted)
-4. **Hero hook:** one interactive element that makes the page memorable
-5. **Company context:** generate realistic placeholder content, never lorem ipsum
-
-State these decisions explicitly before implementation. This prevents generic output.
+1. Identify the audience, the primary action, and the approved direction. For a new identity, see [art direction](art-direction.md).
+2. Choose type, color, and interaction patterns that support that action. Keep essential copy and actions available by keyboard and touch, with motion disabled, and when scripts fail.
+3. Use verified claims, metrics, pricing, testimonials, and authorized logos. Omit unsupported proof. Label synthetic data clearly in prototypes and exclude it from production.
 
 ---
 
@@ -78,7 +72,7 @@ Alternative: Split layout
 | Before/After | Split view with slider |
 | Pain visualization | Dark imagery → bright solution |
 | Timeline | Horizontal scroll or sticky sections |
-| Scenario cards | Hover-reveal expanded content |
+| Scenario cards | Disclosure button for additional detail |
 
 ---
 
@@ -168,12 +162,13 @@ Alternative: Split layout
 ```css
 .customer-logo {
   filter: grayscale(1) opacity(0.6);
-  transition: filter 0.3s, transform 0.3s;
 }
 
-.customer-logo:hover {
-  filter: grayscale(0) opacity(1);
-  transform: scale(1.05);
+.customer-logo:hover { filter: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .customer-logo { transition: filter 0.3s, transform 0.3s; }
+  .customer-logo:hover { transform: scale(1.05); }
 }
 ```
 
@@ -205,35 +200,35 @@ Alternative: Split layout
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-/* Check/X icons */
-.check { color: #22c55e; }
-.cross { color: #ef4444; opacity: 0.5; }
+/* Include visible text such as “Included” alongside decorative icons. */
+.check, .cross { color: currentColor; }
 ```
 
 ---
 
 ### 6. Conversion Section
 
-**Form styling for dark themes:**
+On a dark surface such as `#0a0a0a`, pair the field with a visible label. Recheck contrast if tokens change.
 
 ```css
 .form-input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #888;
   border-radius: 8px;
   padding: 14px 16px;
   color: #fff;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-input:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+.form-input:focus-visible {
+  outline: 2px solid var(--color-focus, #93c5fd);
+  outline-offset: 2px;
+  border-color: var(--color-focus, #93c5fd);
 }
 
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #bdbdbd;
+  opacity: 1;
 }
 ```
 
@@ -277,40 +272,6 @@ Alternative: Split layout
 
 ---
 
-## Color Palettes by Aesthetic
-
-### Dark Theme (Recommended for Tech)
-
-```css
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-elevated: #12121a;
-  --bg-surface: #1a1a24;
-  --text-primary: #ffffff;
-  --text-muted: #a0a0a0;
-  --text-subtle: #666666;
-  --accent: #00d4ff;        /* Electric cyan */
-  --accent-muted: rgba(0, 212, 255, 0.15);
-}
-```
-
-### Light Theme (Sophisticated)
-
-```css
-:root {
-  --bg-primary: #faf9f7;    /* Warm off-white */
-  --bg-elevated: #ffffff;
-  --bg-surface: #f0eeeb;
-  --text-primary: #1a1a1a;
-  --text-muted: #666666;
-  --text-subtle: #999999;
-  --accent: #d35400;        /* Terracotta */
-  --accent-muted: rgba(211, 84, 0, 0.1);
-}
-```
-
----
-
 ## Typography Pairings
 
 | Aesthetic | Headlines | Body |
@@ -320,13 +281,7 @@ Alternative: Split layout
 | **Brutalist** | JetBrains Mono, IBM Plex Mono | IBM Plex Mono |
 | **Playful** | Fredoka, Quicksand | DM Sans |
 
-**Google Fonts load example:**
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Satoshi:wght@400;500&display=swap" rel="stylesheet">
-```
+Check that the chosen host serves each family. Google Fonts does not serve Clash Display, Satoshi, or General Sans, and a combined request can succeed while omitting the missing family.
 
 ---
 
@@ -341,7 +296,7 @@ For self-contained landing pages:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Name</title>
-  <link href="https://fonts.googleapis.com/css2?family=..." rel="stylesheet">
+  <!-- Use a system fallback or embed an approved font for offline use. -->
   <style>
     /* All CSS here - use CSS custom properties for theming */
     :root { /* colors, fonts, spacing */ }
@@ -362,7 +317,6 @@ For self-contained landing pages:
 
   <script>
     // Intersection Observer for scroll reveals
-    // Magnetic button effects
     // Form handling
   </script>
 </body>
@@ -375,4 +329,3 @@ For self-contained landing pages:
 
 - `motion-patterns.md` - Animation timing and implementation
 - `ui-implementation-guide.md` - Form fields, buttons, typography constraints
-- `landing-page-builder` skill (majestic-marketing) - Copy structure and messaging

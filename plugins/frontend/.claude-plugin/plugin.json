@@ -1,15 +1,11 @@
 {
   "name": "majestic-frontend",
   "displayName": "Majestic Frontend",
-  "version": "5.0.4",
-  "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
+  "version": "6.0.0",
+  "description": "Design and verify interfaces, review accessibility and performance, and document UI changes with screenshots or video.",
   "author": {
     "name": "Majestic Labs"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": [
-    "frontend",
-    "ui",
-    "performance"
-  ]
+  "keywords": ["frontend", "ui", "design"]
 }
