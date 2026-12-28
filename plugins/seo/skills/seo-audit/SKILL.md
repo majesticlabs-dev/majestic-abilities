@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: "Evaluate search performance and diagnose ranking issues."
+description: "Audit technical SEO, indexability, on-page content, internal links, and Google AI search readiness, or diagnose traffic and ranking drops."
 ---
 
 # SEO Audit Skill
@@ -35,6 +35,8 @@ Use current primary guidance where applicable:
 - [Debugging drops in Google Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
 - [Title links](https://developers.google.com/search/docs/appearance/title-link)
 - [Snippets](https://developers.google.com/search/docs/appearance/snippet)
+- [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 
 ## Audit Framework
 
@@ -61,7 +63,8 @@ Evaluate only the URLs and evidence in scope:
 - [ ] H1 tag and meaningful page structure
 - [ ] Heading hierarchy
 - [ ] Image alt text where it conveys information
-- [ ] Internal links (contextual, relevant)
+- [ ] Internal links point to the canonical 200 URL, use anchor text that describes the target, and sit where they answer the reader's next question
+- [ ] Priority pages in the known inventory are not orphaned or under-linked
 - [ ] External links and cited claims where evidence is needed
 - [ ] Structured data matches visible content and is valid for its intended consumer
 
@@ -104,6 +107,8 @@ Assess intent and useful language, not density:
 - [ ] Competing pages are used as context for missing useful coverage, not as a quota
 - [ ] Ambiguous entities, claims, and relationships are clarified with attributable sources
 
+Propose the smallest terminology change that improves clarity; never add a term for a claim the page cannot support.
+
 ### Phase 4: E-E-A-T Evaluation
 
 Assess what a reader can verify:
@@ -137,6 +142,8 @@ Do not infer a universal demotion from missing fields. State which reader questi
 
 ### Phase 5: AI and Answer Readiness
 
+Check Search Console: the [effective Search generative AI setting](https://support.google.com/webmasters/answer/16908024) for each property and the [Generative AI performance report](https://support.google.com/webmasters/answer/16984139). A missing report alone cannot establish exclusion. Pages need to be indexed and snippet-eligible. Google says llms.txt, chunking and AI-specific rewriting are unnecessary.
+
 Assess extractability as an observed content property, not a citation promise:
 
 **Extractability:**
@@ -145,18 +152,6 @@ Assess extractability as an observed content property, not a citation promise:
 - [ ] Bullet lists for features
 - [ ] Tables for comparisons
 - [ ] Question-and-answer sections where the audience needs them
-
-**Fact Density:**
-- [ ] Statistics with sources
-- [ ] Specific numbers/dates
-- [ ] Verifiable data points
-- [ ] Expert quotes with attribution
-
-**Structure for AI:**
-- [ ] Question-based headers
-- [ ] Direct answers near top when useful
-- [ ] Logical information hierarchy
-- [ ] Structured data only where it describes visible content and serves a documented use
 
 ### Phase 6: Measurement and Diagnosis
 
@@ -168,6 +163,8 @@ Use attributable observations:
 - [ ] Server or CDN logs, if used, distinguish verified fetches from response mentions or citations
 - [ ] Technical changes, seasonality, demand, and search changes are considered before a cause is proposed
 - [ ] Missing rows are `unknown` or `partial`, not zero
+
+For an editorial, reputation, or site-structure review, use only the relevant [page review procedure](references/page-reviews.md).
 
 ## Finding Contract
 

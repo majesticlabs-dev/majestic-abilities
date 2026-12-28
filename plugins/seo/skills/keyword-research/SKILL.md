@@ -1,6 +1,6 @@
 ---
 name: keyword-research
-description: "Research search queries to select topics and keywords."
+description: "Research search queries, buying-intent keywords, and topic coverage gaps against competitors to choose and prioritize content topics."
 ---
 
 # Keyword Research Without Expensive Tools
@@ -9,7 +9,7 @@ Find content topics and prioritize them using free tools and systematic framewor
 
 ## Boundary
 
-Own keyword-led topic discovery and prioritization. Audience-led editorial programs, portfolio balance, production capacity, calendars, and cluster depth measurement are out of scope.
+Own keyword-led topic discovery, prioritization, and coverage gaps. Editorial calendars and production capacity are out of scope.
 
 ## Required Input
 
@@ -18,10 +18,11 @@ Ask the user for:
 2. **Target Audience** - Who are you writing for?
 3. **Business Goal** - Traffic, leads, sales, authority?
 4. **Existing Content** - Do you have a site/blog already?
+5. **Product and Competitors** - Needed only for buying-intent keywords or coverage gaps
 
-## The 6 Circles Method
+## Example topic cluster
 
-Generate 13 content ideas from a single seed keyword using nested topic clusters.
+Use the following cluster as a brainstorming example. Merge overlapping intents and omit weak topics. A candidate does not imply a new page.
 
 ### Structure
 
@@ -63,39 +64,13 @@ Generate 13 content ideas from a single seed keyword using nested topic clusters
 | Tool Review | "Best [category] tools for [audience/use case]" |
 | Problem-Solution | "Why [problem happens] and how to fix it" |
 
-## Free Tool Arsenal
+## Research Sources
 
-### Demand Research
-
-| Tool | Use For | How to Access |
-|------|---------|---------------|
-| **Google Keyword Planner** | Volume ranges, competition | ads.google.com (free account, no spend) |
-| **Google Trends** | Seasonality, rising topics | trends.google.com |
-| **Ahrefs Free Generator** | 150 suggestions with difficulty | ahrefs.com/keyword-generator |
-| **Ubersuggest** | 3 searches/day with metrics | neilpatel.com/ubersuggest |
-
-### Intent Discovery
-
-| Tool | Use For | How to Access |
-|------|---------|---------------|
-| **Google Autocomplete** | Real-time user queries | Type in Google search bar |
-| **People Also Ask** | Question-based content | Scroll down in Google SERP |
-| **Answer the Public** | Visual question maps | answerthepublic.com (limited free) |
-| **AlsoAsked** | PAA clustering | alsoasked.com (limited free) |
-
-### Community Mining
-
-| Source | What to Extract |
-|--------|-----------------|
-| **Reddit** | Pain points, questions, terminology |
-| **Quora** | Question patterns, answer gaps |
-| **Industry Forums** | Niche-specific problems |
-| **YouTube Comments** | Objections, confusion points |
-| **Amazon Reviews** | Customer language, unmet needs |
+Use whatever search and research tools are available plus the user's Search Console and Keyword Planner exports. Record the source and date of every volume or difficulty figure; write `unknown` when there is none. Never estimate a volume.
 
 ## Research Protocol
 
-### Step 1: Seed Generation (50-100 keywords)
+### Step 1: Seed Generation
 
 ```markdown
 ## Seed Keywords for [Niche]
@@ -116,7 +91,7 @@ Generate 13 content ideas from a single seed keyword using nested topic clusters
 - Common questions: [list]
 - Pain points mentioned: [list]
 
-### From Answer the Public
+### From Question and Comparison Searches
 - Questions: [list]
 - Prepositions: [list]
 - Comparisons: [list]
@@ -128,71 +103,92 @@ For each target keyword, analyze top 10 results:
 
 | Signal | What to Look For | Opportunity If... |
 |--------|------------------|-------------------|
-| **Content Depth** | Word count, comprehensiveness | Top results are thin (<1000 words) |
-| **Freshness** | Publication date, last update | Top results are 2+ years old |
+| **Content Depth** | Subquestions answered, evidence, examples | Top results miss what the searcher needs |
+| **Freshness** | Publication date, last update | Material facts or instructions have changed |
 | **Format Match** | Does format match intent? | Results don't match searcher need |
 | **Authority Gap** | Domain strength of rankers | Small sites ranking (not all big brands) |
 | **Content Gaps** | Missing subtopics, unanswered questions | PAA questions not covered |
 
 ### Step 3: Prioritization Matrix
 
-Score each keyword 1-10:
+Group equivalent queries by intent. Compare buyer fit, observed demand, unmet needs, and the evidence the site can contribute. Distinguish Search Console impressions for this property from market-wide search volume. Record market, period, and source for estimates. Leave missing data `unknown`.
 
-| Keyword | Demand | Competition | Intent Fit | Opportunity |
-|---------|--------|-------------|------------|-------------|
-| [keyword] | [1-10] | [1-10, lower=easier] | [1-10] | Demand - Competition |
+Choose the existing page that best serves each intent. Propose a new page only for a distinct need. Rank opportunities by evidence and explain the tradeoff. If the team uses a scoring model, show inputs and uncertainty.
 
-**Prioritize:** Opportunity score >3, Intent fit >6
+## Buying-intent modifiers
 
-### Sweet Spot Targets
+Use in Step 1 when the goal is leads or sales. For readers close to a decision, combine the product or category with these modifiers:
 
-| Site Stage | Monthly Search Volume | Competition Level |
-|------------|----------------------|-------------------|
-| New site (0-6 months) | 100-500 | Low |
-| Growing site (6-18 months) | 500-2,000 | Low-Medium |
-| Established site (18+ months) | 1,000-10,000 | Medium |
+- **Transactional:** pricing, plans, free trial, discount, coupon code, subscription, buy
+- **Comparative:** vs [competitor], alternative, competitors, compared to, switch from
+- **Evaluative:** review, pros and cons, is it worth it
+- **Use-case:** best [category] for [use case], [category] for [audience], how to [solve problem] with [product]
+
+Do not report volume without a data source.
+
+## Coverage gaps
+
+Use when the user has a site or names competitors. Use available sitemaps and observed pages to map topic clusters. Missing from a sitemap does not prove absence or ranking. Mark partial inventories explicitly.
+
+| Topic | Your Content | Competitor A | Competitor B | Gap |
+|-------|--------------|--------------|--------------|-----|
+| [Topic 1] | Yes/No/Partial | Y/N/P | Y/N/P | Priority |
+| [Topic 2] | | | | |
+
+| Gap Type | Indicators | Priority |
+|----------|------------|----------|
+| Missing topic | Verified reader need with no suitable page | Assess fit |
+| Shallow coverage | Your page leaves the reader's question unanswered | High |
+| Outdated | A material claim has changed | Assess impact |
+| Missing format | Another format better demonstrates the task | Assess usefulness |
+
+Do not create a page per query variation; Google treats this as scaled content abuse when done to manipulate rankings or AI responses.
 
 ## Output Format
 
 ```markdown
 # Keyword Research: [Niche/Topic]
 
-## 6 Circles Content Plan
+## Candidate topics by intent
 
 ### Primary Keyword: [keyword]
-- Monthly searches: [range]
+- Monthly searches: [volume (source, date) or unknown]
 - Competition: [low/medium/high]
 - Intent: [informational/commercial/transactional]
 
 ### Sub-topic A: [theme]
-1. [Article idea] - [target keyword] - [volume]
-2. [Article idea] - [target keyword] - [volume]
-3. [Article idea] - [target keyword] - [volume]
+1. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+2. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+3. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ### Sub-topic B: [theme]
-4. [Article idea] - [target keyword] - [volume]
-5. [Article idea] - [target keyword] - [volume]
-6. [Article idea] - [target keyword] - [volume]
+4. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+5. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+6. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ### Sub-topic C: [theme]
-7. [Article idea] - [target keyword] - [volume]
-8. [Article idea] - [target keyword] - [volume]
-9. [Article idea] - [target keyword] - [volume]
+7. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+8. [Article idea] - [target keyword] - [volume (source, date) or unknown]
+9. [Article idea] - [target keyword] - [volume (source, date) or unknown]
 
 ## Prioritized Content Queue
 
-| Priority | Topic | Keyword | Volume | Difficulty | Opportunity |
-|----------|-------|---------|--------|------------|-------------|
-| 1 | [topic] | [keyword] | [vol] | [1-10] | [score] |
-| 2 | [topic] | [keyword] | [vol] | [1-10] | [score] |
-| 3 | [topic] | [keyword] | [vol] | [1-10] | [score] |
+| Priority | Topic | Keyword | Volume (source, date) | Difficulty | Opportunity |
+|----------|-------|---------|-----------------------|------------|-------------|
+| 1 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
+| 2 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
+| 3 | [topic] | [keyword] | [volume or unknown] | [source or unknown] | [evidence and tradeoff] |
 
-## Quick Wins (Low Competition, Decent Volume)
+## Candidate improvements with evidence
 - [keyword 1] - [rationale]
 - [keyword 2] - [rationale]
 - [keyword 3] - [rationale]
 
+## Buying-Intent Keywords (when in scope)
+- [keyword] - [modifier type] - [page that should answer it]
+
 ## Content Gaps Found
+[Coverage table when competitors were compared]
 - [gap 1] - competitors missing [what]
 - [gap 2] - outdated content on [topic]
 - [gap 3] - no good [format] exists for [query]
@@ -224,16 +220,7 @@ site:reddit.com "[niche]" + "vs"
 - **Complaints about existing solutions** → Angle differentiation
 - **Terminology and slang** → Keyword variations
 - **Recommended resources** → Competitor analysis
-- **Upvote patterns** → Topic demand signals
-
-## Integration with Other Skills
-
-| After This Skill | Use For |
-|------------------|---------|
-| `seo-content` | Turning a prioritized keyword into a research brief, outline, and finished SEO asset |
-| `bofu-keywords` | Bottom-of-funnel conversion keywords |
-| `editorial-planning` | Scheduling the content queue against production capacity |
-| `content-writer` | Writing the actual content |
+- **Upvote patterns** → Community interest, never a search volume estimate
 
 ## What This Skill Does NOT Do
 

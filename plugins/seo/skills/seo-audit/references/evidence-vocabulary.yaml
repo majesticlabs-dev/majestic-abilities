@@ -35,7 +35,7 @@ technical:
       - interaction
       - measured_core_web_vitals
       - test_device_and_network
-    rule: "Report the measurement method, scope, and date; do not use a universal speed threshold."
+    rule: "Core Web Vitals good thresholds: LCP 2.5 s, INP 200 ms, CLS 0.1 (field data). Report method, scope and date."
   structured_data:
     inspect:
       - parse_validity

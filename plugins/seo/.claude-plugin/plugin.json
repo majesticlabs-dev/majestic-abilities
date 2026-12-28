@@ -1,7 +1,7 @@
 {
   "name": "majestic-seo",
   "displayName": "Majestic SEO",
-  "version": "5.2.1",
+  "version": "6.0.0",
   "description": "Technical SEO, OG images and social link previews, content strategy, structured data, and Answer Engine Optimization for search engines and LLMs.",
   "author": {
     "name": "Majestic Labs"

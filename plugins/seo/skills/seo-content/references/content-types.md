@@ -16,8 +16,6 @@ Shape:
 6. FAQ
 7. CTA
 
-Target: 3,000-8,000 words, depending on SERP depth.
-
 ## How-To
 
 Best for task completion.
@@ -32,8 +30,6 @@ Shape:
 6. common mistakes
 7. CTA
 
-Target: 1,500-3,500 words.
-
 ## Comparison
 
 Best for commercial investigation.
@@ -47,8 +43,6 @@ Shape:
 5. switching costs
 6. FAQ
 7. recommendation
-
-Target: 2,000-4,500 words.
 
 ## Listicle
 
@@ -71,7 +65,7 @@ Best for "what is" queries.
 
 Shape:
 
-1. 40-60 word definition
+1. Concise definition in the reader’s terms
 2. plain-English explanation
 3. example
 4. why it matters

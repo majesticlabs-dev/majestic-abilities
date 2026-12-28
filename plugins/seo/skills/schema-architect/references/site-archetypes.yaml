@@ -9,9 +9,9 @@ saas:
       schemas: [Organization, WebSite]
       google_feature: "Sitelinks search box is retired. Knowledge Panels and ordinary sitelinks are not guaranteed; describe identity and site relationships accurately."
     pricing:
-      schemas: [Product, Offer]
+      schemas: [SoftwareApplication, Offer]
       google_feature: "No generic price-result guarantee; use only for visible, current product or plan facts."
-      notes: "One Product or Offer per real offering when the page visibly describes it."
+      notes: "See https://developers.google.com/search/docs/appearance/structured-data/software-app for required price and rating fields."
     blog:
       schemas: [Article]
       optional_schemas: [FAQPage]

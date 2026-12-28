@@ -3,7 +3,7 @@ name: ai-search-visibility-foundation
 disable-model-invocation: true
 description: "Build a site-level AI search visibility program with implementation evidence."
 metadata:
-  requires: "seo-audit,entity-triplets,llms-txt-builder,ai-crawler-readiness,schema-architect,aeo-scorecard"
+  requires: "seo-audit,llms-txt-builder,ai-crawler-readiness,schema-architect,aeo-scorecard"
 ---
 
 # AI Search Visibility Foundation
@@ -16,13 +16,15 @@ Invoke the `seo-audit` skill.
 
 Record the audit date, domain and URL scope, technical SEO state, content quality, E-E-A-T signals, entity trust signals, and AI/GEO readiness. Separate site-wide blockers from page-level improvements and retain the URLs or evidence behind each finding.
 
+Record the Search Console Search generative AI control setting and Generative AI performance report data. Check the [effective setting](https://support.google.com/webmasters/answer/16908024) for each property, including inherited settings and overrides. An unavailable [report](https://support.google.com/webmasters/answer/16984139) can reflect limited impressions. Record missing evidence as unknown.
+
 Use `seo-audit` as an inventory framework, not as authority for undocumented ranking mechanics. Do not treat leaked signal names, fixed ranking stages, universal scoring weights, domain-authority caps, sandbox timelines, keyword-density targets, or character-count rules as established facts. Verify remediation claims against current primary documentation, label unsupported mechanics as hypotheses, and do not use them as gates or promises.
 
 Do not claim improvement without this baseline.
 
 ## Phase 2: Define The Entity Model
 
-Invoke the `entity-triplets` skill.
+Use [entity-consistency.md](references/entity-consistency.md).
 
 Audit current company, product, category, specialization, leadership, location, audience, and differentiator statements across first-party and trusted third-party sources. Produce a factual target set and an inconsistency remediation list.
 
@@ -32,7 +34,7 @@ Do not invent founding details, leadership, credentials, achievements, categorie
 
 Invoke the `llms-txt-builder` skill.
 
-Create or propose `/llms.txt` using canonical URLs for the homepage, core products or services, major categories, documentation, pricing, contact, support, and high-value resources. Validate every included link and keep descriptions factual.
+If a target client uses it, create or propose `/llms.txt` using canonical URLs for the homepage, core products or services, major categories, documentation, pricing, contact, support, and high-value resources. Validate every included link and keep descriptions factual.
 
 Treat `/llms.txt` as a navigation aid and discoverability hedge, not a ranking or citation guarantee.
 
@@ -40,7 +42,7 @@ Treat `/llms.txt` as a navigation aid and discoverability hedge, not a ranking o
 
 Invoke the `ai-crawler-readiness` skill.
 
-Work through the six layers in order:
+Assess each applicable layer. Mark Markdown delivery and discovery as optional when no client needs them. [Google Search does not require these files](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 1. robots policy by search, user-fetch, and training crawler purpose
 2. Markdown shadow routes for priority content
@@ -57,7 +59,7 @@ Invoke the `schema-architect` skill.
 
 Audit and implement only schema types supported by visible page content and the site's search goals. Validate JSON-LD with the relevant Google and Schema.org tools. Record pass, fail, and unsupported outcomes.
 
-Structured data supports classic search, rich results, entity disambiguation, and Google AI Overviews. Do not claim that chat LLMs use it as a direct citation signal.
+Structured data supports classic search and rich results. Google says it is not required for AI Overviews or AI Mode. Do not claim that chat LLMs use it as a direct citation signal.
 
 ## Phase 6: Create The Measurement Baseline
 
@@ -87,7 +89,7 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill ai-search-visibility-foundation \
-  seo-audit entity-triplets llms-txt-builder ai-crawler-readiness \
+  seo-audit llms-txt-builder ai-crawler-readiness \
   schema-architect aeo-scorecard
 ```
 

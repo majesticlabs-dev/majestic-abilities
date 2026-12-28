@@ -25,10 +25,9 @@ Use the focused references instead of treating this file as the whole playbook.
 
 ## Deterministic Checks
 
-Resolve the skill directory from its `SKILL.md`. From that directory, run:
+Resolve the skill directory from its `SKILL.md`. Set `draft` to the absolute path of the article. From the skill directory, run the checks against the Markdown article only, excluding any publishing notes.
 
 ```bash
-python3 scripts/word_count.py <draft.md> --type guide
-python3 scripts/link_audit.py <draft.md>
-python3 scripts/tech_audit.py <draft.md> --keyword "primary keyword"
+python3 scripts/link_audit.py "$draft"
+python3 scripts/tech_audit.py "$draft"
 ```

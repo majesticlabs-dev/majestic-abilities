@@ -61,3 +61,15 @@ The two former cookbooks no longer require separate installations. Update saved 
 | `growth-stage-decision` | Use Product's `brainstorm-product` for the evidence sprint and verdict. Review the next commitments with `strategic-plan-review`. |
 | `company-strategy`, `operating-priorities` | Ask `strategic-plan-review` to [test the strategy and priorities](../plugins/founder/skills/strategic-plan-review/references/strategy-and-priorities.md) of an existing plan. |
 | `fundraising-ask-review` | Ask `bootstrapped-finance` to [review the funding request](../plugins/founder/skills/bootstrapped-finance/references/cash-and-runway.md#review-a-funding-request). |
+
+## SEO
+
+Reinstall [`seo-operator` and its seven dependencies](../plugins/seo/skills/seo-operator/SKILL.md#installation) together. For the draft scripts, remove `--keyword` from `tech_audit.py` and retire `word_count.py` calls. Configure link minimums only when your editorial policy requires them.
+
+| Former skill | Current entry point |
+| --- | --- |
+| `bofu-keywords`, `topical-authority`, `query-expansion-strategy` | Use `keyword-research` for intent groups, buying queries, and coverage gaps. |
+| `entity-triplets` | Ask `ai-search-visibility-foundation` for the entity consistency check. |
+| `keyword-strategist`, `structure-architect`, `buyer-journey-mapper` | Ask `seo-audit` to [map the task to canonical pages and internal links](../plugins/seo/skills/seo-audit/references/page-reviews.md). |
+| `eeat-analyzer`, `behavioral-seo`, `snippet-hunter`, `geo-content-optimizer` | Review evidence and behavior with `seo-audit`. Use `seo-content` for a rewrite. |
+| `analyst-positioning`, `review-management`, `press-release-aeo` | Use the optional page review for independent claims, reviews, and announcement sources. Outreach and publication remain separate. |

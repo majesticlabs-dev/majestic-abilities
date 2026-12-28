@@ -25,14 +25,14 @@ Current constraints:
 - `Organization` and `WebSite` do not guarantee a Knowledge Panel.
 - `Service` and `Offer` are not generic promises of a Google price result. A price must be real, visible, current, and appropriate to the page and feature.
 - `AggregateRating` is not a standalone promise of stars. Use a supported reviewed type and genuine, policy-compliant ratings.
-- AI Overviews and AI Mode use ordinary search fundamentals. There is no special schema that guarantees AI citations.
+- Google says structured data is not required for AI Overviews or AI Mode and no special schema.org markup exists for them.
 
 Primary references:
 
 - [Structured data feature gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery)
 - [Structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
 - [Review snippet policies](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
-- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Google Search updates](https://developers.google.com/search/updates)
 
 ## Schema Selection Checklist

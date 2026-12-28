@@ -3,7 +3,7 @@ name: seo-operator
 disable-model-invocation: true
 description: "Select and verify one evidence-led SEO action across an existing site."
 metadata:
-  requires: "seo-audit,meta-optimizer,seo-content,keyword-strategist,structure-architect,keyword-research,schema-architect,ai-crawler-readiness,aeo-scorecard,geo-content-optimizer"
+  requires: "seo-audit,meta-optimizer,seo-content,keyword-research,schema-architect,ai-crawler-readiness,aeo-scorecard"
 ---
 
 # SEO Operator
@@ -37,12 +37,12 @@ Do not promise ranking, citation, traffic, or conversion lifts. Use delegated sk
 | Lane | Invoke | One-action boundary |
 | --- | --- | --- |
 | Technical repair | `seo-audit`, `meta-optimizer` | Diagnose one bounded technical or metadata repair and prepare the smallest safe artifact. |
-| Existing-page refresh | `seo-content`, `keyword-strategist`, `meta-optimizer` | Refresh one known eligible page, including factual corrections only when the correction is verified against owner-approved facts. |
-| Internal links | `structure-architect` | Propose or apply one bounded, relevant link change within the known inventory. |
+| Existing-page refresh | `seo-content`, `meta-optimizer` | Refresh one known eligible page, including factual corrections only when the correction is verified against owner-approved facts. |
+| Internal links | `seo-audit` | Propose or apply one bounded, relevant link change within the known inventory. |
 | New search-led content | `keyword-research`, `seo-content` | Select or draft one search-led asset. Do not build free-tool automation, generate a programmatic collection, or publish. |
 | Schema | `schema-architect` | Audit or prepare one schema change supported by visible content. Validate it before marking it validated. |
 | Crawler readiness | `ai-crawler-readiness` | Prepare one HTTP, robots, Markdown, alternate-link, negotiation, or analytics readiness change. Verify provider policy before any live robots change. |
-| AEO | `aeo-scorecard`, `geo-content-optimizer` | Establish or improve one measured answer-extraction baseline or one content artifact. Treat citation evidence as observation, not a guarantee. |
+| AEO | `aeo-scorecard`, `seo-content` | Establish or improve one measured answer-extraction baseline or one content artifact. Treat citation evidence as observation, not a guarantee. |
 
 The matrix is a routing aid, not a requirement to run every lane. Use only the selected lane's skill or skills after the baseline. Skills that normally request broader output remain constrained to one action in this cookbook.
 
@@ -94,7 +94,7 @@ Persist each run, including no-action runs, with:
 - primary metric, source, scope, before/after window dates and length, finalization criteria, owner, and follow-up date
 - dated measurement results, confounders, and confidence adjustments linked to earlier records
 
-Set the measurement plan before execution. For Search Console, default to equal 28-day before/after windows around the observed deployment date using finalized days. Record timezone, source filters, query/page scope, and any reason for a different duration. Prepared artifacts stay not-deployed; deployment starts pending measurement. Local validation does not start a traffic measurement window. For AEO observations, preserve the prompt set, platform/model, collection method, and observation schedule instead of imposing Search Console windows.
+Set the measurement plan before execution. For Search Console, default to equal 28-day before/after windows around the observed deployment date using finalized days. Record timezone, source filters, query/page scope, and any reason for a different duration. Prepared artifacts stay not-deployed; deployment starts pending measurement. Local validation does not start a traffic measurement window. For AEO observations, use the Search Console Generative AI performance report for Google AI Overviews and AI Mode, and preserve the prompt set, platform/model, collection method, and observation schedule instead of imposing Search Console windows.
 
 At the next run, reconcile records due for review. Keep incomplete windows pending and set a new review date; never treat missing rows as zero. Finalize only when the planned comparable windows or observations are complete and coverage is sufficient for the stated metric. Keep query, page, and source outcomes distinct. Record seasonal changes, other deployments, scope changes, and controls when available. Mark results inconclusive when contamination or missing evidence prevents comparison. Record verified urgent corrections as intervening changes, then revise the affected measurement plan rather than attributing the combined result to the earlier action.
 
@@ -120,9 +120,8 @@ Install the cookbook and its dependencies:
 
 ```sh
 npx skills add majesticlabs-dev/majestic-marketplace --skill seo-operator \
-  seo-audit meta-optimizer seo-content keyword-strategist structure-architect \
-  keyword-research schema-architect ai-crawler-readiness aeo-scorecard \
-  geo-content-optimizer
+  seo-audit meta-optimizer seo-content \
+  keyword-research schema-architect ai-crawler-readiness aeo-scorecard
 ```
 
 ## Hard Gates
