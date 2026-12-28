@@ -1,6 +1,6 @@
 ---
 name: solid-queue-coder
-description: "Solid Queue background jobs."
+description: "Active Job and Solid Queue background jobs for Rails: queues, retries, concurrency, recurring tasks."
 ---
 
 # Solid Queue Coder
@@ -59,9 +59,9 @@ config.solid_queue.connects_to = { database: { writing: :queue } }
 
 ## Fiber vs Thread Workers
 
-A worker declares either `threads: N` (a thread pool, one kernel thread per running job) or `fibers: N` (up to N fibers cooperatively scheduled on a single Async reactor thread). The two keys are mutually exclusive within a worker.
+A worker declares either `threads: N` (a thread pool, one kernel thread per running job) or `fibers: N` (up to N fibers cooperatively scheduled on a single Async reactor thread). The two keys are mutually exclusive within a worker. Requires solid_queue 1.6.0 or later.
 
-Fibers win on I/O-bound work because a job awaiting a network response yields instead of pinning a thread. They do nothing for computation. Published benchmarks show roughly +12% on LLM streaming and +9.5% on async HTTP, but about 0% on CPU work. The larger practical win is connection pool pressure, not throughput.
+Fibers win on I/O-bound work because a job awaiting a network response yields instead of pinning a thread. They do nothing for computation. The larger practical win is connection pool pressure, not throughput.
 
 ### Requirements
 
@@ -102,9 +102,9 @@ Pool size is per worker process, and the total across processes must fit under t
 | Mode | Connections per process |
 |------|-------------------------|
 | `threads: N` | `N + 2` (execution, plus polling and heartbeat) |
-| `fibers: N` | `3` to `5` regardless of N, since queries release connections between operations |
+| `fibers: N` | Start with 3 to 5 queue connections per process on Rails 7.2+ and measure pool waits. On Rails 7.1 usage can scale with the number of fibers. |
 
-50 execution slots across 6 processes needs roughly 312 connections in thread mode and roughly 18 in fiber mode. Treat these as estimates: long transactions and libraries that pin a connection push actual usage back toward the thread numbers.
+For Rails 7.2+, [Solid Queue’s sizing guidance](https://github.com/rails/solid_queue#configuration) gives a starting point of 312 queue connections for six 50-thread workers and 18 to 30 for six 50-fiber workers. Treat these as estimates: long transactions and libraries that pin a connection push actual usage back toward the thread numbers.
 
 ### Caveats
 
@@ -142,20 +142,23 @@ class SyncContactJob < ApplicationJob
 end
 ```
 
+`limits_concurrency` defaults: `to: 1`, `duration: 3.minutes`, `on_conflict: :block` (`:discard` drops the job).
+
 ## Recurring Jobs
 
 ```yaml
-# config/queue.yml
-recurring:
+# config/recurring.yml
+production:
   cleanup_old_records:
     class: CleanupJob
-    schedule: every day at 3am
     queue: low_priority
-
+    schedule: every day at 3am
   sync_external_data:
     class: SyncExternalDataJob
     schedule: every 15 minutes
-    queue: default
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
 ```
 
 ## Deployment
@@ -164,7 +167,7 @@ recurring:
 
 ```yaml
 web: bundle exec puma -C config/puma.rb
-worker: bundle exec rake solid_queue:start
+worker: bin/jobs
 ```
 
 ### Docker Compose
@@ -174,8 +177,10 @@ services:
   web:
     command: bundle exec puma -C config/puma.rb
   worker:
-    command: bundle exec rake solid_queue:start
+    command: bin/jobs
 ```
+
+For a single server, add `plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]` to `config/puma.rb` and set `SOLID_QUEUE_IN_PUMA` in production instead of running a separate worker.
 
 ## Error Handling
 
@@ -183,39 +188,26 @@ services:
 class ExternalApiJob < ApplicationJob
   retry_on Net::OpenTimeout, wait: :polynomially_longer, attempts: 5
   discard_on ActiveJob::DeserializationError
-
-  rescue_from StandardError do |exception|
-    if executions >= 5
-      FailedJob.create!(job_class: self.class.name, error_message: exception.message)
-    else
-      raise exception
-    end
-  end
 end
 ```
 
-## Database Maintenance
+Failed jobs stay in `solid_queue_failed_executions` (inspect with `mission_control-jobs`). Never add `rescue_from StandardError` to a job that uses `retry_on`/`discard_on`: the later handler wins.
+
+## Writing Jobs
+
+Enqueue after commit for jobs that depend on rows written in the same transaction:
 
 ```ruby
-namespace :queue do
-  task vacuum: :environment do
-    ActiveRecord::Base.connected_to(database: :queue) do
-      %w[solid_queue_ready_executions solid_queue_claimed_executions].each do |table|
-        ActiveRecord::Base.connection.execute("VACUUM ANALYZE #{table}")
-      end
-    end
-  end
+class ApplicationJob < ActiveJob::Base
+  self.enqueue_after_transaction_commit = true
 end
 ```
 
-## Solid Queue vs Sidekiq
+Check the application defaults and adapter. With a separate queue database, enqueue work that depends on a write only after it commits, using [Active Job deferral or an after-commit callback](https://guides.rubyonrails.org/active_job_basics.html#transactional-integrity-on-jobs). Test both commit and rollback.
 
-| Feature | Solid Queue | Sidekiq |
-|---------|-------------|---------|
-| Infrastructure | Database only | Requires Redis |
-| ACID guarantees | Yes | No |
-| Transactional enqueue | Yes | No |
-| Concurrency control | Built-in | Requires sidekiq-unique-jobs |
+- Serialize tenant/actor context at enqueue and restore it in `perform`; `Current` is empty inside jobs.
+- Long iterations: `include ActiveJob::Continuable` and use `step` blocks with cursors (Rails 8.1+).
+- Solid Queue never retries by itself: only `retry_on` retries; an unhandled error creates a row in `solid_queue_failed_executions`.
 
 ## Anti-Patterns
 
@@ -227,7 +219,7 @@ end
 | Threads for I/O-bound jobs | One kernel thread and one connection per in-flight request | Use `fibers:` for LLM, HTTP, and broadcast queues |
 | Fibers for CPU or long-transaction jobs | Blocks the reactor or pins a connection for the whole run | Keep a `threads:` worker for those queues |
 | `fibers:` without `isolation_level = :fiber` | Worker refuses to boot | Set it in `config/application.rb` and add the `async` gem |
-| Sizing the fiber pool at `fibers + 2` | Wastes connections | Start at 3 to 5 per worker process |
+| Sizing the fiber pool at `fibers + 2` | May overallocate on Rails 7.2+ | Measure pool waits under representative load |
 
 ## Output Format
 

@@ -23,7 +23,7 @@ Build accessible, modern dialog UIs using the native HTML `<dialog>` element wit
 | Backdrop | Built-in (`::backdrop`) | Manual overlay |
 | Accessibility | Native `role="dialog"` | Manual ARIA |
 | Top layer | Automatic (above all content) | z-index battles |
-| Scroll lock | Automatic | Manual `overflow: hidden` |
+| Scroll lock | Not built in: add `body:has(dialog[open]) { overflow: hidden }` | Manual `overflow: hidden` |
 
 ## Zero-JavaScript Confirmation Dialogs (Recommended)
 
@@ -32,10 +32,11 @@ Modern browsers support the **Invoker Commands API** for declarative dialog cont
 ### Quick Reference
 
 ```erb
-<%= button_tag "Delete", commandfor: "delete-#{post.id}", command: "show-modal" %>
+<%= button_tag "Delete", type: "button", commandfor: "delete-#{post.id}", command: "show-modal" %>
 
-<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog">
-  <h3>Delete "<%= post.title %>"?</h3>
+<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog"
+        aria-labelledby="delete-title-<%= post.id %>">
+  <h3 id="delete-title-<%= post.id %>">Delete "<%= post.title %>"?</h3>
   <button commandfor="delete-<%= post.id %>" command="close">Cancel</button>
   <%= button_to "Delete", post, method: :delete %>
 </dialog>
@@ -105,51 +106,34 @@ Wrap modal content in matching turbo-frame with nested inner frame:
 ```erb
 <%# app/views/posts/new.html.erb %>
 <%= turbo_frame_tag :modal do %>
-  <%# Inner frame prevents flash during form validation %>
-  <%= turbo_frame_tag :modal_content do %>
-    <dialog data-controller="dialog" data-action="click->dialog#clickOutside" open>
-      <article>
-        <header>
-          <h2>New Post</h2>
-          <button data-action="dialog#close" aria-label="Close">&times;</button>
-        </header>
-
+  <dialog data-controller="dialog" data-action="click->dialog#clickOutside"
+          aria-labelledby="new-post-title">
+    <article>
+      <header>
+        <h2 id="new-post-title">New Post</h2>
+        <button type="button" data-action="dialog#close" aria-label="Close">&times;</button>
+      </header>
+      <%= turbo_frame_tag :modal_content do %>
         <%= render "form", post: @post %>
-      </article>
-    </dialog>
-  <% end %>
+      <% end %>
+    </article>
+  </dialog>
 <% end %>
 ```
 
 ### Step 4: Stimulus Controller
 
-Key behaviors: `showModal()` on connect, `replaceChildren()` on disconnect (prevents stale content), `clickOutside` for backdrop close.
-
-See [references/dialog-examples.md](references/dialog-examples.md) for full Stimulus controller, CSS styling, and Tailwind variant.
+Open the dialog with `showModal()` when it connects. On native `close`, clear the containing modal frame so Escape, backdrop clicks and the Close button all discard stale content. See the [controller and styles](references/dialog-examples.md).
 
 ## Why Nested Turbo Frames?
 
-The nested frame pattern (`modal` > `modal_content`) prevents content flashing:
-
-```erb
-<%= turbo_frame_tag :modal do %>
-  <%= turbo_frame_tag :modal_content do %>
-    <dialog>...</dialog>
-  <% end %>
-<% end %>
-```
-
-**Problem without nested frame:**
-When a form inside the modal has validation errors and re-renders, the outer frame briefly shows the old content before replacing it.
-
-**Solution with nested frame:**
-The inner frame handles form re-renders independently, keeping the modal structure stable.
+[Turbo replaces only the contents of the matching frame](https://turbo.hotwired.dev/handbook/frames). Keep `modal_content` **inside** the dialog. A 422 response containing that frame updates the errors and form while the original dialog stays open. The outer `modal` frame hosts the entire dialog and can be cleared after a successful save.
 
 ## Form Handling in Modals
 
 ### Successful Submission
 
-Redirect with Turbo to close modal and update page:
+Clear the modal and update the page with a stream:
 
 ```ruby
 # app/controllers/posts_controller.rb
@@ -157,14 +141,17 @@ def create
   @post = Post.new(post_params)
 
   if @post.save
-    redirect_to posts_path, notice: "Post created!"
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: [turbo_stream.prepend("posts", @post), turbo_stream.update("modal", "")] }
+      format.html { redirect_to posts_path, status: :see_other }
+    end
   else
     render :new, status: :unprocessable_entity
   end
 end
 ```
 
-The redirect navigates `_top` (full page), effectively closing the modal.
+A redirect inside a turbo frame stays in the frame and fails when the target page lacks it; clear the modal with a stream, or put `data-turbo-frame="_top"` on forms whose response is always a full page.
 
 ### Validation Errors
 
@@ -173,10 +160,6 @@ Re-render the form with `422` status to keep modal open:
 ```ruby
 render :new, status: :unprocessable_entity
 ```
-
-### Turbo Stream Response (Stay in Modal)
-
-Use `turbo_stream.update("modal", "")` to clear modal without full redirect. See [references/dialog-examples.md](references/dialog-examples.md) for full example.
 
 ## Confirmation Dialog Pattern
 
@@ -215,7 +198,7 @@ Native `<dialog>` provides focus trapping, ESC close, background inert, and top 
 
 - Visible close button (not just ESC)
 - `aria-labelledby` / `aria-describedby` for descriptive context
-- Focus return to trigger element on close (store `document.activeElement` in `connect()`)
+- Focus return to the opener or a meaningful surviving control after a stream update
 
 See [references/dialog-examples.md](references/dialog-examples.md) for enhanced accessibility and focus return examples.
 
@@ -228,17 +211,6 @@ See [references/dialog-examples.md](references/dialog-examples.md) for enhanced 
 | Toast/Alert | Fixed position | `toast` | `show()` |
 | Slideover | `turbo_frame_tag :modal` | `dialog` | `showModal()` |
 
-## Anti-Patterns to Avoid
-
-| Anti-Pattern | Problem | Solution |
-|--------------|---------|----------|
-| Custom modal without `<dialog>` | No native accessibility | Use native `<dialog>` |
-| Missing nested turbo-frame | Content flash on validation | Add inner frame |
-| Not clearing frame on close | Stale content on reopen | Clear with `replaceChildren()` in `disconnect()` |
-| z-index for stacking | Battles with other elements | `<dialog>` uses top layer |
-| Manual focus trap | Complex, error-prone | `showModal()` handles it |
-| Inline backdrop div | Extra markup | Use `::backdrop` pseudo-element |
-
 ## Testing Dialogs
 
 ```ruby
@@ -247,7 +219,7 @@ within "dialog" do
   fill_in "Title", with: "My Post"
   click_button "Create"
 end
-expect(page).not_to have_selector("dialog[open]")  # Modal closed
+assert_no_selector "dialog[open]"  # Modal closed
 ```
 
 ## Browser Support
@@ -258,4 +230,4 @@ expect(page).not_to have_selector("dialog[open]")  # Modal closed
 | Invoker Commands | 135+ | 144+ | 26.2+ |
 | `@starting-style` | 117+ | 129+ | 17.5+ |
 
-For older browsers: [dialog polyfill](https://github.com/GoogleChrome/dialog-polyfill), [invokers polyfill](https://github.com/nickshanks/invokers). See [references/zero-js-patterns.md](references/zero-js-patterns.md) for progressive enhancement strategies.
+For older browsers: [dialog polyfill](https://github.com/GoogleChrome/dialog-polyfill), [invokers polyfill](https://github.com/keithamus/invokers-polyfill). See [references/zero-js-patterns.md](references/zero-js-patterns.md) for progressive enhancement strategies.

@@ -19,8 +19,8 @@ list_file="$tmp_home/skills-list.txt"
 printf '%s\n' "$list_output" > "$list_file"
 printf '%s\n' "$list_output"
 
-if ! grep -Fq 'Found 171 skills' "$list_file"; then
-  echo "FAIL: Skills CLI must discover exactly 171 abilities" >&2
+if ! grep -Fq 'Found 142 skills' "$list_file"; then
+  echo "FAIL: Skills CLI must discover exactly 142 abilities" >&2
   exit 1
 fi
 
@@ -160,8 +160,8 @@ fi
 (
   cd "$tmp_project"
   npx --yes "skills@${skills_cli_version}" add "$source_ref" \
-    --skill rails-feature dhh-rails-style ruby-coder minitest-coder \
-      rails-lint rails-code-review test-reviewer implementation-planning \
+    --skill rails-feature minitest-coder \
+      test-reviewer implementation-planning \
       company-values manual-service-pilot first-customers marketing-plan \
       icp-definition outbound-prospecting \
       editorial-planning social-content newsletter-editorial growth-experimentation \
@@ -172,11 +172,7 @@ fi
 
 for skill in \
   rails-feature \
-  dhh-rails-style \
-  ruby-coder \
   minitest-coder \
-  rails-lint \
-  rails-code-review \
   test-reviewer \
   company-values \
   manual-service-pilot \
@@ -195,4 +191,4 @@ for skill in \
   fi
 done
 
-echo "OK: Skills CLI ${skills_cli_version} discovers 171 abilities and installs cookbook dependencies"
+echo "OK: Skills CLI ${skills_cli_version} discovers 142 abilities and installs cookbook dependencies"

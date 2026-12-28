@@ -1,7 +1,7 @@
 {
   "name": "majestic-rails",
-  "version": "5.0.2",
-  "description": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
+  "version": "6.0.0",
+  "description": "Build Ruby on Rails applications: Hotwire, dialogs, ViewComponent, Minitest, Solid Queue jobs, and Litestream backups.",
   "author": {
     "name": "Majestic Labs"
   },
@@ -14,14 +14,14 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Majestic Rails",
-    "shortDescription": "Rails and Ruby implementation, testing, and review skills.",
-    "longDescription": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
+    "shortDescription": "Rails implementation, Hotwire, jobs, testing, and SQLite backups.",
+    "longDescription": "Build Ruby on Rails applications: Hotwire, dialogs, ViewComponent, Minitest, Solid Queue jobs, and Litestream backups.",
     "developerName": "Majestic Labs",
     "category": "Developer Tools",
     "capabilities": ["Skills"],
     "defaultPrompt": [
       "Implement this Rails change with focused tests.",
-      "Review this Rails diff for framework risks."
+      "Add a recurring Solid Queue job."
     ]
   }
 }

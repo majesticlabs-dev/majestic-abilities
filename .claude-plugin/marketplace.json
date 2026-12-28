@@ -122,8 +122,8 @@
     {
       "name": "majestic-rails",
       "source": "./plugins/rails",
-      "description": "Write, debug, and explicitly review Ruby on Rails applications across framework correctness, Hotwire, Active Job, Solid, testing, and Rails-native design.",
-      "version": "5.0.2",
+      "description": "Build Ruby on Rails applications: Hotwire, dialogs, ViewComponent, Minitest, Solid Queue jobs, and Litestream backups.",
+      "version": "6.0.0",
       "category": "rails",
       "keywords": [
         "rails",

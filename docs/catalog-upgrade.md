@@ -29,3 +29,15 @@ The `majestic-cloudflare` plugin was retired in package 0.2.0. Refresh the marke
 - **Skills CLI** copies can remain on disk. Check their source before installing a same-named skill from Cloudflare.
 
 For Workers, Durable Objects, Wrangler, and related tools, follow [Cloudflare's installation guide](https://github.com/cloudflare/skills#installing). Check its current skill names, including `workers-development` for the former `cloudflare-worker-development`. For `cloudflare-infrastructure`, use the [Cloudflare reference](../plugins/devops/skills/opentofu-iac/references/cloudflare.md) bundled with `opentofu-iac`.
+
+## Rails
+
+The [Rails feature cookbook](../plugins/rails/skills/rails-feature/SKILL.md#installation) now requires only `implementation-planning`, `minitest-coder`, and `test-reviewer`. Reinstall these alongside the cookbook when using individual installs.
+
+| Former skill | Current entry point |
+| --- | --- |
+| `active-job-coder`, `stimulus-coder` | Use `solid-queue-coder` for Active Job and `hotwire-coder` for Stimulus. |
+| `rails-code-review`, `rails-debugger`, `constraints-reviewer`, `performance-reviewer`, `privacy-reviewer` | Ask `rails-feature` for the [Rails review procedure](../plugins/rails/skills/rails-feature/references/rails-review.md). Specify review only for a read-only result. |
+| `simplicity-reviewer`, `rails-refactorer` | Use Engineer's `code-simplifier` for behavior-preserving simplification. |
+| `dhh-rails-style`, `layered-rails`, `ruby-coder`, `rails-lint` | Follow the application's architecture, style guide, and configured lint commands. |
+| Other framework and gem-specific guides | Use the documentation for the version in the application's lockfile. There is no direct replacement for every former skill. |
