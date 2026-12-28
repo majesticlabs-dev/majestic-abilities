@@ -2,6 +2,8 @@
 
 ## Export and check
 
+[Check rights and provenance](production.md#check-rights-and-provenance) before exporting. These commands omit audio, re-encode the video and disable automatic copying of global metadata. Use them only when permitted and verify required disclosures on both encodes and the poster.
+
 Start with the approved master. Pick sizes using the displayed area, crop and audience. Use the following recipe for a **silent** 24 fps, 1920 × 1080, 30-second limited-range BT.709 SDR background. Confirm the color space first. [Setting the tags](https://ffmpeg.org/ffmpeg-filters.html#setparams) does not convert other material. Adjust the frame count, sizes, audio and quality to the brief. Run in a fresh writable output directory with `MASTER` set to the master file and `SKILL` to this skill directory.
 
 ```sh
