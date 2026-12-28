@@ -11,7 +11,7 @@ Use the wiki for knowledge that remains useful across tasks. Keep temporary prog
 
 Follow the project's documentation layout and contribution rules. Look for an existing index, topic pages, decision records, and change history. Search for the relevant concept and its former names before creating a page. Link to an authoritative runbook or decision record instead of maintaining a second copy.
 
-If setup is requested and no location exists, start with `docs/wiki/index.md`. Give each topic a relative link and a one-line description of the question it answers. Add pages only for supported facts. Leave unrelated documentation, agent instructions, and automation alone. If no root agent instruction file links to the index, end the setup report with the one line to add, for example: `Project decisions, how-to guides, and known pitfalls: docs/wiki/index.md. Read the matching page before changing that area.`
+If setup is requested and no location exists, start with `docs/wiki/index.md`. Give each topic a relative link and a one-line description of the question it answers. Add pages only for supported facts. Leave unrelated documentation, agent instructions, and automation alone. When the root instructions lack a wiki link, suggest a single line in the setup report using the actual path, such as `Check docs/wiki/index.md for decisions and pitfalls relevant to the area you are changing.`
 
 ## Record a decision, procedure, or pitfall
 

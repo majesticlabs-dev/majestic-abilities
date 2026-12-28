@@ -55,7 +55,13 @@ Read the current repository state when a repository is in scope. Capture the abs
 
 Use the available indexed search, task records, chat or conversation API, notes, issues, reviews, and durable logs that the current environment authorizes. Search topic terms and identifiers first. Read the smallest relevant excerpts, then expand only when a decision, failure, or contradiction needs context.
 
-Local agent transcripts are a source when the user asks about earlier sessions. Default locations: Claude Code `~/.claude/projects/<working-directory-with-non-alphanumerics-as-hyphens>/*.jsonl`, with `memory/` in the directory named for the repository root; Codex `~/.codex/sessions/` and `~/.codex/archived_sessions/`; Pi `~/.pi/agent/sessions/`. Each can be moved by configuration, and old transcripts may have been deleted. Search them with a topic term and read only matching lines. Do not perform a broad history sweep when focused records answer the question. If a source is unavailable, record the gap instead of substituting guesswork.
+For questions about earlier sessions, prefer the authorized client's search. If local transcripts are in scope, check configured locations and restrict the search to the project and topic. Defaults include the following.
+
+- [Claude Code](https://code.claude.com/docs/en/sessions#where-transcripts-are-stored) stores JSONL in `~/.claude/projects/<encoded-working-directory>/`. Replace non-alphanumeric path characters with hyphens.
+- [Codex](https://github.com/openai/codex/blob/main/codex-rs/rollout/src/lib.rs) uses `sessions/` and `archived_sessions/` under `CODEX_HOME` (normally `~/.codex`).
+- [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sessions.md) groups sessions by working directory under `~/.pi/agent/sessions/`.
+
+Extract only relevant excerpts. Omit secrets, personal data and unrelated tool output. If a session was deleted, moved or unavailable, report the gap.
 
 ### 4. Reconstruct the chain
 

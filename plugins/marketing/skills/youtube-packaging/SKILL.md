@@ -1,13 +1,13 @@
 ---
 name: youtube-packaging
-description: Analyze YouTube channels for normalized outliers, repeatable title and thumbnail patterns, and ownable topic gaps.
+description: Compare public YouTube titles and thumbnails, identify unusual results for comparable videos, and draft original packaging concepts.
 ---
 
 # YouTube Packaging
 
 ## Boundary
 
-Analyze packaging and topic signals, not copy competitors or guarantee views. Public data is incomplete and must be labeled accordingly. YouTube API Developer Policies restrict derived metrics and cross-owner aggregation of API Data. Do not build API-based scoring or storage without approval; say so and limit the work to a manual, labelled reading of public pages.
+Use a small, manually reviewed set of public pages. Label incomplete public observations, creator-authorized first-party evidence and estimates separately. Do not use YouTube API data for derived metrics or scores, or aggregate API data across owners. Permission from a channel owner does not waive YouTube policy. Do not promise views.
 
 ## Required Inputs
 
@@ -19,17 +19,17 @@ Analyze packaging and topic signals, not copy competitors or guarantee views. Pu
 ## Workflow
 
 1. Build a relevant channel set and record the selection method.
-2. Estimate each channel’s recent baseline by comparable format and age. Do not compare view counts from before and after a counting change (see the reference).
-3. Flag normalized outliers and note data limitations.
+2. Describe each channel’s recent range for videos of similar format and age, with the sample and observation date. Do not compare view counts from before and after a counting change (see the reference).
+3. Flag unusual public results within each comparable set. If the sample is thin or counts are hidden, report packaging patterns only.
 4. Classify promise, tension, specificity, authority, format, title, and thumbnail patterns.
 5. Separate repeated patterns from one-off anomalies.
 6. Find gaps the user can credibly own with distinct evidence or perspective.
-7. Draft title and thumbnail concepts as hypotheses. For long-form videos, test up to 3 with YouTube Studio A/B testing (winner by watch time; not available for Shorts), then define production needs.
+7. Draft title and thumbnail concepts as hypotheses. Define production needs and, for eligible videos, propose a Studio A/B test. Leave setup to the creator.
 
 ## Output
 
 1. **Channel set and confidence**
-2. **Normalized outlier table**
+2. **Comparable videos and evidence limits**
 3. **Repeated pattern and anomaly analysis**
 4. **Ownable content gaps**
 5. **Packaging concepts and production recommendations**

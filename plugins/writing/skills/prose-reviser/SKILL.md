@@ -9,7 +9,7 @@ Return a clearer version of existing prose without changing what the author know
 
 ## Boundary
 
-Revised prose is the default deliverable. When the user asks to review, critique, or proofread without rewriting, use [Review mode](#review-mode).
+For revision requests, return the revised prose. For a review, critique, or request for findings only, go directly to [Review mode](#review-mode). Do not edit the source or return a rewritten draft. Follow explicit requests for both deliverables.
 
 Do not add factual research, translation, or a new argument unless the user asks for that work explicitly.
 
@@ -45,7 +45,9 @@ For legal, medical, financial, safety, security, compliance, or public-commitmen
 
 ## Instruction precedence
 
-Explicit user requirements beat supplied legal/terminology constraints, which beat the style guide and project conventions. Never change factual meaning to satisfy a style request.
+Preserve supplied obligations, approved claims, defined terms, and accessibility requirements. Follow the requested format and voice within those constraints. Flag any conflict that would alter meaning and leave the disputed wording intact until resolved.
+
+For a technical guide, response copy, article, or decision memo, use the matching [editorial checks](references/editorial-checks.md) when relevant.
 
 ## Workflow
 
@@ -156,7 +158,7 @@ Use three severity levels:
 - **Medium:** materially harms comprehension, trust, structure, or audience fit.
 - **Low:** optional consistency or polish with limited reader impact.
 
-Quote the exact triggering text. Cite the applicable rule when one exists. Otherwise explain the reader-facing consequence. Never verify quotations or attributions from model recall. Quick scan returns at most five findings.
+Quote the exact triggering text. Cite the applicable rule when one exists. Otherwise explain the reader-facing consequence. Never verify quotations or attributions from model recall. Quick scan returns at most five findings. If nothing material needs changing, say so. Do not fill empty categories with speculative issues.
 
 ### Full report
 

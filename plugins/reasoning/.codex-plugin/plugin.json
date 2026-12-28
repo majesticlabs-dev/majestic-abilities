@@ -20,7 +20,8 @@
     "capabilities": ["Skills"],
     "defaultPrompt": [
       "Pressure-test this decision.",
-      "Run a premortem on this plan."
+      "Run a premortem on this plan.",
+      "Use retrospective to assess our past decision based on what we knew then."
     ]
   }
 }

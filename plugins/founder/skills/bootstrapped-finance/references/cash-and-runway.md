@@ -51,9 +51,11 @@ Build a month-by-month cash schedule:
 ending_cash[m] = ending_cash[m-1] + collected_inflows[m] - outflows[m]
 ```
 
+If a bill falls due before a collection, check balances in payment order within that month. A positive month-end balance can hide a shortfall.
+
 Report:
 
-- first month ending cash would go negative (if any)
+- first date cash would go negative (if any)
 - minimum cash point and when it occurs
 - key timing drivers (payroll, tax, large receivables, annual renewals)
 
@@ -75,7 +77,7 @@ CAC = (sales + marketing spend) / new_customers_acquired
 Payback periods = CAC / (ARPA × gross_margin)
 ```
 
-- ARPA, churn, and spend must share a consistent period.
+- Use consistent periods and matching acquisition cohorts. Express gross margin and customer churn as fractions. The LTV estimate assumes stable revenue per account, margin, and churn.
 - If churn ≤ 0, LTV via `1 / churn` is not meaningful; say so and use cohort or retention evidence instead.
 - If new customers acquired = 0, CAC is not meaningful.
 - Net new ARR and burn multiple apply only when ARR is a defined, supplied metric for this business.
@@ -163,3 +165,10 @@ Every finance answer should include:
 - scenario assumptions
 - confidence level
 - action triggers and escalations (tax, debt covenants, accounting, legal)
+
+## Review a funding request
+
+1. Reconcile the requested amount, any supplied instrument terms, fees, uses of funds, and reserve. Show when the money must arrive to reach the next measurable milestone under base and downside assumptions.
+2. Compare the deck, memo, and cash schedule. Label claims as observed, inferred, aspirational, or unsupported. Keep missing evidence visible.
+3. Check stage, thesis, and check size against current evidence supplied or verified for each investor. Mark unknown fit explicitly.
+4. Report what needs revision before outreach. Preserve the facts, route legal terms to counsel, and leave outreach for separate approval.

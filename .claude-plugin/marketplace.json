@@ -26,7 +26,7 @@
     {
       "name": "majestic-data",
       "source": "./plugins/data",
-      "description": "Design, assess sources for, and test data pipelines, including dbt incremental models, and define executable data contracts and quality gates.",
+      "description": "Assess data sources, design and test pipelines and dbt models, and define executable data contracts and quality gates.",
       "version": "6.0.0",
       "category": "data",
       "keywords": [
@@ -75,7 +75,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design, audit, and validate user interfaces: visual direction, Core Web Vitals, accessibility, and screenshot documentation.",
-      "version": "5.0.3",
+      "version": "5.0.4",
       "category": "frontend",
       "keywords": [
         "frontend",

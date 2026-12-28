@@ -53,44 +53,38 @@ Treat these as a separate consent decision. They are not required for search or 
 
 Anthropic also honors a general no-AI-training preference signal (since 2026-10-30); a rule naming `ClaudeBot` overrides it. Google says it intends to support `user-agent: __usage_ai-training` in early 2027. Check both docs before writing training rules.
 
-## Default Visibility Template
+## Preserve the existing crawl policy
 
-This template allows search and user-fetch agents without opting into training crawlers.
+1. Check the [group selection rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) and [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1). Named groups replace the wildcard group for the matching crawler. Multiple groups matching the same token can combine.
+2. Keep the wildcard rules alone if they already express the desired policy. For a needed exception, copy the full applicable rules, including specific `Allow` exceptions, before changing the approved paths. Keep restrictive environments closed. Never add a blanket `Allow: /` to override a blocked site.
+3. Decide training separately. Omitting a named group can leave that crawler allowed by the wildcard policy. Check each operator's documented controls. Treat a missing rule as an unknown owner preference.
+4. Compare effective decisions before and after for representative public, excluded, and exception paths. Check existing named groups too. Use authentication for private content. User-triggered fetches can ignore robots rules.
 
-A named group replaces the `User-agent: *` group for those bots. Copy every `Disallow` from the `*` group (admin, account, internal paths) into each group below before deploying. Do not add these groups to a site whose `*` group has `Disallow: /`, such as staging: `Allow: /` wins over an equally long `Disallow: /`. `robots.txt` does not protect private paths, and user-fetch agents may ignore it; use authentication.
+## Example policy
+
+This example restricts a search crawler further than the general policy and disallows three training tokens. Adapt the entire policy to the owner's decisions.
 
 ```text
+User-agent: *
+Disallow: /account/
+Disallow: /internal/
+Allow: /internal/public/
+
 User-agent: OAI-SearchBot
-User-agent: Claude-SearchBot
-User-agent: PerplexityBot
-User-agent: Applebot
-User-agent: ChatGPT-User
-User-agent: Claude-User
-User-agent: Perplexity-User
-# repeat your * group Disallow lines here
-Allow: /
+Disallow: /account/
+Disallow: /internal/
+Allow: /internal/public/
+Disallow: /archive/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
 
 Sitemap: https://example.com/sitemap.xml
 ```
 
-## Optional Training Consent Template
-
-Use only when the site owner explicitly wants to permit model training on the content.
-
-```text
-User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: Google-Extended
-# repeat your * group Disallow lines here
-Allow: /
-```
-
-Apple data-use controls are separate from Apple crawling. Keep `Applebot` allowed if Apple search discoverability matters, then choose the `Applebot-Extended` policy separately:
-
-```text
-User-agent: Applebot-Extended
-Disallow: /
-```
+For an approved training opt-in, first compare the resulting policy with the site's general rules. Preserve all restricted paths and exceptions. Review `Applebot-Extended` separately from `Applebot`.
 
 ## Audit Checklist
 
