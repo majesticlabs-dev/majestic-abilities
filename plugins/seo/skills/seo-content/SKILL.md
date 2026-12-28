@@ -153,12 +153,14 @@ Use the quality loop first, then scripts where available.
 
 Recommended checks:
 
-Resolve the skill directory from this `SKILL.md`. From that directory, run:
+Resolve the skill directory from this `SKILL.md`. Set `draft` to the absolute path of the article. From the skill directory, run the checks against the Markdown article only, excluding any publishing notes.
 
 ```bash
-python3 scripts/link_audit.py <draft.md>
-python3 scripts/tech_audit.py <draft.md>
+python3 scripts/link_audit.py "$draft"
+python3 scripts/tech_audit.py "$draft"
 ```
+
+Use one opening H1, a nonempty `Meta description:` line, and ordered heading levels. These checks apply to the draft format only. Fenced code is ignored. The link check covers inline Markdown links. It treats relative paths as internal and absolute HTTP(S) or network-path URLs as external. Same-page fragments do not count toward either minimum. Set `--min-internal` and `--min-external` only for agreed editorial requirements. Review destinations before opting into `--check-external`. A failed HEAD request needs confirmation before calling a link broken.
 
 References:
 

@@ -73,8 +73,8 @@ Classify each premise as:
 - **Given:** explicit in the original material
 - **Verified:** supported by cited evidence
 - **Deduced:** follows logically from supported premises
-- **Invented:** required by the solution but unsupported
-- **Unknown:** cannot be checked from available evidence
+- **Invented:** introduced as fact without support or attribution
+- **Unknown:** the available material cannot establish the premise, for example when a cited source is inaccessible
 
 Call out assumptions that materially affect the conclusion.
 
@@ -114,8 +114,8 @@ Do not rewrite the analysis when the available evidence cannot support a correct
 Assign severity from the sensitivity outcome:
 
 - **Critical:** reverses the conclusion or makes the result unknown
-- **Major:** narrows or qualifies the conclusion, or removes its support
-- **Minor:** affects rigor or presentation while the conclusion holds
+- **Major:** narrows or qualifies the conclusion, or invalidates a justification while independent support remains
+- **Minor:** leaves the conclusion and its material support intact but weakens rigor
 
 ## Output
 

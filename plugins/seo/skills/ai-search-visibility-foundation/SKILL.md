@@ -16,7 +16,7 @@ Invoke the `seo-audit` skill.
 
 Record the audit date, domain and URL scope, technical SEO state, content quality, E-E-A-T signals, entity trust signals, and AI/GEO readiness. Separate site-wide blockers from page-level improvements and retain the URLs or evidence behind each finding.
 
-Record the Search Console Search generative AI control setting and Generative AI performance report data. An excluded property is a site-wide blocker for Google AI features.
+Record the Search Console Search generative AI control setting and Generative AI performance report data. Check the [effective setting](https://support.google.com/webmasters/answer/16908024) for each property, including inherited settings and overrides. An unavailable [report](https://support.google.com/webmasters/answer/16984139) can reflect limited impressions. Record missing evidence as unknown.
 
 Use `seo-audit` as an inventory framework, not as authority for undocumented ranking mechanics. Do not treat leaked signal names, fixed ranking stages, universal scoring weights, domain-authority caps, sandbox timelines, keyword-density targets, or character-count rules as established facts. Verify remediation claims against current primary documentation, label unsupported mechanics as hypotheses, and do not use them as gates or promises.
 
@@ -34,7 +34,7 @@ Do not invent founding details, leadership, credentials, achievements, categorie
 
 Invoke the `llms-txt-builder` skill.
 
-Create or propose `/llms.txt` using canonical URLs for the homepage, core products or services, major categories, documentation, pricing, contact, support, and high-value resources. Validate every included link and keep descriptions factual.
+If a target client uses it, create or propose `/llms.txt` using canonical URLs for the homepage, core products or services, major categories, documentation, pricing, contact, support, and high-value resources. Validate every included link and keep descriptions factual.
 
 Treat `/llms.txt` as a navigation aid and discoverability hedge, not a ranking or citation guarantee.
 
@@ -42,7 +42,7 @@ Treat `/llms.txt` as a navigation aid and discoverability hedge, not a ranking o
 
 Invoke the `ai-crawler-readiness` skill.
 
-Work through the six layers in order:
+Assess each applicable layer. Mark Markdown delivery and discovery as optional when no client needs them. [Google Search does not require these files](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 1. robots policy by search, user-fetch, and training crawler purpose
 2. Markdown shadow routes for priority content

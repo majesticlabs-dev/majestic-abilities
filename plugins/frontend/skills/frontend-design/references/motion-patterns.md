@@ -9,44 +9,39 @@ Purposeful animation that enhances UX without becoming decorative noise.
 | **Orchestration** | Stagger reveals in logical sequence |
 | **Purpose** | Every animation communicates something |
 | **Restraint** | High-impact moments > scattered micro-interactions |
-| **Performance** | Prefer `transform` and `opacity` (GPU-accelerated) |
+| **Performance** | Prefer `transform` and `opacity` and profile the result |
 
 ---
 
 ## Scroll-Triggered Reveals
 
-**Intersection Observer pattern:**
+Render content visible by default. Run this after the elements exist. [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) with the default threshold can trigger even for a section taller than the viewport. Disconnect the observer on teardown in a component.
 
 ```javascript
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target); // Fire once
-      }
-    });
-  },
-  { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
-);
-
-document.querySelectorAll('.scroll-reveal').forEach((el) => {
-  observer.observe(el);
-});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+}
 ```
 
-**CSS for scroll reveals:**
+Opt into movement only when the user [hasn't requested reduction](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). With no script, observer, or animation support, the content stays in its final position.
 
 ```css
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal.entered {
+    animation: enter-section 240ms ease-out;
+  }
 
-.scroll-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+  @keyframes enter-section {
+    from { transform: translateY(12px); }
+    to { transform: translateY(0); }
+  }
 }
 ```
 
@@ -68,13 +63,16 @@ document.querySelectorAll('.scroll-reveal').forEach((el) => {
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--color-accent, currentColor);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.3s ease-out;
 }
 
-.link:hover::after {
+@media (prefers-reduced-motion: no-preference) {
+  .link::after { transition: transform 0.2s ease-out; }
+}
+
+.link:is(:hover, :focus-visible)::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -102,7 +100,7 @@ document.querySelectorAll('.scroll-reveal').forEach((el) => {
 | Bouncy/elastic timing | Feels amateurish, distracting |
 | Hover effects everywhere | Creates visual noise |
 | Long durations (>1s) | Tests user patience |
-| Animation on scroll position | Performance killer |
+| Expensive work on every scroll event | Can delay input and drop frames |
 | Animating `width`/`height` | Causes layout thrashing |
 
 ---
@@ -118,17 +116,8 @@ document.querySelectorAll('.scroll-reveal').forEach((el) => {
 
 ## Performance Checklist
 
-- [ ] Only animate `transform` and `opacity`
+- [ ] Check frame times during animation
 - [ ] Use `will-change` sparingly (not on everything)
 - [ ] Prefer CSS animations over JS where possible
 - [ ] Test on low-powered devices
 - [ ] Respect `prefers-reduced-motion`
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```

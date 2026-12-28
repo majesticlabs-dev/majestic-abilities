@@ -26,11 +26,11 @@ Before deciding, inspect:
 - `README.md` for catalog categories and placement rules
 - `plugins/*/skills/**/SKILL.md` for equivalent triggers, workflows, outputs, and composed workflows
 - the closest matching skill in full
-- whether the vendor or library author publishes a skill for this. If so, choose Skip and link to it, unless the proposal covers something theirs does not
+- the vendor’s official catalog if applicable. Link to a maintained equivalent and skip duplication. Evaluate any uncovered workflow on its own merits. Record an unavailable catalog as unchecked.
 
 Prefer extending an existing asset when users would not know which of two skills to choose.
 
-Then ask what a current agent would do with the same request and no skill. List the specific facts, decisions, scripts, or output contract the proposal adds. If the list is empty or holds only good practice, choose Skip unless the proposal qualifies as a standard operating procedure. If it is unclear, compare one realistic request with and without the draft.
+Then ask what a current agent would do with the same request and no skill. List the specific facts, decisions, scripts, or output contract the proposal adds. If the list is empty or holds only good practice, choose Skip unless the proposal qualifies as a standard operating procedure. If it is unclear, compare representative requests with and without the draft under the same conditions. Distinguish expected benefits from measured results.
 
 ## Decision Rules
 
@@ -50,9 +50,9 @@ Choose the smallest correct home:
 
 Do not create a skill for setup notes, generic best practices, source-repository packaging, or a single tool invocation.
 
-If a proposed skill needs to name another catalog skill to explain its boundary, extend that skill instead.
+For a specialized step of an existing workflow, keep the procedure in its parent skill or a linked local reference. Give it a separate entry only when the user trigger and deliverable are distinct.
 
-Keep a standard operating procedure in its domain plugin. Make it explicit-only, open it by deferring to the team's own process or template, and label it in the README explicit-invocation list. A cookbook cannot require one, because the model cannot invoke it.
+Keep a standalone procedure in its domain plugin. Defer to the team's process or template, set both [explicit invocation switches](../../../README.md#explicit-invocation), and label the procedure in that list. A cookbook cannot require an explicit-only skill.
 
 ## Import Rules
 
@@ -74,7 +74,7 @@ Return:
 **Need:** [Create | Extend | Do not add]
 **House:** [New Skill | Standard Operating Procedure | Update Existing | Cookbook | Reference | Script or Asset | Runtime Wrapper | New Plugin | Skip]
 **Plugin:** [plugin name or N/A]
-**Asset Name:** `[suggested-name or existing name]` (must identify the task without its description, because Codex lists names only by default)
+**Asset Name:** `[suggested-name or existing name]` (must identify the task without its description, because Codex CLI can omit descriptions)
 **Path:** `[suggested repository-relative path or N/A]`
 
 ### Reasoning

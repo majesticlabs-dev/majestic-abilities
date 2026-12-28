@@ -13,6 +13,8 @@ This skill owns the plan's premise, scope posture, strategic leverage, user valu
 
 Do not implement, edit the plan, write TODO files, or change repository files. Return proposed changes and scope decisions for the user to approve. Use an engineering implementation-readiness review when the question is only whether a handoff is complete and executable. This skill reviews a concrete plan; it does not create medium- or long-term direction.
 
+For an existing company strategy or operating plan, use the [strategy and priorities procedure](references/strategy-and-priorities.md) when testing its feasibility.
+
 ## Required Inputs
 
 Establish:

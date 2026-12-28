@@ -33,12 +33,15 @@ Modern browsers support the **Invoker Commands API** for declarative dialog cont
 
 ## Rails ERB Example
 
+Set `type: "button"` on the opener. [Rails defaults to a submit button](https://api.rubyonrails.org/classes/ActionView/Helpers/FormTagHelper.html#method-i-button_tag), which can [submit its enclosing form](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element) instead of opening the dialog. Place the dialog outside any surrounding form because `button_to` creates its own form.
+
 ```erb
 <%# Inline confirmation - no extra route needed %>
-<%= button_tag "Delete", commandfor: "delete-#{post.id}", command: "show-modal", class: "btn-danger" %>
+<%= button_tag "Delete", type: "button", commandfor: "delete-#{post.id}", command: "show-modal", class: "btn-danger" %>
 
-<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog">
-  <h3>Delete "<%= post.title %>"?</h3>
+<dialog id="delete-<%= post.id %>" closedby="any" role="alertdialog"
+        aria-labelledby="delete-title-<%= post.id %>">
+  <h3 id="delete-title-<%= post.id %>">Delete "<%= post.title %>"?</h3>
   <p>This cannot be undone.</p>
   <footer>
     <button commandfor="delete-<%= post.id %>" command="close">Cancel</button>
@@ -141,12 +144,4 @@ For older browsers use [invokers-polyfill](https://github.com/keithamus/invokers
 
 ## Progressive Enhancement
 
-Use Stimulus patterns as the baseline, enhance with Invoker Commands where supported:
-
-```erb
-<%# Works everywhere, enhanced where supported %>
-<button commandfor="dialog" command="show-modal"
-        data-action="click->dialog#open">
-  Open
-</button>
-```
+If your supported browsers lack invoker commands, load the polyfill or link to a server-rendered confirmation page with a real form. Keep Cancel and the destructive submit action available there. Avoid wiring a second click handler to an already supported native command.

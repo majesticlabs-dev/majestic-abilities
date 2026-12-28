@@ -19,7 +19,7 @@ Use **Create Root Guidance** when the repository has no root `AGENTS.md`. To spl
 
 ## Create Root Guidance
 
-1. **Check runtime discovery.** Identify the target agent runtimes and how each discovers instruction files. By default, Claude Code v2.1.277 and later reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it (the user's `~/.claude/CLAUDE.md` does not count). When none exists, add none. When the project has a `CLAUDE.md`, put `@AGENTS.md` in a `CLAUDE.md` next to `AGENTS.md`. When only a personal `CLAUDE.local.md` gets in the way, leave the repository alone and set **Project instructions** to `claude-md-and-agents-md` in `/config`. Codex stops at 32 KiB of combined project instructions by default.
+1. **Check runtime discovery.** Identify the target clients and usual launch directories. Check [which instruction files load](references/nested-guidance.md#runtime-discovery) before adding files or imports. Preserve working setups.
 2. **Collect repository facts.** Read the README, dependency manifests, task runners, CI configuration, and existing docs. Record only facts the repository supports:
    - purpose and main entry points
    - setup, test, lint, build, and run commands
@@ -62,14 +62,14 @@ Check:
 - ownership of generated files and migrations
 - links from guidance to canonical implementation or validation
 
-When the repository needs nested guidance, follow [nested-guidance.md](references/nested-guidance.md).
+Check [runtime discovery](references/nested-guidance.md#runtime-discovery) for the reported launch directory. Follow the nested workflow there only when an area needs different rules.
 
 ### 3. Choose the Smallest Durable Fix
 
 | Failure | Prefer |
 | --- | --- |
 | wrong command | documented wrapper command plus clear error |
-| missing local rule | nearest scoped `AGENTS.md` entry |
+| missing local rule | most specific instruction file the target client loads for that task |
 | recurring review feedback that requires judgment | scoped rule with a supported alternative and a [three-case review check](references/patterns.md#test-a-review-rule) |
 | import boundary violation | structural test or linter rule |
 | stale generated output | generator check or source-clean validator |

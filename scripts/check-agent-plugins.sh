@@ -226,6 +226,22 @@ def validate_skill(skill_file, allowed_fields=ALLOWED_SKILL_FIELDS):
     if allowed_tools is not None and not isinstance(allowed_tools, str):
         fail(f"{skill_file} allowed-tools must be a string")
 
+    expected_implicit = not fields.get("disable-model-invocation", False)
+    config_path = skill_file.parent / "agents/openai.yaml"
+    config = {}
+    if config_path.exists():
+        try:
+            config = yaml.load(config_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        except (OSError, yaml.YAMLError) as error:
+            fail(f"cannot read {config_path}: {error}")
+            return fields
+    policy = config.get("policy", {}) if isinstance(config, dict) else None
+    if not isinstance(policy, dict):
+        fail(f"{config_path} must contain a mapping and any policy must be a mapping")
+    elif policy.get("allow_implicit_invocation", True) is not expected_implicit:
+        fail(f"{config_path} policy.allow_implicit_invocation must be {str(expected_implicit).lower()} "
+             f"to match {skill_file}")
+
     return fields
 
 
@@ -286,7 +302,8 @@ if not plugin_dirs:
     fail("plugins/ must contain at least one plugin directory")
 
 plugin_skill_files = []
-plugin_cookbook_files = []
+explicit_skills = set()
+cookbook_dependencies = {}
 
 plugin_sources = {f"./plugins/{path.name}" for path in plugin_dirs}
 for marketplace_path, entries in (
@@ -357,8 +374,13 @@ for plugin_dir in plugin_dirs:
         plugin_skill_files.append(skill_file)
         fields = validate_skill(skill_file)
         metadata = fields.get("metadata") if isinstance(fields, dict) else None
-        if isinstance(metadata, dict) and metadata.get("requires"):
-            plugin_cookbook_files.append(skill_file)
+        if isinstance(fields, dict) and fields.get("disable-model-invocation") is True:
+            explicit_skills.add(skill_file.parent.name)
+        requires = metadata.get("requires") if isinstance(metadata, dict) else None
+        if isinstance(requires, str) and requires:
+            if fields.get("disable-model-invocation") is not True:
+                fail(f"cookbook {skill_file} must be explicit-only")
+            cookbook_dependencies[skill_file] = {name.strip() for name in requires.split(",")}
         try:
             if not skill_file.resolve().is_relative_to(plugin_dir.resolve()):
                 fail(f"{skill_file} resolves outside its plugin root")
@@ -381,11 +403,15 @@ for plugin_dir in plugin_dirs:
             except OSError as error:
                 fail(f"cannot resolve symlink {path}: {error}")
 
-standalone_count = len(plugin_skill_files) - len(plugin_cookbook_files)
+for cookbook, dependencies in cookbook_dependencies.items():
+    for name in sorted(dependencies & explicit_skills):
+        fail(f"{cookbook} cannot require explicit-only skill {name!r}")
+
+standalone_count = len(plugin_skill_files) - len(cookbook_dependencies)
 if standalone_count != 78:
     fail(f"expected 78 standalone plugin skills, found {standalone_count}")
-if len(plugin_cookbook_files) != 7:
-    fail(f"expected 7 plugin-hosted cookbooks, found {len(plugin_cookbook_files)}")
+if len(cookbook_dependencies) != 7:
+    fail(f"expected 7 plugin-hosted cookbooks, found {len(cookbook_dependencies)}")
 for obsolete_directory in (root / "cookbooks", root / "skills"):
     if obsolete_directory.exists():
         fail(f"{obsolete_directory.relative_to(root)}/ is obsolete; every cookbook must live in its primary domain plugin")

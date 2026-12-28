@@ -1,6 +1,6 @@
 ---
 name: data-pipeline-design
-description: "Design, assess sources for, and test batch or incremental ETL, ELT, or CDC pipelines, including dbt incremental models and snapshots: grain, idempotency, recovery, and reconciliation."
+description: "Assess data sources, recover malformed CSV or TSV imports, design and test ETL, ELT or CDC pipelines, or build and review dbt incremental models and snapshots."
 ---
 
 # Data Pipeline Design
@@ -9,7 +9,7 @@ Choose the smallest pipeline shape that can be rerun, recovered, observed, and r
 
 ## Boundary
 
-Use this skill to design a pipeline, assess an unfamiliar source, or plan the tests for an existing pipeline.
+For a source assessment, test plan or design review, return the requested analysis. Run writes, replays and failure injection only in an authorized test environment with isolated data.
 
 ## Inputs
 
@@ -27,7 +27,7 @@ Establish:
 
 ### 0. Assess an unfamiliar source
 
-Treat documentation as a claim to verify, not proof. Do not run unbounded queries against production.
+Verify documentation against bounded, authorized reads. Keep source credentials and sensitive records out of reports. If a delimited file cannot be parsed reliably, start with [CSV recovery](references/csv-recovery.md).
 
 Use bounded queries, representative partitions, or byte-limited file samples. Include:
 
@@ -95,13 +95,13 @@ Use [reliability-patterns.md](references/reliability-patterns.md). Specify:
 - partial-failure recovery
 - structured run metadata
 
-A file format does not provide transaction semantics by itself.
+For Parquet, test mixed schema versions, decimal precision and timestamp units with the actual reader. Measure partition pruning and file sizes. Validate immutable files before publishing a manifest or catalog pointer.
 
 Never advance the checkpoint before durable target publication and required validation succeed.
 
 ### 4. Design incrementality and backfills
 
-Use [incremental-loads.md](references/incremental-loads.md). Cover:
+For incremental pipelines, use [incremental-loads.md](references/incremental-loads.md). Cover:
 
 - overlap window
 - timestamp tie-breaker
@@ -115,7 +115,7 @@ Use [incremental-loads.md](references/incremental-loads.md). Cover:
 
 Build backfill behavior before relying on the ongoing schedule.
 
-For dbt incremental models and snapshots, use the dbt section of [incremental-loads.md](references/incremental-loads.md).
+For dbt, follow the [model and snapshot procedure](references/incremental-loads.md#dbt) for adapter checks, update precedence, hard deletes and multi-run verification.
 
 ### 5. Define transformation boundaries
 
@@ -175,7 +175,7 @@ Map each behavior to a test layer:
 
 Do not push every case into a slow end-to-end test. Use [fixture-design.md](references/fixture-design.md) to build fixtures.
 
-Run the pipeline through these sequences and verify target state and checkpoint after each run:
+For a stateful load, plan the applicable sequence below. When executing tests, verify the target and checkpoint after each run.
 
 1. initial load
 2. same input again
@@ -187,7 +187,7 @@ Run the pipeline through these sequences and verify target state and checkpoint 
 8. retry
 9. backfill overlapping live data
 
-Inject these failures:
+Choose failures the pipeline can actually encounter. Simulate them only in the isolated test environment.
 
 - transient source failure
 - target write failure
@@ -198,7 +198,7 @@ Inject these failures:
 
 Verify retry limits, atomicity, quarantine evidence, alerting, and safe resume.
 
-Reconcile with an oracle independent of the implementation where possible.
+Test schema changes and join fanout where applicable. Reconcile keys and totals against independent expectations. List unrun tests separately.
 
 ## Deliverable
 

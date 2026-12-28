@@ -1,18 +1,12 @@
 # Landing Page Visual Design
 
-Visual design principles for high-converting, award-worthy landing pages.
+Match the product's visual system and the visitor's primary task. Treat the layouts and effects below as options.
 
 ## Pre-Code Checklist
 
-Before writing any code, explicitly decide:
-
-1. **Aesthetic direction:** pick one from the catalog in `art-direction.md`
-2. **Font pairing:** one display font, one body font (see Typography Pairings below)
-3. **Color palette:** maximum 5 hex values (bg, text, muted, accent, accent-muted)
-4. **Hero hook:** one interactive element that makes the page memorable
-5. **Company context:** generate realistic placeholder content, never lorem ipsum
-
-State these decisions explicitly before implementation. This prevents generic output.
+1. Identify the audience, the primary action, and the approved direction. For a new identity, see [art direction](art-direction.md).
+2. Choose type, color, and interaction patterns that support that action. Keep essential copy and actions available by keyboard and touch, with motion disabled, and when scripts fail.
+3. Use verified claims, metrics, pricing, testimonials, and authorized logos. Omit unsupported proof. Label synthetic data clearly in prototypes and exclude it from production.
 
 ---
 
@@ -78,7 +72,7 @@ Alternative: Split layout
 | Before/After | Split view with slider |
 | Pain visualization | Dark imagery → bright solution |
 | Timeline | Horizontal scroll or sticky sections |
-| Scenario cards | Hover-reveal expanded content |
+| Scenario cards | Disclosure button for additional detail |
 
 ---
 
@@ -168,12 +162,13 @@ Alternative: Split layout
 ```css
 .customer-logo {
   filter: grayscale(1) opacity(0.6);
-  transition: filter 0.3s, transform 0.3s;
 }
 
-.customer-logo:hover {
-  filter: grayscale(0) opacity(1);
-  transform: scale(1.05);
+.customer-logo:hover { filter: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .customer-logo { transition: filter 0.3s, transform 0.3s; }
+  .customer-logo:hover { transform: scale(1.05); }
 }
 ```
 
@@ -205,21 +200,20 @@ Alternative: Split layout
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-/* Check/X icons */
-.check { color: #22c55e; }
-.cross { color: #ef4444; opacity: 0.5; }
+/* Include visible text such as “Included” alongside decorative icons. */
+.check, .cross { color: currentColor; }
 ```
 
 ---
 
 ### 6. Conversion Section
 
-**Form styling for dark themes:**
+On a dark surface such as `#0a0a0a`, pair the field with a visible label. Recheck contrast if tokens change.
 
 ```css
 .form-input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1a1a1a;
+  border: 1px solid #888;
   border-radius: 8px;
   padding: 14px 16px;
   color: #fff;
@@ -227,13 +221,14 @@ Alternative: Split layout
 }
 
 .form-input:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-focus, #93c5fd);
   outline-offset: 2px;
-  border-color: var(--color-accent);
+  border-color: var(--color-focus, #93c5fd);
 }
 
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #bdbdbd;
+  opacity: 1;
 }
 ```
 
@@ -301,7 +296,7 @@ For self-contained landing pages:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Name</title>
-  <link href="https://fonts.googleapis.com/css2?family=..." rel="stylesheet">
+  <!-- Use a system fallback or embed an approved font for offline use. -->
   <style>
     /* All CSS here - use CSS custom properties for theming */
     :root { /* colors, fonts, spacing */ }

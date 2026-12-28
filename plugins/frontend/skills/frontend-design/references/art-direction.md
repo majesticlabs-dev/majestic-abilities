@@ -17,7 +17,7 @@ When the brief leaves the visual direction open, describe three ways to present 
 
 Pick one direction and execute it precisely. Bold maximalism and severe restraint are both valid. Averaging several directions is not.
 
-Vary direction across builds. Two interfaces produced from similar prompts should not converge on the same fonts, palette, layout skeleton, and energy level. Treat repetition of a previous build's choices as a defect.
+Use the approved direction for related screens. For a new identity, ground the choice in the product and audience.
 
 | Direction | Signals | Signature move |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ All copy is written for this product, in the established voice. The build fails 
 
 ## Anti-Patterns
 
-Reject the output if any of these are true:
+For a new direction, question these defaults. Preserve approved brand and system choices. Always resolve functional and accessibility issues.
 
 - default system fonts carry the entire identity
 - purple or blue-purple gradient on white is the main visual idea

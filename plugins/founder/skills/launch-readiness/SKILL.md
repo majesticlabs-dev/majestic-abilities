@@ -5,7 +5,7 @@ description: "Preflight an existing launch plan (ownership, fulfillment, support
 
 # Launch Readiness
 
-Use this skill for a blunt preflight decision on an existing launch plan. Do not create thirty-day schedules, acquisition campaigns, forecasts, copy decks, entity-selection advice, or legal templates. If demand itself is unresolved, say so and do not issue GO. This does not replace qualified counsel.
+Use this skill for a blunt preflight decision on an existing launch plan. Do not create thirty-day schedules, acquisition campaigns, forecasts, copy decks, entity-selection advice, or legal templates. If demand is unresolved, withhold GO. Distinguish an experiment to test demand from a full commercial launch. This does not replace qualified counsel.
 
 ## Required Inputs
 
@@ -23,7 +23,7 @@ Collect before issuing a verdict. Missing evidence is not clearance.
 ## Workflow
 
 1. Define what "launch" means here and what success looks like for this scope.
-2. Check offer, audience, messaging, and the response path after interest or payment appears.
+2. Identify the buyer, user, segment, and observed commitments. Compare routes to market by buyer access, trust, acquisition cost, and time to value. State the selected route, rejected alternatives, and the response path after interest or payment.
 3. Review sequencing, ownership, fulfillment, support, refunds, follow-up, and incident handling.
 4. Record evidence and material unknowns. Never treat absence of evidence as approval.
 5. Identify legal or compliance escalation triggers and list the questions to raise with counsel. Do not attest legal readiness or draft policies, terms, contracts, or entity advice.
@@ -32,9 +32,9 @@ Collect before issuing a verdict. Missing evidence is not clearance.
 
 ## Decision Gates
 
-- **GO:** no unresolved material blocker. Critical paths have named owners and a workable support / follow-up path for the stated scope.
+- **GO:** demand is supported for the proposed scope and no material blocker remains. Verify owners, fulfillment, support, follow-up, and incident handling. For paid launches also verify payment, cancellation, and refund paths.
 - **NARROW:** a concrete, reversible scope reduction would remove every current blocker. State the reduced scope explicitly. Narrowing is not a legal workaround; it is valid only when it demonstrably removes the exposure.
-- **DELAY:** material legal, compliance, privacy, safety, fulfillment, ownership, or support risk remains unresolved for any shippable scope.
+- **DELAY:** at least one material blocker remains and no evidenced narrower scope resolves it. This includes missing demand evidence for a commercial launch or an unverified refund path for paid access.
 
 ## Legal And Compliance Escalation
 
@@ -60,6 +60,7 @@ Return:
 3. **Blockers:** each with evidence, impact, owner, and minimum corrective action
 4. **Material unknowns:** what was not evidenced
 5. **Minimum fixes:** smallest changes that improve readiness or enable a narrower ship
-6. **Escalations:** counsel or specialist handoffs and the ordered questions to raise, if any
+6. **Escalations** and ordered questions for counsel or specialists
+7. **Next checkpoint** with the owner, date, and evidence needed to change the verdict
 
 If asked for a thirty-day campaign plan or entity setup, refuse that expansion and stay on the readiness verdict.

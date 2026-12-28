@@ -1,6 +1,6 @@
 # Visual Critique
 
-Use this review to verify a rendered UI change, or after a substantial interface build or refinement has a rendered first pass. Judge the visible result, not the source code or the effort spent producing it.
+Use this procedure to verify a requested change or critique a rendered interface. For review only, report findings and skip the correction loop. Start with the current screen for cleanup or the first rendered pass for a new design.
 
 ## Evidence
 
@@ -8,15 +8,15 @@ Review representative desktop and mobile screenshots. Include important interact
 
 Record the product goal, audience, intended tone, and the role of each supplied reference. Use inspiration to judge quality and direction. Use an approved implementation mockup to check the views and states it specifies.
 
-Start from the assumption that the requested change is not achieved, and look for evidence that it failed. A visible difference is not proof of the intended one. Take sizes, colors, and contrast ratios from computed styles or a measuring tool, never by eye; mark a value unmeasured when no tool is available. Keep data, theme, viewport, and interaction state the same between comparisons.
+Check each requested outcome against the render and any supplied design system. Look for evidence of regressions. Compare the same data, theme, viewport, and interaction state. Measure dimensions, colors, and contrast with tools. Mark missing measurements explicitly. Exercise keyboard navigation, zoom, and motion when relevant. A still image alone cannot verify behavior.
 
-When an independent reviewer is available, provide only the screenshots and review context. Withhold code, implementation history, prior feedback, and target scores so those details do not bias the review.
+Keep captures local unless sharing is authorized. Use representative data without private content.
 
 ## Compare an Approved Mockup
 
 1. Render the same viewport, content, and interaction state where possible. Identify any differences in the setup that limit comparison.
 2. Compare hierarchy, geometry, type, color, imagery, and controls side by side. For each material gap, record what the mockup shows, what the render shows, and the correction. For example, a primary action visible beside the title in the mockup wraps below it in the render at the same width.
-3. Reproduce that view after the fix and mark the gap resolved only when the new render confirms it. Recheck affected responsive states. For unspecified sizes, judge usability and hierarchy and identify the adaptation as a design decision.
+3. When fixes are in scope, reproduce that view after the fix and mark the gap resolved only when the new render confirms it. Recheck affected responsive states. For unspecified sizes, judge usability and hierarchy and identify the adaptation as a design decision.
 
 ## Review
 
@@ -32,6 +32,21 @@ Assess the interface in this order:
 
 Compare the result with strong professional work in the selected direction. Do not reward novelty that reduces comprehension or usability.
 
+## Clean up an existing UI
+
+Identify the user's next decision. Capture desktop and mobile views before editing. Keep anything the user needs to understand, complete, or recover from the task.
+
+| Check | Decision |
+| --- | --- |
+| Copy | Cut explanations that repeat a label or fact. Name the action on each button. Keep field requirements, consequences, and recovery instructions visible. |
+| Data | Replace invented metrics with verified figures or omit them. Keep counts and badges that affect a decision. When the selected Overdue tab stays visible, drop repeated “Overdue” badges from rows and keep “Disputed” warnings. |
+| Hierarchy | Remove nested cards, borders, or decorative icons where spacing and type already convey the grouping. Place controls beside what they change and give the primary action clear priority. |
+| States | Reserve space while results load. Show an empty state only once the result is known. Let users clear filters that hide all results. Explain how to recover from a failed request. |
+
+When removing UI, check for other consumers before deleting obsolete handlers, styles, or data requests. Leave unrelated screens alone.
+
+Compare the same data and states at the original desktop and mobile widths. Check wrapping and layout shifts during loading. Repeat the primary task by keyboard and check visible focus. For shareable views, reload the URL and confirm it restores the selected tab and filters. Report any checks you couldn't perform.
+
 ## Output
 
 Return:
@@ -41,10 +56,12 @@ Return:
 - no more than five gaps, ordered by user impact
 - one concrete correction for each gap
 - any critical functional, responsive, or accessibility problem
-- when a specific change was requested: `ACHIEVED`, `PARTIALLY ACHIEVED`, or `NOT ACHIEVED`, with the evidence for each goal
+- a verdict per requested goal with the supporting viewport, state, and observation
+
+Use `ACHIEVED` when all required evidence supports the goal, `PARTIALLY ACHIEVED` for a demonstrated mix of successes and failures, and `NOT ACHIEVED` for a demonstrated failure. Use `UNVERIFIED` when evidence is missing and name the check still needed.
 
 ## Correction Loop
 
-Fix the highest-impact gaps first, then render the affected viewports and states again. Use no more than two critique passes by default. Stop earlier when remaining changes are subjective, repetitive, or outside the requested scope.
+Only when edits are requested, fix the highest-impact gaps first, then render the affected viewports and states again. Use no more than two critique passes by default. Stop earlier when remaining changes are subjective, repetitive, or outside the requested scope.
 
-Finish by removing anything that does not improve comprehension, hierarchy, trust, or delight. Report only checks supported by rendered or interaction evidence.
+Report only checks supported by rendered or interaction evidence.

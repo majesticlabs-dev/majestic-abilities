@@ -72,10 +72,11 @@ Do not accept broad golden-file updates without understanding the semantic chang
 
 ## Reconciliation Oracles
 
-Prefer independent expectations:
+Choose independent expectations that match the grain. For example:
 
-- source keys minus rejected keys equal target keys
-- accepted plus quarantined equals extracted
+- for a full mirror, live source keys after validation equal live target keys
+- for a change feed, apply winning updates and deletes to the previous expected state
+- before expansion or deduplication, accepted plus quarantined plus intentionally filtered equals extracted
 - partition totals match source control totals
 - aggregate amounts reconcile within defined rounding
 - rerun leaves target unchanged
