@@ -11,6 +11,8 @@ Use this skill when the founder needs a practical view of cash, burn, commitment
 
 Load [cash-and-runway.md](references/cash-and-runway.md) before calculating runway, unit economics, or spend tradeoffs.
 
+For an existing funding proposal, use the [fundraising review](references/cash-and-runway.md#review-a-funding-request) to reconcile the ask with the cash schedule.
+
 ## Required Inputs
 
 Collect before concluding. Mark unknowns explicitly; do not invent figures.
@@ -57,7 +59,7 @@ Escalate to a qualified accountant, tax advisor, or counsel for tax filings, deb
 - Do not hide uncertainty in a single forecast.
 - If the business needs fundraising to survive, say that plainly.
 - Prefer reversible cost cuts before irreversible commitments.
-- Hand off priority and calendar execution to `operating-priorities` and investor-narrative review to `fundraising-ask-review`. Treat proposed prices and customer outcome targets as scenario inputs until validated. Own numerical funding gaps, runway, margin, and cash tradeoffs here.
+- Treat proposed prices and uncommitted financing as scenarios. Exclude them from available cash.
 
 ## Output
 

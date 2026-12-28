@@ -50,3 +50,14 @@ The [Rails feature cookbook](../plugins/rails/skills/rails-feature/SKILL.md#inst
 | `product-validation` | Use `brainstorm-product` for a discovery sprint and evidence-based verdict. |
 | `north-star-metric`, `lifecycle-retention`, `pricing-strategy` | Call `product-planning` by name for the [metric, retention, or pricing procedure](../plugins/product/skills/product-planning/references/decisions.md). |
 | `product-decision-alignment`, `stakeholder-conversation-roleplay` | Call `product-planning` for decision alignment or a stakeholder rehearsal. |
+
+## Founder
+
+The two former cookbooks no longer require separate installations. Update saved invocations as follows.
+
+| Former skill or cookbook | Current entry point |
+| --- | --- |
+| `launch-decision`, `launch-legal-checklist`, `go-to-market-motion` | Use `launch-readiness` for an existing launch plan, audience evidence, route comparison, and escalation questions. |
+| `growth-stage-decision` | Use Product's `brainstorm-product` for the evidence sprint and verdict. Review the next commitments with `strategic-plan-review`. |
+| `company-strategy`, `operating-priorities` | Ask `strategic-plan-review` to [test the strategy and priorities](../plugins/founder/skills/strategic-plan-review/references/strategy-and-priorities.md) of an existing plan. |
+| `fundraising-ask-review` | Ask `bootstrapped-finance` to [review the funding request](../plugins/founder/skills/bootstrapped-finance/references/cash-and-runway.md#review-a-funding-request). |
