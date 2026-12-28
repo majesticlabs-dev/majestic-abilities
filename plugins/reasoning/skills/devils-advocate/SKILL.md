@@ -1,19 +1,17 @@
 ---
 name: devils-advocate
-description: "Challenge a preferred approach before commitment: assumptions, opportunity costs, uncertainty, and alternatives."
+description: "Pressure-test an open decision, grill the user about tradeoffs, or run a premortem to find failure modes and safeguards for a chosen plan before execution."
 ---
 
 # Devil's Advocate
 
-Challenge the preferred option honestly before commitment. The goal is a stronger decision, not performative disagreement.
+Test the strongest version of a proposal and identify what would change the recommendation or make execution safer.
 
 ## Boundary
 
-Use this skill when multiple approaches remain possible and choosing poorly has meaningful cost or lock-in.
-
-- Use `premortem` when a concrete plan needs prospective failure analysis.
-- Use `reasoning-verifier` after a completed recommendation needs traceability checking.
-- Skip this workflow for mechanical work or decisions the user has explicitly closed.
+- For an open choice with meaningful cost or lock-in, compare options using the workflow below.
+- For a chosen plan with safeguards still open, go directly to [Premortem Mode](#premortem-mode). Preserve settled decisions.
+- Skip mechanical work, completed outcomes, and checks of whether finished analysis follows from its evidence.
 
 ## Inputs
 
@@ -40,9 +38,9 @@ Use this mode when the user explicitly asks to be grilled or when unresolved dec
 7. After each response, record settled decisions, revise the dependency map, and ask the next material round.
 8. Stop when no material branch remains unresolved. Summarize the decision, assumptions, rejected alternatives, and remaining unknowns, then ask the user to confirm the shared understanding.
 
-Stay direct but not hostile. Do not prolong the interview with remote edge cases or choices that cannot change the recommendation. If the request is only to grill the decision, do not implement or take external action before the user confirms the summary.
+Stay direct but not hostile. Do not prolong the interview with remote edge cases or choices that cannot change the recommendation. If the request is only to grill the decision, end with the summary. Confirmation of the summary does not authorize implementation or external action.
 
-After confirmation, complete the pressure-test workflow below using the settled decisions and evidence.
+If the user also requested a recommendation, complete the pressure test using the settled decisions and evidence.
 
 ## Workflow
 
@@ -63,7 +61,7 @@ Build the strongest case against the preferred option. Examine:
 - dependency and lock-in risk
 - conditions that make another option better
 
-Include at least one non-obvious failure mode. Do not invent remote objections merely to lengthen the list.
+Look for overlooked failure modes. Include only objections that could change the decision.
 
 ### 3. Audit constraints
 
@@ -101,6 +99,17 @@ Every mitigation must map to a specific objection.
 ### 6. Reassess the choice
 
 Compare the revised preferred option with credible alternatives using the original constraints. Do not preserve the initial recommendation merely for consistency.
+
+## Premortem Mode
+
+Use this procedure on its own. Establish the plan, owner, affected people, success criteria, time horizon, cost limits and reversibility. Ask only for missing facts that materially change the analysis. Mark unassigned owners and dates as open. Save the report only on request.
+
+1. Fix the frame: `It is [time horizon] from now. [Plan] failed.`
+2. Write each failure as a mechanism and a consequence, independently, before combining them. Reject entries such as `poor execution`.
+3. For each material failure, identify the assumption that would have to fail, an observable warning, existing controls, and whether the damage could be reversed. Distinguish hypothetical causes from known facts.
+4. Do not multiply likelihood and impact scores. Name the most likely failure, the most damaging, the hardest to detect, and any assumption they share.
+5. Map each material failure to prevention, early detection, containment, rollback, or explicit acceptance, with an owner, a date, and the evidence that will show it is done.
+6. End with the checks that must pass before proceeding and observable stop conditions for remaining risks.
 
 ## Confidence Requests
 

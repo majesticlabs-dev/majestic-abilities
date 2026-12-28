@@ -1,8 +1,8 @@
 {
   "name": "majestic-reasoning",
   "displayName": "Majestic Reasoning",
-  "version": "5.0.1",
-  "description": "Review decisions and pressure-test plans and conclusions through retrospectives, devil's advocate, premortem, and reasoning verification.",
+  "version": "6.0.0",
+  "description": "Challenge decisions and plans before commitment, check finished reasoning, and learn from past decisions and completed work.",
   "author": {
     "name": "Majestic Labs"
   },

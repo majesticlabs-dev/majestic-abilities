@@ -11,8 +11,7 @@ Check whether a completed analysis answers the original problem using supported 
 
 Use this skill after an analysis or recommendation exists.
 
-- Use `devils-advocate` before choosing among competing options.
-- Use `premortem` to expose how a concrete plan could fail.
+- Do not use it to choose between open options or to predict how a plan could fail.
 - Do not replace domain verification, tests, or primary-source research with reasoning review.
 - Skip this workflow for low-stakes conclusions or ones that are cheap to reverse.
 
@@ -74,8 +73,8 @@ Classify each premise as:
 - **Given:** explicit in the original material
 - **Verified:** supported by cited evidence
 - **Deduced:** follows logically from supported premises
-- **Invented:** required by the solution but unsupported
-- **Unknown:** cannot be checked from available evidence
+- **Invented:** introduced as fact without support or attribution
+- **Unknown:** the available material cannot establish the premise, for example when a cited source is inaccessible
 
 Call out assumptions that materially affect the conclusion.
 
@@ -115,8 +114,8 @@ Do not rewrite the analysis when the available evidence cannot support a correct
 Assign severity from the sensitivity outcome:
 
 - **Critical:** reverses the conclusion or makes the result unknown
-- **Major:** narrows or qualifies the conclusion, or removes its support
-- **Minor:** affects rigor or presentation while the conclusion holds
+- **Major:** narrows or qualifies the conclusion, or invalidates a justification while independent support remains
+- **Minor:** leaves the conclusion and its material support intact but weakens rigor
 
 ## Output
 
@@ -154,14 +153,3 @@ A corrected conclusion restates the result within the evidence already present. 
 When the conclusion survives but the chain supporting it does not, report the broken reasoning as a finding. It will not hold on the next case.
 
 Persist the report only when requested or when the user supplied an output path.
-
-## Quality Gate
-
-- Every original condition appears in the traceability matrix.
-- The reconstruction uses the strongest reading the text supports.
-- Evidence and assumptions are not conflated.
-- Logical deductions are shown rather than asserted.
-- Material base-rate departures and analogies are tested against relevant differences.
-- Status and severity use the defined vocabularies.
-- Findings are real rather than manufactured to fill a section.
-- Unknowns remain unknown.

@@ -91,3 +91,10 @@ Install [`marketing-plan` with `social-content`](../plugins/marketing/skills/mar
 | `market-research`, `brand-naming`, `offer-design` | Ask `brand-positioning` for the relevant [research, naming, or offer procedure](../plugins/marketing/skills/brand-positioning/references/positioning-decisions.md). |
 | `content-repurposing` | Give `social-content` the source asset and requested platform. |
 | `community-participation` | Use the community route and [rule check](../plugins/sales/skills/first-customers/references/rule-verification.md) in Sales' `first-customers` cookbook. |
+
+## Reasoning
+
+| Former skill | Current entry point |
+| --- | --- |
+| `premortem` | Ask `devils-advocate` for a [premortem](../plugins/reasoning/skills/devils-advocate/SKILL.md#premortem-mode) on a chosen plan. |
+| `decision-retrospective` | Call `retrospective` for a [decision review](../plugins/reasoning/skills/retrospective/SKILL.md#decision-review) using the record available at the time. |
