@@ -55,7 +55,22 @@ terraform {
 
 OpenTofu's built-in state encryption (not available in Terraform). This applies to every key provider below.
 
-**Existing state:** first add `method "unencrypted" "migrate" {}` and `state { method = method.aes_gcm.<name> fallback { method = method.unencrypted.migrate } }` (each argument and block on its own line), run `tofu apply`, then remove the `unencrypted` method and replace `fallback` with `enforced = true`. Back up state and keys. PBKDF2 passphrase >= 16 characters.
+For [existing unencrypted state](https://opentofu.org/docs/language/state/encryption/), back up the state and keys securely and verify the recovery procedure first. Use a PBKDF2 passphrase of at least 16 characters.
+
+1. Add the following method inside `encryption` and temporarily replace the example's `state` block. Keep the selected key provider and encrypted method. Here the encrypted method is named `default`.
+
+   ```hcl
+   method "unencrypted" "migrate" {}
+   state {
+     method = method.aes_gcm.default
+     fallback {
+       method = method.unencrypted.migrate
+     }
+   }
+   ```
+
+2. Review a fresh plan and apply it with approval to rewrite the state. Verify that the backend contains encrypted state.
+3. Remove the unencrypted method and fallback, set `enforced = true` as below, and verify that a new plan can read the state.
 
 ### PBKDF2 Key Provider
 
