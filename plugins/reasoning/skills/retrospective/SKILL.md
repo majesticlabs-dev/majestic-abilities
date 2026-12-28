@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: "Review a past decision or finished piece of work: separate process from luck, and turn evidence into specific changes for next time. Use for 'was that the right decision?', retrospectives, post-project reviews, and lessons learned."
+description: "Assess whether a past decision was sound given what was known at the time, even if it turned out badly. Use for “Did we make the right call?”, decision retrospectives, completed project reviews, and lessons learned."
 ---
 
 # Retrospective
@@ -9,16 +9,24 @@ Learn from a decision or finished work without rewarding luck, punishing bad luc
 
 ## Boundary
 
-Use this skill after a decision has been made or a piece of work has finished, and there is an outcome or new evidence to examine. When no single decision is under review, use Completed Work Mode.
+Choose the question the user is asking.
 
-- Use pre-decision analysis when the choice is still open.
-- Do not audit a person’s character or assign motives from one decision.
-- Do not treat an unfavorable outcome as proof of a poor process.
-- Do not treat a favorable outcome as proof of a sound process.
+- To judge a past choice, use [Decision review](#decision-review), even if the wider project is still running. Judge the process from the evidence available then. Mark pending outcomes as unknown.
+- To extract practices from completed work, use [Completed work](#completed-work), even when that work included a decision.
+- If both are requested, report the decision verdict and execution lessons separately.
 
-Missing records narrow the verdict. They do not justify confident reconstruction.
+Use pre-decision analysis for choices that remain open. For either review, cite dated records and distinguish recollections, inferences, and unknowns. Avoid assigning blame or motives. Return the review in the conversation. Write files or edit instructions only when the user asks for that change.
 
-## Required Inputs
+## Completed work
+
+1. Record scope, expected results, actions, constraints, changes, and evidence of what happened. Compare the intended outcome with measurements or feedback, including unexpected successes and recoveries.
+2. Separate execution, outside changes, and chance. Name competing explanations where the evidence cannot establish cause. Withhold causal lessons when evidence is missing.
+3. For each supported practice, state what to repeat, change, stop, or measure next time. Cite the evidence, plausible mechanism, specific trigger, and conditions under which the lesson would be unsafe to reuse.
+4. Return the comparison, practices, and unresolved questions. State when no change is justified. Omit the decision verdict for this mode.
+
+## Decision review
+
+### Required Inputs
 
 Collect:
 
@@ -28,11 +36,9 @@ Collect:
 - evidence and assumptions available at the time
 - expected outcomes, risks, and confidence stated at the time
 - decision process, dissent, communication, and planned review point
-- actual outcome and material changes after the decision
+- actual outcome if known and material changes after the decision
 
 Keep contemporaneous records distinct from later recollection.
-
-## Workflow
 
 ### 1. Reconstruct the decision-time record
 
@@ -75,7 +81,7 @@ Mark unsupported dimensions `Unknown` rather than failing them automatically.
 
 ### 4. Examine the outcome separately
 
-Describe what happened, then separate:
+If results are pending, identify what to track and when to revisit the decision. Otherwise separate:
 
 - effects plausibly caused by the decision or actions
 - execution quality
@@ -87,7 +93,7 @@ Do not claim causation merely because the outcome followed the decision or actio
 
 ### 5. Compare expectation with reality
 
-Identify calibration errors, omitted alternatives, assumptions that failed, signals that deserved more or less weight, and outcomes the original process could not reasonably have predicted.
+Where evidence permits, identify calibration errors, omitted alternatives, assumptions that failed, signals that deserved more or less weight, and outcomes the original process could not reasonably have predicted.
 
 Use counterfactuals cautiously. A plausible alternative outcome is not evidence that the alternative would have performed better.
 
@@ -105,11 +111,7 @@ Convert each material lesson into one of:
 
 Name where the new rule should apply and where it should not.
 
-## Completed Work Mode
-
-Use this section and step 4 in place of Required Inputs, the other workflow steps, the Verdict, and the Output. Collect the scope, intended and actual outcome, key actions and changes, and verification evidence. State `intended outcome -> actions and conditions -> observed outcome`, then step 4. For each lesson give the evidence, the mechanism, where it applies and where it does not, and one class: repeat, change, stop, add evidence, or no change. Reject lessons such as `communicate better` or `test more` unless the evidence supports a specific practice and trigger. List remaining unknowns. If nothing reusable is supported, say so.
-
-## Verdict
+### Verdict
 
 Use one:
 
@@ -118,7 +120,7 @@ Use one:
 - **Weak process:** material avoidable defects undermined the decision quality.
 - **Unverifiable:** the available record cannot support a responsible process verdict.
 
-## Output
+### Output
 
 1. **Decision and evidence boundary**
 2. **Decision-time model**
@@ -127,7 +129,5 @@ Use one:
 5. **Expectation versus reality**
 6. **Updated decision rules and review triggers**
 7. **Verdict and remaining unknowns**
-
-Return the retrospective in the conversation. Write a file or edit repository instructions only when the user asks.
 
 Return up to five material findings and up to three changed decision rules. Zero findings or rule changes is valid when the evidence supports no change. Do not reproduce the full chronology unless it is needed to establish causation or the user requests it.

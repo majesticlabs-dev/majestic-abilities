@@ -1,7 +1,7 @@
 ---
 name: rails-feature
 disable-model-invocation: true
-description: "Plan, implement, and verify Rails features."
+description: "Plan, implement, verify, or review Rails features and diagnose regressions."
 metadata:
   requires: "implementation-planning,minitest-coder,test-reviewer"
 ---
@@ -9,6 +9,8 @@ metadata:
 # Rails Feature Workflow
 
 Build the requested feature through verified behavior. Use the guidance below according to the change, existing project rules, and user instructions.
+
+For review or diagnosis only, follow the [Rails change review procedure](references/rails-review.md) and report the evidence without editing files. For implementation, use the relevant checks from that procedure during review.
 
 ## Planning
 
