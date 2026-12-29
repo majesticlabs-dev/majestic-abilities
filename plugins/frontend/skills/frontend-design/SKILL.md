@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "Design, restyle, or visually verify interfaces. Review UI code, accessibility, and Core Web Vitals. Use for cleanup requests like 'deslop this UI' or 'remove visual clutter'."
+description: "Design, restyle, or visually verify interfaces. Write or review UI copy (microcopy) for buttons, dialogs, errors, and empty states. Review UI code, accessibility, and Core Web Vitals. Use for cleanup requests like 'deslop this UI' or 'remove visual clutter'."
 ---
 
 # Frontend Design
@@ -18,6 +18,7 @@ Start with the user’s task and the existing design system. Preserve working be
 | CSS implementation | [references/css-patterns.md](references/css-patterns.md) | Typography, color, motion, spatial composition |
 | Measurable UI constraints | [references/ui-implementation-guide.md](references/ui-implementation-guide.md) | Typography spacing, forms, buttons, tables, dark mode |
 | Motion | [references/motion-patterns.md](references/motion-patterns.md) | Timing, scroll triggers, hover, performance, repeatable frame checks |
+| UI copy | [references/ui-copy.md](references/ui-copy.md) | Action labels, consequences, status messages, and localized strings |
 | States, a11y, failure paths | [references/web-interface-standards.md](references/web-interface-standards.md) | Keyboard, touch targets, failure states, budgets |
 | Polish | [references/css-polish-tips.md](references/css-polish-tips.md) | Accessibility debugging, focus, defensive CSS |
 | React/Vue | [references/react-vue.md](references/react-vue.md) | Motion for React, Vue Transitions, token-driven components |
@@ -26,7 +27,11 @@ Start with the user’s task and the existing design system. Preserve working be
 
 ## Workflow
 
-For verification only, [inspect the rendered change](references/visual-critique.md) and return a verdict per goal. For a [UI code review](references/web-interface-standards.md#review-ui-code) or [performance audit](references/web-interface-standards.md#measure-performance), run only the requested procedure. Leave files unchanged for review-only requests.
+Leave files unchanged for review-only requests.
+
+For requests limited to interface wording, follow [UI copy](references/ui-copy.md) and stop there. Keep layout and behavior unchanged.
+
+For verification only, [inspect the rendered change](references/visual-critique.md) and return a verdict per goal. For a [UI code review](references/web-interface-standards.md#review-ui-code) or [performance audit](references/web-interface-standards.md#measure-performance), run only the requested procedure.
 
 For cleanup, follow the [UI cleanup checklist](references/visual-critique.md#clean-up-an-existing-ui). Keep the project's visual direction, reuse its tokens and components, and apply the quality gate to the affected elements.
 
@@ -48,7 +53,7 @@ Reuse the project's tokens. For a new system, define the roles in `design-tokens
 
 ### 4. Implement
 
-Build with `css-patterns.md` and `ui-implementation-guide.md`. Apply framework patterns from `react-vue.md` when relevant. Every interactive element implements default, hover, active, focus-visible, disabled, loading, error, and empty where applicable.
+Build with `css-patterns.md` and `ui-implementation-guide.md`. Apply framework patterns from `react-vue.md` when relevant. Every interactive element implements default, hover, active, focus-visible, disabled, loading, error, and empty where applicable. Check [UI copy](references/ui-copy.md) against the behavior of each affected control.
 
 ### 5. Design the failure paths
 
@@ -84,6 +89,6 @@ Check the affected elements against the brief and the project's conventions. App
 - [ ] Failure and recovery states designed on brand
 - [ ] Keyboard access and visible focus integrated into the aesthetic
 - [ ] Responsive rhythm and narrative preserved at the supported widths and between breakpoints
-- [ ] Copy is authored and contextual, with no filler
+- [ ] Copy matches the verified action, scope, and state, with no filler
 - [ ] Narrative consistency holds across typography, motion, layout, and copy
 - [ ] No anti-patterns from `art-direction.md` are present

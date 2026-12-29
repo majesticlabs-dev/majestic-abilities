@@ -75,7 +75,7 @@
       "name": "majestic-frontend",
       "source": "./plugins/frontend",
       "description": "Design and verify interfaces, review accessibility and performance, and document UI changes with screenshots or video.",
-      "version": "6.0.0",
+      "version": "6.1.0",
       "category": "frontend",
       "keywords": [
         "frontend",

@@ -38,7 +38,7 @@ Identify the user's next decision. Capture desktop and mobile views before editi
 
 | Check | Decision |
 | --- | --- |
-| Copy | Cut explanations that repeat a label or fact. Name the action on each button. Keep field requirements, consequences, and recovery instructions visible. |
+| [Copy](ui-copy.md) | Cut explanations that repeat a label or fact. Name the action on each button. Keep field requirements, consequences, and recovery instructions visible. |
 | Data | Replace invented metrics with verified figures or omit them. Keep counts and badges that affect a decision. When the selected Overdue tab stays visible, drop repeated “Overdue” badges from rows and keep “Disputed” warnings. |
 | Hierarchy | Remove nested cards, borders, or decorative icons where spacing and type already convey the grouping. Place controls beside what they change and give the primary action clear priority. |
 | States | Reserve space while results load. Show an empty state only once the result is known. Let users clear filters that hide all results. Explain how to recover from a failed request. |

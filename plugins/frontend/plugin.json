@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "majestic-frontend",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "Design and verify interfaces, review accessibility and performance, and document UI changes with screenshots or video.",
   "author": {
     "name": "Majestic Labs"

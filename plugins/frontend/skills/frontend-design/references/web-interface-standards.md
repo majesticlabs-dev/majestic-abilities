@@ -2,7 +2,7 @@
 
 ## Review UI code
 
-1. Identify the requested files, affected routes, framework, and component conventions. Trace each changed control through its rendered markup, state transitions, and event handlers. Include shared components and their callers.
+1. Identify the requested files, affected routes, framework, and component conventions. Trace each changed control through its rendered markup, state transitions, and event handlers. Include shared components and their callers. Check [labels and messages](ui-copy.md) against the behavior you traced.
 2. Check semantics, [image purpose](https://www.w3.org/WAI/tutorials/images/decision-tree/), accessible names, labels, reading order, keyboard operation, and error recovery. Inspect generated markup and the accessibility tree where possible. A selector match alone cannot establish a violation.
 3. Check relevant lifecycle paths. In React, test reordering with stateful rows and effect cleanup. In Turbo or Stimulus, repeat navigation and partial replacement to catch stale focus, duplicate handlers, or missing targets.
 4. Report each supported finding with file and line, user impact, evidence, applicable standard, and a concrete fix. Rank by impact. Separate source findings from reproduced behavior. List skipped files and untested states. An empty scope is unreviewed.
@@ -158,36 +158,7 @@ Use only hints supported by the trace. Match the eventual URL, resource type, an
 
 ---
 
-## Copywriting for UI
-
-### Button Labels
-
-| Pattern | Example | Why |
-|---------|---------|-----|
-| Verb + noun | "Save changes" | Clear action |
-| Specific action | "Send invitation" | Not generic "Submit" |
-| Consequences clear | "Delete account" | User understands impact |
-
-**Avoid:**
-- "Submit" (generic)
-- "Click here" (no context)
-- "OK" or "Cancel" when the outcome would be ambiguous
-
-### Error Messages
-
-| Component | Content |
-|-----------|---------|
-| What happened | "Email address is invalid" |
-| How to fix | "Enter an email like name@example.com" |
-
-```html
-<div role="alert" class="text-error">
-  <strong>Email address is invalid.</strong>
-  Enter an email like name@example.com.
-</div>
-```
-
-### Failure And Recovery States
+## Failure and Recovery States
 
 Every surface accounts for its failure paths. Silent failures and default browser error states are not acceptable output.
 
@@ -202,14 +173,14 @@ Every surface accounts for its failure paths. Silent failures and default browse
 
 Failure states are designed, not defaulted. They carry the same typography, palette, spacing, and voice as the rest of the interface, and stay informative without becoming verbose.
 
-### Confirmation Dialogs
+Use the [UI copy guidance](ui-copy.md) for errors, recovery actions, and confirmation dialogs. An inline alert can announce a validation error and its fix together.
 
-| Pattern | Example |
-|---------|---------|
-| Action-specific title | "Delete this project?" not "Are you sure?" |
-| Consequences stated | "This will permanently delete 24 files." |
-| Primary = destructive | "Delete project" button, not "Yes" |
-| Secondary = safe | "Keep project" or "Cancel" |
+```html
+<div role="alert" class="text-error">
+  <strong>Email address is invalid.</strong>
+  Enter an email like name@example.com.
+</div>
+```
 
 ---
 
